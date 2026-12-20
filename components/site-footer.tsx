@@ -4,9 +4,8 @@ import { ArrowUpRightFromSquare } from "@gravity-ui/icons";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { CookiePreferencesButton } from "@/components/consent-manager";
+import { LOADING_SERVICE_STATUS, SERVICE_STATUS_PAGE_URL, SERVICE_STATUS_SUMMARY_URL, serviceStatusBadge, UNKNOWN_SERVICE_STATUS, type ServiceStatusSummary } from "@/lib/service-status";
 import { socialLinks } from "@/lib/site-content";
-
-type ServiceStatus = "DOWN" | "UP" | "PARTIAL" | "MAINTENANCE" | "UNKNOWN";
 
 type FooterLink = {
 	href: string;
@@ -17,14 +16,6 @@ type FooterLink = {
 type FooterColumn = {
 	title: string;
 	links: FooterLink[];
-};
-
-const statusByState: Record<ServiceStatus, { color: string; text: string }> = {
-	DOWN: { color: "#dc3545", text: "Major outage" },
-	UP: { color: "#5cdd8b", text: "All systems operational" },
-	PARTIAL: { color: "#f8a306", text: "Partial outage" },
-	MAINTENANCE: { color: "#1747f5", text: "Under maintenance" },
-	UNKNOWN: { color: "#ffffff", text: "Service status unknown" },
 };
 
 const footerColumns: FooterColumn[] = [
@@ -59,24 +50,17 @@ const footerColumns: FooterColumn[] = [
 ];
 
 export function SiteFooter() {
-	const [serviceState, setServiceState] = useState<ServiceStatus>("UNKNOWN");
-	const [statusText, setStatusText] = useState("Loading...");
+	const [status, setStatus] = useState(LOADING_SERVICE_STATUS);
 
 	useEffect(() => {
 		const readStatus = async () => {
 			try {
-				const response = await fetch("https://api.status.thedannicraft.de/thedannicraft", {
-					cache: "no-store",
-				});
+				const response = await fetch(SERVICE_STATUS_SUMMARY_URL, { cache: "no-store" });
+				if (!response.ok) throw new Error(`Status summary returned ${response.status}`);
 
-				const data = (await response.json()) as { status?: ServiceStatus };
-				const state = data.status ?? "UNKNOWN";
-
-				setServiceState(state);
-				setStatusText(statusByState[state]?.text ?? statusByState.UNKNOWN.text);
+				setStatus(serviceStatusBadge((await response.json()) as ServiceStatusSummary));
 			} catch {
-				setServiceState("UNKNOWN");
-				setStatusText(statusByState.UNKNOWN.text);
+				setStatus(UNKNOWN_SERVICE_STATUS);
 			}
 		};
 
@@ -92,9 +76,9 @@ export function SiteFooter() {
 
 						<p className='mt-3 max-w-md text-base leading-7 text-muted'>Architecture-first digital products. Built for clarity, speed, and durable scaling.</p>
 
-						<a className='mt-5 inline-flex items-center gap-2 rounded-full border border-border bg-surface px-3 py-1.5 text-xs text-foreground' href='https://status.thedannicraft.de' rel='noreferrer' target='_blank'>
-							<span aria-hidden='true' className='size-2.5 rounded-full' style={{ backgroundColor: statusByState[serviceState].color }} />
-							<span>{statusText}</span>
+						<a className='mt-5 inline-flex items-center gap-2 rounded-full border border-border bg-surface px-3 py-1.5 text-xs text-foreground' href={SERVICE_STATUS_PAGE_URL} rel='noreferrer' target='_blank'>
+							<span aria-hidden='true' className='size-2.5 rounded-full' style={{ backgroundColor: status.color }} />
+							<span>{status.text}</span>
 							<ArrowUpRightFromSquare className='size-3.5 text-muted' />
 						</a>
 					</div>
