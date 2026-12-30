@@ -1,0 +1,44 @@
+.track {
+	--gap: 0.25rem;
+	display: grid;
+	gap: 0 var(--gap);
+	height: 3rem;
+}
+.year,
+.bar {
+	grid-row: 1;
+	border-radius: 0.5rem;
+}
+.year {
+	background: color-mix(in oklab, var(--surface-secondary) 70%, var(--background));
+}
+
+/*
+ * The bar sits in the same columns as the years, so its edges fall on the same pixels.
+ * No transform, mask or clip here: each of them draws soft edges while the page scrolls or is zoomed.
+ */
+.bar {
+	--year: calc((100% - (var(--years) - 1) * var(--gap)) / var(--years));
+	display: flex;
+	align-items: center;
+	justify-content: flex-end;
+	margin-inline: calc(var(--year) * var(--skip-start)) calc(var(--year) * var(--skip-end));
+	padding-inline: 0.625rem;
+}
+@media (min-width: 40rem) {
+	.track {
+		--gap: 0.375rem;
+	}
+}
+@media (min-width: 64rem) {
+	.track {
+		height: 4rem;
+	}
+	.year,
+	.bar {
+		border-radius: 0.75rem;
+	}
+	.bar {
+		padding-inline: 0.875rem;
+	}
+}

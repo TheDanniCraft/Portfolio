@@ -1,133 +1,107 @@
-"use client";
-
-import { ArrowUpRightFromSquare } from "@gravity-ui/icons";
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { BookingButton } from "@/components/booking-button";
 import { CookiePreferencesButton } from "@/components/consent-manager";
-import { LOADING_SERVICE_STATUS, SERVICE_STATUS_PAGE_URL, SERVICE_STATUS_SUMMARY_URL, serviceStatusBadge, UNKNOWN_SERVICE_STATUS, type ServiceStatusSummary } from "@/lib/service-status";
-import { socialLinks } from "@/lib/site-content";
+import { CopyButton } from "@/components/copy-button";
+import { ServiceStatusLink } from "@/components/service-status-link";
+import { contactEmail, cvUrl, socialLinks } from "@/lib/site";
 
-type FooterLink = {
-	href: string;
-	label: string;
-	external?: boolean;
-};
+type FooterLink = { href: string; label: string; kind?: "external" | "download" };
 
-type FooterColumn = {
-	title: string;
-	links: FooterLink[];
-};
-
-const footerColumns: FooterColumn[] = [
+const columns: Array<{ title: string; links: FooterLink[] }> = [
 	{
-		title: "Explore",
+		title: "Pages",
 		links: [
-			{ href: "/work", label: "Work" },
-			{ href: "/case-studies", label: "Case Studies" },
+			{ href: "/", label: "Home" },
+			{ href: "/work", label: "Projects" },
+			{ href: "/about", label: "About me" },
 			{ href: "/contact", label: "Contact" },
+			{ href: cvUrl, label: "CV (PDF)", kind: "download" },
 		],
 	},
-	{
-		title: "Services",
-		links: [
-			{ href: "/contact", label: "Technical Advisory" },
-			{ href: "/contact", label: "System Architecture" },
-			{ href: "/contact", label: "Custom Product Build" },
-			{ href: "/contact", label: "Workflow Automation" },
-			{ href: "/contact", label: "Performance Optimization" },
-			{ href: "/contact", label: "Technical SEO & Growth" },
-		],
-	},
+	{ title: "Elsewhere", links: socialLinks.map((link) => ({ href: link.href, label: link.label, kind: "external" })) },
 	{
 		title: "Legal",
 		links: [
 			{ href: "/legal/imprint", label: "Imprint" },
-			{ href: "/legal/privacy", label: "Privacy Policy" },
-			{ href: "/legal/cookies", label: "Storage & Cookies" },
-			{ href: "/legal/privacy-requests", label: "Privacy Requests" },
+			{ href: "/legal/privacy", label: "Privacy policy" },
+			{ href: "/legal/cookies", label: "Storage and cookies" },
+			{ href: "/legal/privacy-requests", label: "Privacy requests" },
 		],
 	},
 ];
 
-export function SiteFooter() {
-	const [status, setStatus] = useState(LOADING_SERVICE_STATUS);
+const linkClass = "inline-flex min-h-11 items-center underline-offset-4 hover:underline";
+const [mailbox, domain] = contactEmail.split("@");
 
-	useEffect(() => {
-		const readStatus = async () => {
-			try {
-				const response = await fetch(SERVICE_STATUS_SUMMARY_URL, { cache: "no-store" });
-				if (!response.ok) throw new Error(`Status summary returned ${response.status}`);
-
-				setStatus(serviceStatusBadge((await response.json()) as ServiceStatusSummary));
-			} catch {
-				setStatus(UNKNOWN_SERVICE_STATUS);
-			}
-		};
-
-		void readStatus();
-	}, []);
-
+function FooterAnchor({ link }: { link: FooterLink }) {
+	if (link.kind === "download") {
+		return (
+			<a className={linkClass} download href={link.href}>
+				{link.label}
+			</a>
+		);
+	}
+	if (link.kind === "external") {
+		return (
+			<a className={linkClass} href={link.href} rel='noreferrer' target='_blank'>
+				{link.label}
+			</a>
+		);
+	}
 	return (
-		<footer className='border-t border-border bg-surface-secondary/40'>
-			<div className='mx-auto grid w-full max-w-6xl gap-10 px-6 py-14'>
-				<div className='grid gap-8 lg:grid-cols-[1.2fr_2fr]'>
+		<Link className={linkClass} href={link.href} prefetch={false}>
+			{link.label}
+		</Link>
+	);
+}
+
+/** Red in both modes, so the text colours are fixed here instead of following the theme. */
+export function SiteFooter() {
+	return (
+		<footer className='relative z-10 overflow-clip rounded-t-[2rem] bg-red pb-6 pt-[clamp(4rem,8vw,7.5rem)] text-white [--focus:var(--bone)] [--ring-offset-color:var(--red)] sm:rounded-t-[3rem]' data-sticker-host='footer'>
+			<div className='page-wrap'>
+				<div className='grid items-end gap-x-16 gap-y-7 lg:grid-cols-[1.5fr_1fr]'>
+					<h2 className='text-title'>Or just write to me.</h2>
 					<div>
-						<h2 className='text-3xl font-black'>TheDanniCraft</h2>
-
-						<p className='mt-3 max-w-md text-base leading-7 text-muted'>Architecture-first digital products. Built for clarity, speed, and durable scaling.</p>
-
-						<a className='mt-5 inline-flex items-center gap-2 rounded-full border border-border bg-surface px-3 py-1.5 text-xs text-foreground' href={SERVICE_STATUS_PAGE_URL} rel='noreferrer' target='_blank'>
-							<span aria-hidden='true' className='size-2.5 rounded-full' style={{ backgroundColor: status.color }} />
-							<span>{status.text}</span>
-							<ArrowUpRightFromSquare className='size-3.5 text-muted' />
-						</a>
-					</div>
-
-					<div className='grid gap-8 sm:grid-cols-2 lg:grid-cols-4'>
-						{footerColumns.map((column) => (
-							<div key={column.title}>
-								<h3 className='text-xs font-bold uppercase tracking-[0.18em] text-muted'>{column.title}</h3>
-
-								<ul className='mt-4 grid gap-2'>
-									{column.links.map((link) => (
-										<li key={link.label}>
-											{link.external ? (
-												<a className='text-sm text-foreground hover:text-accent' href={link.href} rel='noreferrer' target='_blank'>
-													{link.label}
-												</a>
-											) : (
-												<Link className='text-sm text-foreground hover:text-accent' href={link.href}>
-													{link.label}
-												</Link>
-											)}
-										</li>
-									))}
-								</ul>
-							</div>
-						))}
-
-						<div>
-							<h3 className='text-xs font-bold uppercase tracking-[0.18em] text-muted'>Social</h3>
-
-							<ul className='mt-4 grid gap-2'>
-								{socialLinks.map((link) => (
-									<li key={link.label}>
-										<a className='text-sm text-foreground hover:text-accent' href={link.href} rel='noreferrer' target='_blank'>
-											{link.label}
-										</a>
-									</li>
-								))}
-							</ul>
+						<p className='mb-6 max-w-[32em] text-lg'>Write me an email or book a video call. You&apos;ll always talk to me, and a rough idea is enough to start.</p>
+						<div className='flex flex-wrap gap-3 [--foreground:var(--bone)] [--background:var(--ink)] [--field-border:rgb(255_255_255/0.75)] [--key-side:var(--red-deep)]'>
+							<BookingButton />
+							<CopyButton className='text-white' discovery='copied' value={contactEmail}>
+								Copy address
+							</CopyButton>
 						</div>
 					</div>
 				</div>
 
-				<div className='flex flex-wrap items-center justify-between gap-3 border-t border-border pt-5'>
-					<p className='text-xs text-muted'>&copy; {new Date().getFullYear()} TheDanniCraft</p>
-					<div className='flex items-center gap-4 text-xs text-muted'>
-						<CookiePreferencesButton className='hover:text-accent' />
-						<p>Crafted with precision.</p>
+				<a
+					className='my-[clamp(2.75rem,6vw,5.5rem)] -ml-[0.03em] block font-display text-[clamp(2.25rem,11.4vw,11.5rem)] font-extrabold leading-[0.95] tracking-[-0.03em] underline-offset-8 [font-stretch:82%] hover:underline hover:decoration-[0.05em]'
+					href={`mailto:${contactEmail}`}
+				>
+					<span className='block'>{mailbox}@</span>
+					<span className='block'>{domain}</span>
+				</a>
+
+				<div className='grid grid-cols-2 gap-x-8 gap-y-10 border-t-[1.5px] border-white/45 pt-8 sm:grid-cols-3 lg:grid-cols-[1.4fr_1fr_1fr_1fr]'>
+					<div className='col-span-full lg:col-span-1'>
+						<p className='font-display text-xl font-extrabold tracking-tight'>TheDanniCraft</p>
+						<ServiceStatusLink />
 					</div>
+					{columns.map((column) => (
+						<nav aria-label={column.title} key={column.title}>
+							<p className='font-bold'>{column.title}</p>
+							<ul className='mt-1'>
+								{column.links.map((link) => (
+									<li key={link.href}>
+										<FooterAnchor link={link} />
+									</li>
+								))}
+							</ul>
+						</nav>
+					))}
+				</div>
+				<div className='mt-8 flex flex-wrap items-center justify-between gap-x-6 border-t-[1.5px] border-white/45 pt-3'>
+					<p>&copy; {new Date().getFullYear()} Daniel Trui, TheDanniCraft</p>
+					<CookiePreferencesButton className='min-h-11 cursor-pointer underline-offset-4 hover:underline' />
 				</div>
 			</div>
 		</footer>

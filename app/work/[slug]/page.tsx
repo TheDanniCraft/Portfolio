@@ -1,13 +1,20 @@
-import { ArrowLeft, ArrowUpRightFromSquare } from "@gravity-ui/icons";
-import { Card } from "@heroui/react";
+import { ArrowLeft, ArrowRight, ArrowUpRight } from "@gravity-ui/icons";
+import { Accordion, buttonVariants } from "@heroui/react";
 import type { Metadata } from "next";
-import { pageMetadata } from "@/lib/metadata";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { caseStudyProjects, getProject } from "@/lib/projects";
+import type { ReactNode } from "react";
+import { JsonLd } from "@/components/json-ld";
+import { matColors } from "@/components/project-card";
 import { ProjectImage } from "@/components/project-image";
+import { DiscoverSticker } from "@/components/stickers/discover-sticker";
+import { caseStudyPage, pageMetadata } from "@/lib/metadata";
+import { caseStudyProjects, getProject, type Project } from "@/lib/projects";
+import { caseStudyJsonLd } from "@/lib/structured-data";
 
 type PageProps = { params: Promise<{ slug: string }> };
+
+export const dynamicParams = false;
 
 export function generateStaticParams() {
 	return caseStudyProjects.map((project) => ({ slug: project.slug }));
@@ -16,7 +23,35 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
 	const project = getProject((await params).slug);
 	if (!project?.caseStudy) notFound();
-	return pageMetadata(`/work/${project.slug}`, `${project.title} Case Study`, project.summary);
+	return pageMetadata(caseStudyPage(project));
+}
+
+function Chapter({ title, children }: { title: string; children: ReactNode }) {
+	return (
+		<section className='grid gap-x-16 gap-y-4 border-t-[1.5px] border-border py-[clamp(2rem,4vw,3.5rem)] lg:grid-cols-[1fr_1.7fr]'>
+			<h2 className='text-heading'>{title}</h2>
+			<div className='min-w-0'>{children}</div>
+		</section>
+	);
+}
+
+function ChapterText({ children }: { children: ReactNode }) {
+	return <p className='max-w-[36em] text-lg leading-relaxed text-pretty lg:text-xl lg:leading-relaxed'>{children}</p>;
+}
+
+function NextProject({ project }: { project: Project }) {
+	return (
+		<Link className='group mt-[clamp(3rem,6vw,6rem)] grid items-center gap-8 rounded-[1.75rem] border-[1.5px] border-border bg-surface p-6 sm:grid-cols-[1fr_1.1fr] sm:p-8 lg:gap-16 lg:p-12' href={`/work/${project.slug}`}>
+			<span>
+				<span className='block font-semibold text-muted'>Next project</span>
+				<span className='text-title mt-3 block font-display font-extrabold tracking-tight [font-stretch:112%] wrap-anywhere sm:text-[clamp(2rem,4vw,4rem)]'>{project.title}</span>
+				<ArrowRight aria-hidden className='mt-6 size-7 transition-transform duration-300 ease-settle group-hover:translate-x-2 motion-reduce:transition-none' />
+			</span>
+			<span className={`block rotate-[1.3deg] rounded-[1.25rem] p-4 transition-transform duration-500 ease-settle group-hover:rotate-0 motion-reduce:transition-none lg:p-6 ${matColors[project.color]}`}>
+				<ProjectImage className='rounded-[10px]' project={project} sizes='(min-width: 640px) 45vw, 85vw' />
+			</span>
+		</Link>
+	);
 }
 
 export default async function ProjectCaseStudy({ params }: PageProps) {
@@ -24,56 +59,105 @@ export default async function ProjectCaseStudy({ params }: PageProps) {
 	if (!project?.caseStudy) notFound();
 
 	const study = project.caseStudy;
+	const next = caseStudyProjects[(caseStudyProjects.indexOf(project) + 1) % caseStudyProjects.length];
+	const status = project.status.charAt(0).toUpperCase() + project.status.slice(1);
+	const facts = [{ label: "Status", value: status }, { label: "Period", value: project.year }, ...study.facts, { label: "Topics", value: project.tags.join(", ") }];
+	const developerLists = [
+		{ id: "architecture", title: "How it is built", items: study.architecture },
+		{ id: "constraints", title: "What I had to respect", items: study.constraints },
+	];
 
 	return (
-		<div className='min-h-screen bg-background text-foreground'>
-			<article className='mx-auto w-full max-w-6xl px-6 pb-24 pt-10 sm:pt-16'>
-				<Link className='inline-flex items-center gap-2 text-sm font-bold text-muted hover:text-accent' href='/work'>
-					<ArrowLeft className='size-4' /> Back to work
-				</Link>
+		<article className='page-wrap pb-[var(--section-gap)] pt-[clamp(1rem,3vw,2.5rem)]'>
+			<JsonLd data={caseStudyJsonLd(project, caseStudyPage(project))} />
+			<Link className='inline-flex min-h-11 items-center gap-2 font-semibold text-muted hover:text-foreground' href='/work'>
+				<ArrowLeft aria-hidden className='size-4' /> All projects
+			</Link>
 
-				<header className='mt-12 grid items-end gap-10 lg:grid-cols-[1fr_0.7fr]'>
-					<div>
-						<p className='text-xs font-bold uppercase tracking-[0.3em] text-accent'>{study.eyebrow}</p>
-						<h1 className='mt-5 text-5xl font-black leading-[0.9] sm:text-7xl'>{project.title}</h1>
-						<p className='mt-7 max-w-3xl text-lg leading-8 text-muted sm:text-xl'>{study.intro}</p>
+			<header className='mt-5 grid items-end gap-x-16 gap-y-6 lg:grid-cols-[1.5fr_1fr]'>
+				<h1 className='text-title wrap-anywhere'>{project.title}</h1>
+				<p className='text-lead'>{project.summary}</p>
+				{project.links.length > 0 ? (
+					<div className='flex flex-wrap gap-3 lg:col-span-full'>
+						{project.links.map((link, index) => (
+							<a className={buttonVariants({ variant: index === 0 ? "primary" : "outline", size: "lg" })} href={link.href} key={link.href} rel='noreferrer' target='_blank'>
+								{link.label}
+								<ArrowUpRight aria-hidden className='size-4' />
+							</a>
+						))}
 					</div>
-					<div className='grid grid-cols-2 gap-4 text-sm'>
-						<div className='border-l border-border pl-4'><p className='text-xs uppercase tracking-[0.16em] text-muted'>Status</p><p className='mt-2 font-bold capitalize'>{project.status}</p></div>
-						<div className='border-l border-border pl-4'><p className='text-xs uppercase tracking-[0.16em] text-muted'>Period</p><p className='mt-2 font-bold'>{project.year}</p></div>
-						<div className='col-span-2 border-l border-border pl-4'><p className='text-xs uppercase tracking-[0.16em] text-muted'>Context</p><p className='mt-2 font-bold'>{project.context}</p></div>
+				) : null}
+			</header>
+
+			<div className={`mt-[clamp(2.5rem,5vw,4.5rem)] rounded-[1.375rem] p-[clamp(1rem,3vw,3rem)] md:rounded-[2rem] ${matColors[project.color]}`}>
+				<ProjectImage className='rounded-[10px] shadow-[0_24px_50px_-12px_rgb(20_12_19/0.6)] md:rounded-[1.125rem]' priority project={project} sizes='(min-width: 1600px) 1384px, 90vw' />
+			</div>
+
+			<dl className='my-[clamp(2.5rem,5vw,4.5rem)] grid grid-cols-2 gap-x-6 gap-y-7 md:grid-cols-3 lg:flex lg:flex-wrap lg:justify-between lg:gap-x-12'>
+				{facts.map((fact) => (
+					<div key={fact.label}>
+						<dt className='text-muted'>{fact.label}</dt>
+						<dd className='mt-1 text-lg font-bold'>{fact.value}</dd>
 					</div>
-				</header>
+				))}
+			</dl>
 
-				<ProjectImage alt={project.imageAlt} className='mt-14 aspect-[4/3] border border-border' position={project.imagePosition} priority sizes='(min-width: 1152px) 1152px, 100vw' src={project.image} variant='thumbnail' />
+			<Chapter title='What it is'>
+				<ChapterText>{study.intro}</ChapterText>
+			</Chapter>
+			<Chapter title='The hard part'>
+				<ChapterText>{study.challenge}</ChapterText>
+			</Chapter>
+			<Chapter title='How I solved it'>
+				<ChapterText>{study.approach}</ChapterText>
+			</Chapter>
+			<Chapter title='Where it stands'>
+				<ChapterText>{study.result}</ChapterText>
+			</Chapter>
+			<Chapter title='For developers'>
+				<Accordion allowsMultipleExpanded className='rounded-[1.25rem] border-[1.5px] border-border' variant='surface'>
+					<Accordion.Item id='decisions'>
+						<Accordion.Heading>
+							<Accordion.Trigger className='min-h-14 text-lg font-bold'>
+								Decisions I made
+								<Accordion.Indicator />
+							</Accordion.Trigger>
+						</Accordion.Heading>
+						<Accordion.Panel>
+							<Accordion.Body className='grid gap-5 text-base leading-7'>
+								{study.decisions.map((decision) => (
+									<div key={decision.title}>
+										<h3 className='font-sans text-base leading-7 font-bold tracking-normal text-foreground [font-stretch:100%]'>{decision.title}</h3>
+										<p className='text-muted'>{decision.detail}</p>
+									</div>
+								))}
+							</Accordion.Body>
+						</Accordion.Panel>
+					</Accordion.Item>
+					{developerLists.map((list) => (
+						<Accordion.Item id={list.id} key={list.id}>
+							<Accordion.Heading>
+								<Accordion.Trigger className='min-h-14 text-lg font-bold'>
+									{list.title}
+									<Accordion.Indicator />
+								</Accordion.Trigger>
+							</Accordion.Heading>
+							<Accordion.Panel>
+								<Accordion.Body>
+									<ul className='grid list-disc gap-3 pl-5 text-base leading-7 text-muted'>
+										{list.items.map((item) => (
+											<li key={item}>{item}</li>
+										))}
+									</ul>
+								</Accordion.Body>
+							</Accordion.Panel>
+						</Accordion.Item>
+					))}
+				</Accordion>
+			</Chapter>
 
-				<div className='mt-16 grid gap-10 lg:grid-cols-[0.65fr_1fr]'>
-					<aside>
-						<p className='text-xs font-bold uppercase tracking-[0.2em] text-accent'>At a glance</p>
-						<dl className='mt-4 grid gap-4'>
-							{study.facts.map((fact) => (
-								<div className='border-l border-border pl-4' key={fact.label}>
-									<dt className='text-xs uppercase tracking-[0.14em] text-muted'>{fact.label}</dt>
-									<dd className='mt-1 font-bold'>{fact.value}</dd>
-								</div>
-							))}
-						</dl>
-
-						<p className='mt-10 text-xs font-bold uppercase tracking-[0.2em] text-accent'>Technologies</p>
-						<div className='mt-4 flex flex-wrap gap-2'>{project.tags.map((tag) => <span className='border border-border bg-surface px-3 py-1.5 text-xs font-bold' key={tag}>{tag}</span>)}</div>
-						<div className='mt-8 grid gap-3'>{project.links.map((link) => <a className='inline-flex items-center gap-2 text-sm font-bold text-accent hover:underline' href={link.href} key={link.href} rel='noreferrer' target='_blank'>{link.label}<ArrowUpRightFromSquare className='size-4' /></a>)}</div>
-					</aside>
-
-					<div className='grid gap-10'>
-						<section><h2 className='text-3xl font-black'>The challenge</h2><p className='mt-4 text-base leading-8 text-muted'>{study.challenge}</p></section>
-						<section><h2 className='text-3xl font-black'>Operating constraints</h2><ul className='mt-5 grid gap-3'>{study.constraints.map((constraint) => <li className='border-l-2 border-accent pl-4 text-base leading-7 text-muted' key={constraint}>{constraint}</li>)}</ul></section>
-						<section><h2 className='text-3xl font-black'>The approach</h2><p className='mt-4 text-base leading-8 text-muted'>{study.approach}</p></section>
-						<section><h2 className='text-3xl font-black'>System outline</h2><div className='mt-5 grid gap-px overflow-hidden border border-border bg-border sm:grid-cols-2'>{study.architecture.map((item, index) => <div className='bg-surface p-5' key={item}><p className='text-xs font-bold text-accent'>0{index + 1}</p><p className='mt-2 text-sm leading-6'>{item}</p></div>)}</div></section>
-						<section><h2 className='text-3xl font-black'>Selected decisions</h2><div className='mt-5 grid gap-3'>{study.decisions.map((decision, index) => <Card className='border border-border bg-surface p-5' key={decision.title}><p className='text-xs font-bold text-accent'>0{index + 1}</p><h3 className='mt-2 font-black'>{decision.title}</h3><p className='mt-2 text-sm leading-6 text-muted'>{decision.detail}</p></Card>)}</div></section>
-						<section><h2 className='text-3xl font-black'>The result</h2><p className='mt-4 text-base leading-8 text-muted'>{study.result}</p></section>
-					</div>
-				</div>
-			</article>
-		</div>
+			<DiscoverSticker id='reader' />
+			<NextProject project={next} />
+		</article>
 	);
 }

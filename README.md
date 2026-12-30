@@ -16,6 +16,7 @@ Local configuration is injected from the Infisical project referenced by `.infis
 ```bash
 bun run lint
 bun run typecheck
+bun test
 bun run build
 ```
 
@@ -29,11 +30,15 @@ HeroUI Pro authenticates while dependencies are installed. Add the licensed toke
 
 ## Social previews and search metadata
 
-`lib/metadata.ts` defines the production URL and shared Open Graph/Twitter image. Each route supplies its own title, description, and canonical path through `pageMetadata`. The interactive work page stays in `app/work/page.tsx`; its server metadata is exported by `app/work/layout.tsx`.
+`lib/metadata.ts` defines the production URL and shared Open Graph/Twitter image. Each route supplies its own title, description, and canonical path through `pageMetadata`. `lib/structured-data.ts` holds the Person and WebSite JSON-LD of the home page.
 
-Next.js generates `/sitemap.xml` through `app/sitemap.ts` and `/robots.txt` through `app/robots.ts`. The sitemap includes public pages and case studies, excluding the `/about` redirect. `/llms.txt` is a cached text route generated from the same project catalog for AI tools that support the convention; it is not a Google ranking signal.
+Next.js generates `/sitemap.xml` through `app/sitemap.ts` and `/robots.txt` through `app/robots.ts`. The sitemap includes public pages and case studies, but not the example sites. `/llms.txt` is a cached text route generated from the same project catalog for AI tools that support the convention; it is not a Google ranking signal.
 
-The 1200 × 630 banner is exported from the Penpot `Portfolio` file, on the `Social Preview` page (board `OG / TheDanniCraft / Start a project 01`, ID `76b2c126-1d02-804d-8008-bd91fffc4c22`). Its deployed asset is `public/og-image.png`. When replacing the artwork, export a PNG at 1×. Discord may retain an existing link preview after deployment; verify with a newly shared URL. Canonical URLs continue to point to the clean production paths.
+Every page has its own 1200 × 630 picture in `public/og`. `scripts/og-images.tsx` draws them: run `bun run og` after changing a title or a picture, and keep the alt texts in `lib/metadata.ts` in step. Discord may retain an existing link preview after deployment; verify with a newly shared URL. Canonical URLs continue to point to the clean production paths.
+
+## Example sites
+
+`public/examples` holds four self-made static sites of invented businesses, opened from the folders on the home page. They host their own fonts and send no request to another host. `next.config.ts` marks them as `noindex` and redirects `/examples/<name>` to the `index.html`, because their asset paths are relative. The pictures in the folders are in `public/examples/previews`; take new ones after changing a site.
 
 ## Privacy preferences
 
@@ -74,6 +79,8 @@ CAP_SECRET=...
 `HEROUI_AUTH_TOKEN` is required at build time so the licensed HeroUI Pro package can finish installation. It is not a public application variable and must never use the `NEXT_PUBLIC_` prefix. `NEXT_PUBLIC_PLAUSIBLE_SCRIPT_NAME` is optional and must also be marked as available at build time if configured because Next.js embeds public variables into the client bundle. The Chatwoot token and other server-only values must remain runtime secrets and must never use the `NEXT_PUBLIC_` prefix.
 
 `CAP_SECRET` is the secret belonging to the configured Cap site key, not the Cap dashboard administrator key.
+
+After resetting that secret in Cap, run `pwsh scripts/update-cap-secret.ps1`. It checks the new value against Cap and stores it in Infisical. Coolify reads it from there, so redeploy the application afterwards. A restart is not enough.
 
 ### Preview deployments
 

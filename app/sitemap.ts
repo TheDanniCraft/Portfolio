@@ -1,12 +1,17 @@
 import type { MetadataRoute } from "next";
+import { caseStudyPage, pages, siteUrl } from "@/lib/metadata";
 import { caseStudyProjects } from "@/lib/projects";
-import { siteUrl } from "@/lib/metadata";
+
+/** The picture that shows what a page is about, for the image search. */
+const pictures: Record<string, string> = {
+	[pages.home.path]: "/portrait-2026.webp",
+	[pages.about.path]: "/portrait-2026.webp",
+	...Object.fromEntries(caseStudyProjects.map((project) => [caseStudyPage(project).path, project.image])),
+};
 
 export default function sitemap(): MetadataRoute.Sitemap {
-	const staticRoutes = ["", "/work", "/case-studies", "/contact", "/legal/imprint", "/legal/privacy", "/legal/cookies", "/legal/privacy-requests"];
-	const caseStudies = caseStudyProjects.map((project) => `/work/${project.slug}`);
-
-	return [...staticRoutes, ...caseStudies].map((path) => ({
-		url: `${siteUrl}${path}`,
+	return [...Object.values(pages), ...caseStudyProjects.map(caseStudyPage)].map(({ path }) => ({
+		url: path === "/" ? siteUrl : `${siteUrl}${path}`,
+		...(pictures[path] ? { images: [`${siteUrl}${pictures[path]}`] } : {}),
 	}));
 }

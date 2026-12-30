@@ -1,0 +1,140 @@
+.glow {
+	position: absolute;
+	inset: 0;
+	z-index: -1;
+	pointer-events: none;
+	background:
+		radial-gradient(38% 52% at 52% 58%, rgb(255 203 46 / 0.2), transparent),
+		radial-gradient(34% 56% at 72% 46%, rgb(255 147 196 / 0.17), transparent),
+		radial-gradient(30% 60% at 88% 56%, rgb(224 38 30 / 0.3), transparent),
+		radial-gradient(26% 40% at 62% 30%, rgb(116 221 208 / 0.13), transparent);
+	mask-image: linear-gradient(#000 70%, transparent);
+}
+:global([data-theme="light"]) .glow {
+	opacity: 0.75;
+}
+
+.layout {
+	position: relative;
+	display: grid;
+}
+.copy {
+	position: relative;
+	z-index: 3;
+	padding-top: calc(var(--header-height) + 1.5rem);
+}
+
+.title {
+	font-size: clamp(1.6rem, 8.9vw, 5.25rem);
+	line-height: 0.98;
+	font-stretch: 104%;
+}
+.name {
+	display: block;
+	margin: 0 0 0.1em -0.03em;
+	color: var(--highlight-text);
+	font-size: 1.46em;
+	line-height: 0.92;
+	letter-spacing: -0.035em;
+	white-space: nowrap;
+}
+.action {
+	flex: 1 1 0;
+	padding-inline: 0.75rem;
+	white-space: nowrap;
+}
+
+/* On phones the strap of the badge comes out from behind this button. */
+.solid {
+	background: var(--background);
+}
+
+/* The portrait stands in front of a television that shows its test picture. */
+.stage {
+	position: relative;
+	height: 104vw;
+	margin-top: 0.625rem;
+}
+.television {
+	position: absolute;
+	inset: auto 0 0;
+	height: 80%;
+	padding: 0.625rem 0.625rem 0;
+	border-radius: 2.25rem 2.25rem 0 0;
+	background: var(--case);
+	box-shadow: inset 0 2px 0 rgb(255 255 255 / 0.13);
+}
+.portrait {
+	position: absolute;
+	bottom: 0;
+	left: 32%;
+	width: 94vw;
+	max-width: none;
+	height: auto;
+	transform: translateX(-52%);
+	pointer-events: none;
+}
+/* Wider than the stage, because the shoulders are too. */
+.fade {
+	position: absolute;
+	inset: auto -50vw -1px;
+	height: 24%;
+	pointer-events: none;
+	background: linear-gradient(transparent, var(--background));
+}
+:global([data-theme="light"]) .fade {
+	height: 12%;
+}
+
+@media (max-width: 22.4rem) {
+	.action {
+		flex-basis: 100%;
+	}
+}
+@media (min-width: 48rem) {
+	.action {
+		flex: none;
+		padding-inline: 1.875rem;
+	}
+	.stage {
+		height: clamp(26rem, 96vw, 47.5rem);
+	}
+	.portrait {
+		left: 34%;
+		width: auto;
+		height: 92%;
+	}
+}
+@media (min-width: 64rem) {
+	.layout {
+		grid-template-columns: minmax(0, 1.17fr) minmax(0, 1fr);
+		align-items: center;
+		gap: 1.5rem;
+	}
+	.copy {
+		padding-block: calc(var(--header-height) + 1rem) 3.5rem;
+	}
+	.title {
+		font-size: clamp(2.5rem, 5vw, 5.125rem);
+	}
+	.name {
+		font-size: 1.58em;
+	}
+	.stage {
+		align-self: end;
+		height: min(100svh, 67.5rem);
+		min-height: 38.75rem;
+		margin-top: 0;
+	}
+	.television {
+		right: 15%;
+		left: 2%;
+		height: 66%;
+		padding: 0.875rem 0.875rem 0;
+		border-radius: 2.75rem 2.75rem 0 0;
+	}
+	.portrait {
+		left: 41.5%;
+		height: 75.5%;
+	}
+}

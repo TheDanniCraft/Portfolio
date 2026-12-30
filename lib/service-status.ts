@@ -15,8 +15,8 @@ export type ServiceStatusSummary = {
 
 export type ServiceStatusBadge = { color: string; text: string };
 
-export const LOADING_SERVICE_STATUS: ServiceStatusBadge = { color: "#ffffff", text: "Loading..." };
-export const UNKNOWN_SERVICE_STATUS: ServiceStatusBadge = { color: "#ffffff", text: "Service status unknown" };
+export const LOADING_SERVICE_STATUS: ServiceStatusBadge = { color: "#8a8a8a", text: "Checking service status" };
+export const UNKNOWN_SERVICE_STATUS: ServiceStatusBadge = { color: "#8a8a8a", text: "Service status unknown" };
 
 export function serviceStatusBadge(summary: ServiceStatusSummary | null | undefined): ServiceStatusBadge {
 	if (!summary?.overallStatus) return UNKNOWN_SERVICE_STATUS;

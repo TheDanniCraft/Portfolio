@@ -1,89 +1,275 @@
 /*
- * HeroUI Theme Customization
- * Add this to your global.css after importing @heroui/styles
- * Only includes base variables from variables.css
- * @see https://heroui.com/docs/react/getting-started/theming
- * https://heroui.com/themes?hue=20.65888714218184&chroma=0.21719084500659672&lightness=0.6166879544458042&base=0&formRadius=medium&radius=extra-small
+ * TheDanniCraft theme for HeroUI.
+ * The palette is a TV test card, read left to right: bone, yellow, aqua, pink, red, plum.
+ * Objects (badge, printer, folders, keys) keep these colours in both modes; page colours switch.
  */
+:root {
+	--ink: #140c13;
+	--ink-raised: #1f151e;
+	--case: #2d1f2b;
+	--case-raised: #40303d;
+	--bone: #f6ede3;
+	--yellow: #ffcb2e;
+	--aqua: #74ddd0;
+	--pink: #ff93c4;
+	--red: #e0261e;
+	--red-deep: #8e130e;
+	--plum: #5b2a55;
 
-:root,
-.light,
-.default,
-[data-theme="light"],
-[data-theme="default"] {
-	/* Theme Colors (Light Mode) */
-	--accent: oklch(61.67% 0.2172 20.66);
-	--accent-foreground: oklch(99.11% 0 0);
-	--background: oklch(97.02% 0 20.66);
-	--border: oklch(90% 0 20.66);
-	--danger: oklch(65.32% 0.2328 357.76);
-	--danger-foreground: oklch(99.11% 0 0);
-	--default: oklch(94% 0 20.66);
-	--default-foreground: oklch(21.03% 0.0059 20.66);
-	--field-background: oklch(100% 0 20.66);
-	--field-foreground: oklch(21.03% 0 20.66);
-	--field-placeholder: oklch(55.17% 0 20.66);
-	--focus: oklch(61.67% 0.2172 20.66);
-	--foreground: oklch(21.03% 0 20.66);
-	--muted: oklch(55.17% 0 20.66);
-	--overlay: oklch(100% 0 20.66);
-	--overlay-foreground: oklch(21.03% 0 20.66);
-	--scrollbar: oklch(87.1% 0 20.66);
-	--segment: oklch(100% 0 20.66);
-	--segment-foreground: oklch(21.03% 0 20.66);
-	--separator: oklch(92% 0 20.66);
-	--success: oklch(73.29% 0.1935 122.83);
-	--success-foreground: oklch(21.03% 0.0059 122.83);
-	--surface: oklch(100% 0 20.66);
-	--surface-foreground: oklch(21.03% 0 20.66);
-	--surface-secondary: oklch(95.24% 0 20.66);
-	--surface-secondary-foreground: oklch(21.03% 0 20.66);
-	--surface-tertiary: oklch(93.73% 0 20.66);
-	--surface-tertiary-foreground: oklch(21.03% 0 20.66);
-	--warning: oklch(78.19% 0.1585 44.35);
-	--warning-foreground: oklch(21.03% 0.0059 44.35);
+	/* The highlight colour of the page. The Stream Deck key "Colour" switches it through data-highlight. */
+	--highlight: var(--yellow);
 
-	/* Border Radius */
-	--radius: 0.125rem;
-	--field-radius: 0.5rem;
+	--radius: 0.5rem;
+	--field-radius: 0.875rem;
+	--field-border-width: 1.5px;
 
-	/* Font Family */
-	/* Make sure to load Inter font in your app */
-	--font-sans: var(--font-inter);
+	--ease-settle: cubic-bezier(0.2, 0.9, 0.25, 1);
+	--ease-spring: cubic-bezier(0.3, 1.7, 0.5, 1);
+	--page-inset: clamp(1.25rem, 4.5vw, 4rem);
+	--section-gap: clamp(6rem, 12vw, 10.5rem);
+	--header-height: 4rem;
+
+	--font-sans: var(--font-hanken), system-ui, sans-serif;
+	--font-display: var(--font-anybody), "Arial Black", sans-serif;
+	--font-mono: var(--font-spline-mono), ui-monospace, monospace;
 }
 
+[data-highlight="aqua"] {
+	--highlight: var(--aqua);
+}
+[data-highlight="pink"] {
+	--highlight: var(--pink);
+}
+
+:root,
 .dark,
 [data-theme="dark"] {
 	color-scheme: dark;
-	/* Theme Colors (Dark Mode) */
-	--accent: oklch(61.67% 0.2172 20.66);
-	--accent-foreground: oklch(99.11% 0 0);
-	--background: oklch(12% 0 20.66);
-	--border: oklch(28% 0 20.66);
-	--danger: oklch(59.4% 0.1967 356.65);
-	--danger-foreground: oklch(99.11% 0 0);
-	--default: oklch(27.4% 0 20.66);
-	--default-foreground: oklch(99.11% 0 0);
-	--field-background: oklch(21.03% 0 20.66);
-	--field-foreground: oklch(99.11% 0 20.66);
-	--field-placeholder: oklch(70.5% 0 20.66);
-	--focus: oklch(61.67% 0.2172 20.66);
-	--foreground: oklch(99.11% 0 20.66);
-	--muted: oklch(70.5% 0 20.66);
-	--overlay: oklch(21.03% 0 20.66);
-	--overlay-foreground: oklch(99.11% 0 20.66);
-	--scrollbar: oklch(70.5% 0 20.66);
-	--segment: oklch(39.64% 0 20.66);
-	--segment-foreground: oklch(99.11% 0 20.66);
-	--separator: oklch(25% 0 20.66);
-	--success: oklch(73.29% 0.1935 122.83);
-	--success-foreground: oklch(21.03% 0.0059 122.83);
-	--surface: oklch(21.03% 0 20.66);
-	--surface-foreground: oklch(99.11% 0 20.66);
-	--surface-secondary: oklch(25.7% 0 20.66);
-	--surface-secondary-foreground: oklch(99.11% 0 20.66);
-	--surface-tertiary: oklch(27.21% 0 20.66);
-	--surface-tertiary-foreground: oklch(99.11% 0 20.66);
-	--warning: oklch(82.03% 0.1388 48.36);
-	--warning-foreground: oklch(21.03% 0.0059 48.36);
+	--background: #140c13;
+	--foreground: #f6ede3;
+	--muted: #c3b3bb;
+	--surface: #1f151e;
+	--surface-foreground: #f6ede3;
+	--surface-secondary: #2d1f2b;
+	--surface-secondary-foreground: #f6ede3;
+	--surface-tertiary: #40303d;
+	--surface-tertiary-foreground: #f6ede3;
+	--overlay: #241922;
+	--overlay-foreground: #f6ede3;
+	--default: #33252f;
+	--default-foreground: #f6ede3;
+	--segment: #514050;
+	--segment-foreground: #f6ede3;
+	--accent: #e0261e;
+	--accent-foreground: #ffffff;
+	--focus: var(--highlight);
+	--link: var(--highlight);
+	--highlight-text: var(--highlight);
+	--border: #3d303a;
+	--separator: #33272f;
+	--field-background: #1f151e;
+	--field-foreground: #f6ede3;
+	--field-placeholder: #a8979f;
+	--field-border: #7d6d77;
+	--scrollbar: #7d6d77;
+	--success: #46d160;
+	--success-foreground: #140c13;
+	--warning: #ffcb2e;
+	--warning-foreground: #140c13;
+	--danger: #ff7d74;
+	--danger-foreground: #140c13;
+	--drop: rgb(0 0 0 / 0.5);
+	--key-side: #a89b92;
+}
+
+.light,
+[data-theme="light"] {
+	color-scheme: light;
+	--background: #fdf8f0;
+	--foreground: #1a1018;
+	--muted: #5f4e59;
+	--surface: #f6ede1;
+	--surface-foreground: #1a1018;
+	--surface-secondary: #efe3d5;
+	--surface-secondary-foreground: #1a1018;
+	--surface-tertiary: #e7d8c8;
+	--surface-tertiary-foreground: #1a1018;
+	--overlay: #fffcf7;
+	--overlay-foreground: #1a1018;
+	--default: #eee2d4;
+	--default-foreground: #1a1018;
+	--segment: #fffcf7;
+	--segment-foreground: #1a1018;
+	--accent: #d2231b;
+	--accent-foreground: #ffffff;
+	--focus: #b8190f;
+	--link: var(--highlight-text);
+	--highlight-text: #c01c15;
+	--border: #dccfc1;
+	--separator: #e6dacb;
+	--field-background: #fffcf7;
+	--field-foreground: #1a1018;
+	--field-placeholder: #6e5d67;
+	--field-border: #8b7a84;
+	--scrollbar: #b7a6ab;
+	--success: #1f8a3b;
+	--success-foreground: #ffffff;
+	--warning: #a86400;
+	--warning-foreground: #ffffff;
+	--danger: #b8190f;
+	--danger-foreground: #ffffff;
+	--drop: rgb(80 50 60 / 0.28);
+	--key-side: #77656f;
+}
+[data-theme="light"][data-highlight="aqua"] {
+	--highlight-text: #0a6a60;
+}
+[data-theme="light"][data-highlight="pink"] {
+	--highlight-text: #a82562;
+}
+
+@theme inline {
+	--color-ink: var(--ink);
+	--color-ink-raised: var(--ink-raised);
+	--color-case: var(--case);
+	--color-case-raised: var(--case-raised);
+	--color-bone: var(--bone);
+	--color-yellow: var(--yellow);
+	--color-aqua: var(--aqua);
+	--color-pink: var(--pink);
+	--color-red: var(--red);
+	--color-red-deep: var(--red-deep);
+	--color-plum: var(--plum);
+	--color-highlight: var(--highlight);
+	--color-highlight-text: var(--highlight-text);
+	--font-sans: var(--font-sans);
+	--font-display: var(--font-display);
+	--font-mono: var(--font-mono);
+	--ease-settle: var(--ease-settle);
+	--ease-spring: var(--ease-spring);
+}
+
+@layer base {
+	html {
+		scroll-padding-top: calc(var(--header-height) + 1rem);
+		/* Dialogs hide the scrollbar. With its place always reserved, nothing behind them changes size. */
+		scrollbar-gutter: stable;
+		overflow-x: clip;
+	}
+	/* Where the header has a menu button; the menu itself is hidden on wider screens. */
+	@media (max-width: 67.99rem) {
+		html[data-menu-open] {
+			overflow: hidden;
+		}
+	}
+	@media (prefers-reduced-motion: no-preference) {
+		html {
+			scroll-behavior: smooth;
+		}
+	}
+	h1,
+	h2,
+	h3 {
+		font-family: var(--font-display);
+		font-weight: 800;
+		font-stretch: 112%;
+		line-height: 1;
+		letter-spacing: -0.025em;
+		text-wrap: balance;
+	}
+	::selection {
+		background: var(--highlight);
+		color: var(--ink);
+	}
+}
+
+/* Shared layout and type, so every page speaks the same language. */
+@utility page-wrap {
+	width: min(100% - 2 * var(--page-inset), 92.5rem);
+	margin-inline: auto;
+}
+@utility section-gap {
+	padding-block: var(--section-gap);
+}
+@utility text-title {
+	font-size: clamp(2.375rem, 5.6vw, 5.75rem);
+	line-height: 0.98;
+}
+@utility text-heading {
+	font-size: clamp(1.625rem, 2.5vw, 2.5rem);
+	line-height: 1.04;
+}
+@utility text-lead {
+	font-size: clamp(1.125rem, 1.45vw, 1.375rem);
+	line-height: 1.5;
+	max-width: 33em;
+	color: var(--muted);
+	text-wrap: pretty;
+}
+
+/* HeroUI buttons as real keys: they stand on an edge and go down when pressed. */
+@layer components {
+	.button {
+		height: 3rem;
+		padding-inline: 1.375rem;
+		border-radius: 0.875rem;
+		font-size: 1rem;
+		font-weight: 700;
+		transition:
+			transform 200ms var(--ease-settle),
+			box-shadow 200ms var(--ease-settle),
+			background-color 150ms;
+	}
+	.button--sm {
+		height: 2.75rem;
+		padding-inline: 1.125rem;
+	}
+	.button--lg {
+		height: 3.625rem;
+		padding-inline: 1.875rem;
+		border-radius: 1.0625rem;
+		font-size: 1.125rem;
+	}
+	.button--icon-only {
+		width: 3rem;
+		padding: 0;
+	}
+	.button--icon-only.button--sm {
+		width: 2.75rem;
+	}
+	.button--primary,
+	.button--secondary {
+		--key-edge: var(--red-deep);
+		box-shadow: 0 5px 0 var(--key-edge);
+	}
+	.button--secondary {
+		--button-bg: var(--foreground);
+		--button-bg-hover: var(--foreground);
+		--button-bg-pressed: var(--foreground);
+		--button-fg: var(--background);
+		--key-edge: var(--key-side);
+	}
+	.button--outline {
+		border-width: 1.5px;
+		border-color: var(--field-border);
+		--button-bg-hover: var(--foreground);
+		--button-bg-pressed: var(--foreground);
+	}
+	@media (hover: hover) {
+		.button--outline:hover {
+			color: var(--background);
+		}
+		.button--primary:hover,
+		.button--secondary:hover {
+			transform: translateY(2px);
+			box-shadow: 0 3px 0 var(--key-edge);
+		}
+	}
+	.button--primary:active,
+	.button--primary[data-pressed="true"],
+	.button--secondary:active,
+	.button--secondary[data-pressed="true"] {
+		transform: translateY(5px);
+		box-shadow: 0 0 0 var(--key-edge);
+	}
 }

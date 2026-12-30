@@ -1,0 +1,132 @@
+/* The height never depends on the photos, so a new hand cannot move the page. */
+.board {
+	position: relative;
+	isolation: isolate;
+	height: 50rem;
+}
+.title {
+	position: absolute;
+	inset: 0;
+	display: grid;
+	place-items: center;
+	color: var(--pink);
+	font: 900 47vw/1.45 var(--font-display);
+	font-stretch: 100%;
+	letter-spacing: -0.055em;
+	text-align: center;
+	user-select: none;
+	-webkit-user-select: none;
+}
+:global([data-highlight="aqua"]) .title {
+	color: var(--aqua);
+}
+
+.hand {
+	position: absolute;
+	inset: 0;
+}
+.hand[data-waiting] {
+	visibility: hidden;
+}
+
+/* --shape is the root of the aspect ratio, so wide and tall photos get the same area. */
+.seat {
+	position: absolute;
+	top: calc(var(--y) * 1%);
+	left: calc(var(--x) * 1%);
+	width: calc(var(--area) * var(--shape) * var(--zoom, 1) * 1%);
+	/* The table keeps its height below 48rem, so the photos stop growing before they reach the buttons. */
+	max-width: calc(var(--area) * var(--shape) * 0.28rem);
+	rotate: calc(var(--turn) + var(--lean));
+}
+.seat[data-seat="0"] { --x: 50; --y: 48; --area: 62; --turn: -3deg; }
+.seat[data-seat="1"] { --x: 26; --y: 16; --area: 44; --turn: -6deg; }
+.seat[data-seat="2"] { --x: 76; --y: 17; --area: 41; --turn: 5deg; }
+.seat[data-seat="3"] { --x: 34; --y: 80; --area: 46; --turn: 4deg; }
+.seat:nth-child(n + 5) {
+	display: none;
+}
+
+.photo {
+	padding: 7px 7px 0;
+	border-radius: 0.5rem;
+	background: var(--bone);
+	color: var(--ink);
+	box-shadow: 0 16px 30px -10px var(--drop);
+	cursor: grab;
+	touch-action: pan-y;
+	user-select: none;
+	-webkit-user-select: none;
+}
+.photo:active {
+	cursor: grabbing;
+}
+.photo:focus-visible {
+	outline: 3px solid var(--focus);
+	outline-offset: 3px;
+}
+.board:has(.hand):not([data-dealt]) .photo {
+	opacity: 0;
+}
+.picture {
+	width: 100%;
+	height: auto;
+	border-radius: 0.25rem;
+	background: #d9cdc2;
+	pointer-events: none;
+}
+.caption {
+	padding: 8px 3px 9px;
+	font-size: 0.875rem;
+	font-weight: 600;
+	line-height: 1.2;
+}
+.action {
+	padding-inline: 1rem;
+	white-space: nowrap;
+}
+
+@media (min-width: 48rem) {
+	.board {
+		height: clamp(37.5rem, 59vw, 57.5rem);
+	}
+	.title {
+		font-size: clamp(5.6rem, 25.5vw, 25rem);
+		line-height: 0.8;
+		white-space: nowrap;
+	}
+	.seat {
+		max-width: none;
+	}
+	.seat:nth-child(n + 5) {
+		display: list-item;
+	}
+	.seat[data-seat="0"] { --x: 50; --y: 58; --area: 25; --turn: -3deg; }
+	.seat[data-seat="1"] { --x: 12; --y: 27; --area: 18.5; --turn: -6deg; }
+	.seat[data-seat="2"] { --x: 37; --y: 16; --area: 15.5; --turn: 4deg; }
+	.seat[data-seat="3"] { --x: 71; --y: 20; --area: 17; --turn: -4deg; }
+	.seat[data-seat="4"] { --x: 87; --y: 68; --area: 18.5; --turn: 5deg; }
+	.seat[data-seat="5"] { --x: 20; --y: 79; --area: 17; --turn: 3deg; }
+	.photo {
+		padding: 10px 10px 0;
+		border-radius: 0.625rem;
+	}
+	.caption {
+		padding: 10px 4px 12px;
+		font-size: 0.9375rem;
+		line-height: 1.25;
+	}
+	.action {
+		padding-inline: 1.875rem;
+	}
+}
+@media (min-width: 48rem) and (max-width: 63.99rem) {
+	.seat {
+		--zoom: 1.3;
+	}
+}
+@media (prefers-reduced-motion: reduce) {
+	.board .photo {
+		opacity: 1 !important;
+	}
+}

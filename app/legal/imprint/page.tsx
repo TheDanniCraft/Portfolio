@@ -1,13 +1,12 @@
-import { pageMetadata } from "@/lib/metadata";
+import { pageMetadata, pages } from "@/lib/metadata";
 import { LegalPage } from "@/components/legal-page";
 
-export const metadata = pageMetadata("/legal/imprint", "Imprint", "Provider and contact information for TheDanniCraft.");
+export const metadata = pageMetadata(pages.imprint);
 
 export default function ImprintPage() {
 	return (
 		<LegalPage
 			activePath='/legal/imprint'
-			eyebrow='Legal'
 			title='Imprint'
 			intro='Provider information for this website in accordance with Section 5 of the German Digital Services Act (DDG).'
 			sections={[
@@ -24,7 +23,7 @@ export default function ImprintPage() {
 				},
 				{
 					title: "Contact",
-					content: <><p>Email: <a className='font-bold text-accent hover:underline' href='mailto:mail@thedannicraft.de'>mail@thedannicraft.de</a></p><p>Phone: <a className='font-bold text-accent hover:underline' href='tel:+4917666330972'>+49 176 66330972</a></p></>,
+					content: <><p>Email: <a href='mailto:mail@thedannicraft.de'>mail@thedannicraft.de</a></p><p>Phone: <a href='tel:+4917666330972'>+49 176 66330972</a></p></>,
 				},
 				{
 					title: "VAT identification number",
