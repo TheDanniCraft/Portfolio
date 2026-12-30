@@ -1,0 +1,449 @@
+.section {
+	--w-intro: min(74vw, 68rem);
+	--w-screens: min(82vw, 76rem);
+	--w-plug: min(86vw, 78rem);
+	--w-head: min(40vw, 32rem);
+	--w-workshop: min(74vw, 62rem);
+	--w-game: min(62vw, 52rem);
+	--w-bot: min(40vw, 28rem);
+	--w-sensors: min(54vw, 42rem);
+	--w-lamp: min(56vw, 44rem);
+	--w-end: min(56vw, 44rem);
+	/* The first panel starts where the logo in the header starts. */
+	--side: max(var(--page-inset), (100vw - 92.5rem) / 2);
+	--gap: clamp(2.5rem, 5vw, 6rem);
+	--panels: calc(
+		var(--w-intro) + var(--w-screens) + 100vw + var(--w-plug) + var(--w-head) + var(--w-workshop) + var(--w-game) + var(--w-bot) + var(--w-sensors) +
+			var(--w-lamp) + var(--w-end)
+	);
+	position: relative;
+	padding-block: var(--section-gap);
+}
+.track {
+	display: flex;
+	flex-direction: column;
+	gap: clamp(3.5rem, 8vw, 6rem);
+}
+.panel {
+	position: relative;
+	width: min(100% - 2 * var(--page-inset), 92.5rem);
+	margin-inline: auto;
+}
+.intro {
+	display: grid;
+	gap: 1.5rem;
+}
+.title {
+	max-width: 8em;
+	font: 800 clamp(2.25rem, 12.3vw, 3rem) / 0.95 var(--font-display);
+	font-stretch: 112%;
+	letter-spacing: -0.035em;
+	text-wrap: balance;
+}
+.intro p {
+	max-width: 34em;
+}
+.keepGoing {
+	display: none;
+	align-items: center;
+	gap: 0.625rem;
+	margin-top: 1.5rem;
+	color: var(--highlight-text);
+	font-weight: 700;
+}
+.heading {
+	font: 800 clamp(1.875rem, 3.5vw, 3.375rem) / 1 var(--font-display);
+	font-stretch: 112%;
+	letter-spacing: -0.03em;
+	text-wrap: balance;
+}
+.card {
+	padding: clamp(1.25rem, 2.4vw, 2.25rem);
+	border-radius: clamp(1.75rem, 2.8vw, 2.5rem);
+}
+.end {
+	display: grid;
+	align-content: center;
+	justify-items: start;
+	gap: 1.25rem;
+}
+.endTitle {
+	font: 800 clamp(2.25rem, 5vw, 4.75rem) / 0.98 var(--font-display);
+	font-stretch: 112%;
+	letter-spacing: -0.035em;
+	text-wrap: balance;
+}
+
+@media (min-width: 640px) {
+	.title {
+		font-size: clamp(3rem, 8.4vw, 8.5rem);
+		line-height: 0.92;
+	}
+}
+
+/* ---- websites and apps ---- */
+.screens {
+	display: flex;
+	flex-direction: column;
+	gap: clamp(1rem, 2.4svh, 1.5rem);
+	background: var(--plum);
+	color: #fff;
+	--focus: #fff;
+}
+.cardHead {
+	display: grid;
+	gap: 0.75rem 2rem;
+}
+.cardHead p {
+	max-width: 30em;
+	font-size: 1.125rem;
+	font-weight: 500;
+	line-height: 1.45;
+}
+.room {
+	container-type: size;
+	position: relative;
+	/* A fixed height, because the screen inside is measured from it. */
+	height: 27rem;
+}
+.mini {
+	--width: 1;
+	--smallest: 13.25rem;
+	/* A screen that gets wider than this stops looking like a computer. */
+	--widest: min(100cqw - 3rem, (100cqh - 1.5rem) * 1.6);
+	--stand: clamp(0, (var(--width) - 0.72) * 5, 1);
+	position: absolute;
+	left: 50%;
+	top: 0;
+	bottom: calc(1.5rem * var(--stand));
+	width: calc(var(--smallest) + (var(--widest) - var(--smallest)) * var(--width));
+	padding: 0.5625rem;
+	border-radius: calc(2.125rem - 1.125rem * var(--width));
+	background: #0b060a;
+	box-shadow: 0 0 0 1.5px #b58aad;
+	translate: -50% 0;
+}
+/* The lower half of a laptop, it comes in when the screen is wide enough for one. */
+.mini::after {
+	content: "";
+	position: absolute;
+	inset: 100% -1.5rem auto;
+	height: 1.125rem;
+	border-radius: 0.25rem 0.25rem 1.25rem 1.25rem;
+	background: linear-gradient(#cdb3c8, #7d6078);
+	opacity: var(--stand);
+}
+.miniSite {
+	container-type: size;
+	position: relative;
+	height: 100%;
+	overflow: hidden;
+	border-radius: calc(1.625rem - 1.0625rem * var(--width));
+	background: #fff8ee;
+	color: var(--ink);
+}
+.miniSite em {
+	width: max-content;
+	padding: 0.5625rem 1rem;
+	border-radius: 0.6875rem;
+	background: var(--red);
+	color: #fff;
+	font-size: 0.9375rem;
+	font-style: normal;
+	font-weight: 700;
+	line-height: 1.2;
+}
+.miniNav {
+	position: absolute;
+	inset: 0 0 auto;
+	display: flex;
+	align-items: center;
+	gap: 0.75rem;
+	height: 4rem;
+	padding-inline: 4%;
+}
+.miniNav b {
+	width: 1.75rem;
+	height: 1.75rem;
+	border-radius: 0.5625rem;
+	background: var(--red);
+}
+.miniNav strong {
+	margin-right: auto;
+	font: 800 1.125rem / 1 var(--font-display);
+	font-stretch: 112%;
+}
+.miniNav i {
+	width: 3.5rem;
+	height: 0.5rem;
+	border-radius: 99px;
+	background: #cdbeb0;
+}
+.miniHero {
+	position: absolute;
+	left: 4%;
+	top: 4.75rem;
+	width: 44%;
+	bottom: calc(31% + 1rem);
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	gap: 1.125rem;
+}
+.miniHero p {
+	font: 800 clamp(1.625rem, 5.6cqw, 3.75rem) / 0.98 var(--font-display);
+	font-stretch: 110%;
+	letter-spacing: -0.035em;
+}
+.miniArt {
+	position: absolute;
+	right: 4%;
+	top: 4.75rem;
+	width: 46%;
+	height: calc(69% - 5.75rem);
+	border-radius: 1.25rem;
+}
+.miniCards {
+	position: absolute;
+	inset: auto 4% 1.125rem;
+	display: grid;
+	grid-template-columns: repeat(3, 1fr);
+	gap: 1rem;
+	height: calc(31% - 1.125rem);
+}
+.miniCards > div {
+	display: flex;
+	flex-direction: column;
+	gap: 0.625rem;
+	padding: 0.625rem;
+	border-radius: 1rem;
+	background: #f1e4d4;
+}
+.miniCards b {
+	flex: 1;
+	border-radius: 0.625rem;
+}
+.miniCards i {
+	width: 62%;
+	height: 0.5rem;
+	border-radius: 99px;
+	background: #b9a898;
+}
+.miniTabs {
+	display: none;
+}
+@container (max-width: 560px) {
+	.miniNav {
+		height: 3.75rem;
+		padding: 0.5rem 1rem 0;
+	}
+	.miniNav i,
+	.miniNav em {
+		display: none;
+	}
+	.miniHero {
+		inset: 4rem 1rem auto;
+		width: auto;
+		gap: 0.75rem;
+	}
+	.miniHero p {
+		font-size: clamp(1.25rem, 9cqw, 2.375rem);
+	}
+	.miniArt {
+		inset: 12rem 1rem auto;
+		width: calc(100% - 2rem);
+		height: calc(100% - 21.25rem);
+	}
+	.miniCards {
+		inset: auto 1rem 4.25rem;
+		gap: 0.5rem;
+		height: 4.25rem;
+	}
+	.miniCards > div {
+		gap: 0.375rem;
+		padding: 0.375rem;
+		border-radius: 0.75rem;
+	}
+	.miniTabs {
+		position: absolute;
+		inset: auto 0 0;
+		display: flex;
+		align-items: center;
+		justify-content: space-around;
+		height: 3.5rem;
+		padding-inline: 0.75rem;
+		background: #f1e4d4;
+	}
+	.miniTabs i {
+		width: 1.375rem;
+		height: 1.375rem;
+		border-radius: 0.4375rem;
+		background: #b9a898;
+	}
+	.miniTabs i:first-child {
+		background: var(--red);
+	}
+}
+/* On low windows the cards give their room to the picture. */
+@container (max-height: 400px) {
+	.miniCards {
+		display: none;
+	}
+	.miniHero {
+		bottom: 1.125rem;
+	}
+	.miniArt {
+		height: calc(100% - 5.875rem);
+	}
+	.miniHero p {
+		font-size: clamp(1.25rem, 5vw, 2.75rem);
+	}
+}
+@container (max-height: 400px) and (max-width: 560px) {
+	.miniHero {
+		bottom: auto;
+	}
+	.miniHero p {
+		font-size: 1.25rem;
+	}
+	.miniHero em {
+		display: none;
+	}
+	.miniArt {
+		top: 8.5rem;
+		height: calc(100% - 12.75rem);
+	}
+}
+.widthControl {
+	display: grid;
+	grid-template-columns: auto minmax(0, 1fr) auto;
+	align-items: center;
+	gap: 1rem;
+	width: min(100%, 38rem);
+	margin-inline: auto;
+	font-weight: 700;
+	line-height: 1;
+}
+.slider {
+	display: block;
+}
+.sliderTrack {
+	height: 2.75rem;
+	border: 0 solid transparent;
+	border-inline-width: 1.375rem;
+	background: none;
+}
+.sliderTrack::before {
+	content: "";
+	position: absolute;
+	inset: 1.125rem -1.375rem;
+	border-radius: 99px;
+	background: rgb(255 255 255 / 0.38);
+}
+.sliderThumb {
+	width: 2.75rem;
+	height: 2.75rem;
+	border-radius: 50%;
+	background: none;
+	touch-action: none;
+}
+.sliderThumb::after {
+	width: 2.25rem;
+	height: 2.25rem;
+	border-radius: 50%;
+	background: var(--yellow);
+	box-shadow: 0 3px 0 #a87d00;
+}
+
+/* There is no room for a computer on a phone, so the whole site gets smaller the wider the screen is set. */
+@media (max-width: 767px) {
+	.mini {
+		--width: 0;
+		--scale: calc(1 - 0.65 * var(--width));
+		top: 50%;
+		bottom: auto;
+		/* From the full height of the phone to the shape of a laptop, however wide that one gets. */
+		height: calc(27rem + (var(--widest) / 1.6 - 27rem) * var(--width));
+		translate: -50% -50%;
+	}
+	.miniSite {
+		width: calc(100% / var(--scale));
+		height: calc(100% / var(--scale));
+		border-radius: calc((1.625rem - 1.0625rem * var(--width)) / var(--scale));
+		transform: scale(var(--scale));
+		transform-origin: 0 0;
+	}
+}
+@media (min-width: 600px) and (max-width: 767px) {
+	.mini {
+		--scale: calc(1 - 0.4 * var(--width));
+	}
+}
+@media (min-width: 768px) {
+	.cardHead {
+		grid-template-columns: 1fr minmax(0, 30rem);
+		align-items: center;
+	}
+	.room {
+		height: 30rem;
+	}
+}
+
+/* The same condition as in build-pin.tsx. */
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) and (min-width: 1024px) and (min-height: 640px) {
+	.section {
+		height: calc((var(--panels) + 10 * var(--gap) + 2 * var(--side) - 100vw) * 0.8 + 100svh);
+		padding: 0;
+		scroll-margin-top: calc(-1 * (var(--header-height) + 1rem));
+	}
+	.pin {
+		container-type: inline-size;
+		position: sticky;
+		top: 0;
+		height: 100svh;
+		overflow: clip;
+	}
+	.track {
+		position: relative;
+		flex-direction: row;
+		gap: var(--gap);
+		width: max-content;
+		height: 100%;
+		padding: 5.25rem var(--side) 1.625rem;
+		will-change: transform;
+	}
+	.track > * {
+		flex: none;
+	}
+	.panel {
+		margin: 0;
+	}
+	.intro {
+		align-content: center;
+		width: var(--w-intro);
+	}
+	.keepGoing {
+		display: flex;
+	}
+	.screens {
+		width: var(--w-screens);
+	}
+	.room {
+		flex: 1;
+		height: auto;
+		min-height: 0;
+	}
+	.end {
+		width: var(--w-end);
+	}
+}
+/* On low windows the screen is small, so its page gets smaller too instead of turning into the one of a phone. */
+@media (min-width: 1024px) and (max-height: 760px) {
+	.miniSite {
+		width: calc(100% / 0.6);
+		height: calc(100% / 0.6);
+		border-radius: calc((1.625rem - 1.0625rem * var(--width)) / 0.6);
+		transform: scale(0.6);
+		transform-origin: 0 0;
+	}
+}

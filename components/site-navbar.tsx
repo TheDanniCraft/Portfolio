@@ -1,172 +1,112 @@
 "use client";
 
-import { Display, Moon, Sun } from "@gravity-ui/icons";
-import { Navbar, Segment } from "@heroui-pro/react";
-import Link from "next/link";
-import { useTheme } from "next-themes";
-import { usePathname, useRouter } from "next/navigation";
+import { FileText } from "@gravity-ui/icons";
+import { Navbar } from "@heroui-pro/react";
 import { buttonVariants } from "@heroui/react";
-import { AvailabilityIndicator } from "@/components/availability-indicator";
-import { useSyncExternalStore } from "react";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { useEffect, useState, useSyncExternalStore } from "react";
+import { CvLink } from "@/components/cv-link";
+import { Logo } from "@/components/logo";
+import { ThemeSwitch } from "@/components/theme-switch";
 
 const navItems = [
-	{ href: "/work", label: "Work" },
-	{ href: "/case-studies", label: "Case Studies" },
-	{ href: "/contact", label: "Contact" },
+	{ href: "/#build", label: "What I build" },
+	{ href: "/#examples", label: "Examples" },
+	{ href: "/work", label: "Projects" },
+	{ href: "/about", label: "About me" },
 ];
 
-const LogoSVG = ({ size = 200 }) => (
-	<svg width={size} height={size} viewBox='0 0 6000 6000' preserveAspectRatio='xMidYMid meet'>
-		<g>
-			<g id='Player'>
-				<g id='Body'>
-					<rect x='2147.368' y='3347.368' width='600' height='300' style={{ fill: "#c3a884" }} />
-					<path d='M1847.368,3347.368l0,600l600,0l0,-300l-300,-0l0,-300l-300,0Z' style={{ fill: "#920e12" }} />
-					<path d='M1847.368,3947.368l0,-600l-300.066,0l0,300l-299.934,0l0,300l600,0Z' style={{ fill: "#800d11" }} />
-					<rect x='2447.368' y='3647.368' width='300' height='300' style={{ fill: "#8d0d11" }} />
-					<path d='M2747.368,3647.509c0,0.492 -0,-300.141 -0,-300.141l600,0l0,600l-300,0l-0,-300l-300,0.141Z' style={{ fill: "#800d11" }} />
-					<rect x='2747.368' y='3647.368' width='300' height='300' style={{ fill: "#920e12" }} />
-					<rect x='3347.368' y='3647.368' width='300' height='300' style={{ fill: "#770b0f" }} />
-					<rect x='947.368' y='3947.368' width='600' height='300' style={{ fill: "#860d11" }} />
-					<rect x='1547.368' y='3947.368' width='300' height='300' style={{ fill: "#ad1111" }} />
-					<rect x='1847.368' y='3947.368' width='1200' height='1800' style={{ fill: "#bd1313" }} />
-					<path d='M2447.368,4547.368l300,0l0,600l-300,0l0,300l-300,0l0,-600l300,0l0,-300Z' style={{ fill: "#9a0f0f" }} />
-					<rect x='3047.368' y='3947.368' width='300' height='300' style={{ fill: "#a51111" }} />
-					<rect x='3347.368' y='3947.368' width='300' height='300' style={{ fill: "#800d11" }} />
-					<rect x='3647.368' y='3947.368' width='300' height='300' style={{ fill: "#860d11" }} />
-					<rect x='947.368' y='4247.368' width='300' height='300' style={{ fill: "#8a0d11" }} />
-					<rect x='947.368' y='4547.368' width='300' height='1200' style={{ fill: "#920e12" }} />
-					<rect x='1247.368' y='4247.368' width='300' height='300' style={{ fill: "#b31212" }} />
-					<rect x='1247.368' y='4547.368' width='300' height='1200' style={{ fill: "#bd1313" }} />
-					<rect x='1547.368' y='4247.368' width='300' height='300' style={{ fill: "#9f1012" }} />
-					<rect x='1547.368' y='4547.368' width='300' height='1200' style={{ fill: "#a71113" }} />
-					<rect x='3047.368' y='4247.368' width='300' height='900' style={{ fill: "#a21012" }} />
-					<rect x='3047.368' y='5147.368' width='300' height='300' style={{ fill: "#a71113" }} />
-					<rect x='3047.368' y='5447.368' width='300' height='300' style={{ fill: "#a71113" }} />
-					<rect x='3347.368' y='4247.368' width='300' height='900' style={{ fill: "#a51111" }} />
-					<rect x='3347.368' y='5147.368' width='300' height='300' style={{ fill: "#9a0f0f" }} />
-					<rect x='3347.368' y='5447.368' width='300' height='300' style={{ fill: "#a51111" }} />
-					<rect x='3647.368' y='4247.368' width='300' height='300' style={{ fill: "#b31212" }} />
-					<rect x='3647.368' y='4547.368' width='300' height='1200' style={{ fill: "#bd1313" }} />
-				</g>
-
-				<g id='TV'>
-					<rect x='947.368' y='947.368' width='900' height='2100' style={{ fill: "#553b45" }} />
-					<rect x='1847.368' y='947.368' width='300' height='2100' style={{ fill: "#6f6572" }} />
-					<rect x='2147.368' y='2747.368' width='1800' height='300' style={{ fill: "#7d7380" }} />
-					<rect x='947.368' y='3047.368' width='900' height='300' style={{ fill: "#625664" }} />
-					<rect x='1847.368' y='3047.368' width='300' height='300' style={{ fill: "#60454e" }} />
-					<rect x='2147.368' y='3047.368' width='1800' height='300' style={{ fill: "#6c4f57" }} />
-
-					<g id='Screen'>
-						<rect x='2147.368' y='947.368' width='300' height='300' style={{ fill: "#ece20a" }} />
-						<rect x='2147.368' y='1247.368' width='300' height='1500' style={{ fill: "#fff51a" }} />
-						<rect x='2447.368' y='947.368' width='300' height='300' style={{ fill: "#08ded6" }} />
-						<rect x='2447.368' y='1247.368' width='300' height='1500' style={{ fill: "#1afff6" }} />
-						<rect x='2747.368' y='947.368' width='300' height='300' style={{ fill: "#19db10" }} />
-						<rect x='2747.368' y='1247.368' width='300' height='1500' style={{ fill: "#24ff1a" }} />
-						<rect x='3047.368' y='947.368' width='300' height='300' style={{ fill: "#ea0cd4" }} />
-						<rect x='3047.368' y='1247.368' width='300' height='1500' style={{ fill: "#ff1ae9" }} />
-						<rect x='3347.368' y='947.368' width='300' height='300' style={{ fill: "#8817b6" }} />
-						<rect x='3347.368' y='1247.368' width='300' height='1500' style={{ fill: "#9e1ad2" }} />
-						<rect x='3647.368' y='947.368' width='300' height='300' style={{ fill: "#6a15c7" }} />
-						<rect x='3647.368' y='1247.368' width='300' height='1500' style={{ fill: "#8118f3" }} />
-					</g>
-				</g>
-			</g>
-		</g>
-	</svg>
-);
-
-function BrandMark() {
-	return <LogoSVG size={32} />;
-}
+const subscribeToScroll = (onChange: () => void) => {
+	window.addEventListener("scroll", onChange, { passive: true });
+	return () => window.removeEventListener("scroll", onChange);
+};
 
 export function SiteNavbar() {
 	const pathname = usePathname();
-	const router = useRouter();
-	const { theme, setTheme } = useTheme();
-	const mounted = useSyncExternalStore(
-		() => () => {},
-		() => true,
-		() => false,
-	);
+	// Remembering the page the menu was opened on closes it on every navigation, including browser back.
+	const [menuOpenOn, setMenuOpenOn] = useState<string | null>(null);
+	const isMenuOpen = menuOpenOn === pathname;
+	const isScrolled = useSyncExternalStore(subscribeToScroll, () => window.scrollY > 24, () => false);
+	const isCurrent = (href: string) => pathname === href || pathname.startsWith(`${href}/`);
 
-	const iconClass = "size-4 text-muted";
+	// The Navbar locks the body, which makes the body a scroll box and drops the sticky header out of view.
+	useEffect(() => {
+		document.documentElement.toggleAttribute("data-menu-open", isMenuOpen);
+		if (!isMenuOpen) return;
+		// The page behind the menu can't be reached until the menu is closed.
+		const behind = [...document.querySelectorAll<HTMLElement>("#main, body footer")];
+		for (const element of behind) element.inert = true;
+		const onKeyDown = (event: KeyboardEvent) => {
+			if (event.key !== "Escape") return;
+			setMenuOpenOn(null);
+			document.querySelector<HTMLElement>("[data-menu-toggle]")?.focus();
+		};
+		document.addEventListener("keydown", onKeyDown);
+		return () => {
+			for (const element of behind) element.inert = false;
+			document.removeEventListener("keydown", onKeyDown);
+			document.documentElement.removeAttribute("data-menu-open");
+		};
+	}, [isMenuOpen]);
+
+	const contactHref = pathname === "/" ? "#enquiry" : "/contact";
 
 	return (
-		<Navbar aria-label='Global navigation' className='border-border border-b bg-background/90 backdrop-blur' maxWidth='xl' navigate={router.push} position='sticky' shouldBlockScroll={false}>
-			<Navbar.Header>
-				<Navbar.MenuToggle className='md:hidden' />
-
+		<Navbar
+			aria-label='Main'
+			className={`transition-colors duration-300 ${isScrolled || isMenuOpen ? "" : "bg-transparent!"}`}
+			isMenuOpen={isMenuOpen}
+			maxWidth='full'
+			onMenuOpenChange={(open) => setMenuOpenOn(open ? pathname : null)}
+			position='sticky'
+			shouldBlockScroll={false}
+		>
+			<Navbar.Header className='page-wrap max-w-none gap-2 px-0 sm:gap-3'>
 				<Navbar.Brand>
-					<Link className='flex items-center' href='/'>
-						<BrandMark />
-						<span className='font-bold'>TheDanniCraft</span>
+					<Link className='group flex min-h-11 items-center gap-2 font-display text-base whitespace-nowrap min-[22rem]:gap-3 min-[22rem]:text-lg font-extrabold tracking-tight [font-stretch:112%] sm:text-xl' href='/'>
+						<Logo className='transition-transform duration-500 ease-spring group-hover:-rotate-8 group-hover:scale-110 motion-reduce:transition-none' crop='tv' size={40} />
+						Daniel Trui
 					</Link>
 				</Navbar.Brand>
-
 				<Navbar.Spacer />
-
-				<Navbar.Content className='hidden gap-0 md:flex'>
-					<Navbar.Item className={`font-bold ${pathname === "/" ? "text-accent" : ""}`} href='/' isCurrent={pathname === "/"}>
-						Home
-					</Navbar.Item>
-
+				<Navbar.Content className='hidden min-[68rem]:flex'>
 					{navItems.map((item) => (
-						<Navbar.Item className={`font-bold ${pathname === item.href ? "text-accent" : ""}`} key={item.href} href={item.href} isCurrent={pathname === item.href}>
+						<Navbar.Item className='min-h-11 text-base font-semibold whitespace-nowrap text-muted data-[current=true]:text-foreground' href={item.href} isCurrent={isCurrent(item.href)} key={item.href}>
 							{item.label}
 						</Navbar.Item>
 					))}
 				</Navbar.Content>
-
-				<Navbar.Spacer />
-
-				<Navbar.Content>
-					<Navbar.Item aria-label='availability' className='hidden lg:flex'>
-						<AvailabilityIndicator compact />
-					</Navbar.Item>
-
-					<Navbar.Item aria-label='cta' className='hidden sm:flex'>
-						<Link className={buttonVariants({ variant: "primary" })} href='/contact'>
-							Book Me
-						</Link>
-					</Navbar.Item>
-
-					<Navbar.Separator className='hidden sm:block' />
-
-					<Navbar.Item aria-label='Theme switcher' className='hidden sm:flex' render={(props) => <a {...props} />}>
-						{mounted && theme ? (
-							<Segment className='gap-0' selectedKey={theme} onSelectionChange={(key) => setTheme(String(key))} size='sm'>
-								<Segment.Item aria-label='Light' className='size-7 px-0' id='light'>
-									<Sun className={iconClass} />
-								</Segment.Item>
-
-								<Segment.Item aria-label='Dark' className='size-7 px-0' id='dark'>
-									<Moon className={iconClass} />
-								</Segment.Item>
-
-								<Segment.Item aria-label='System' className='size-7 px-0' id='system'>
-									<Display className={iconClass} />
-								</Segment.Item>
-							</Segment>
-						) : (
-							<div aria-hidden className='h-7 w-21' />
-						)}
-					</Navbar.Item>
-				</Navbar.Content>
+				<div className='hidden min-[68rem]:block'>
+					<ThemeSwitch />
+				</div>
+				<CvLink aria-label='View my CV' className={`${buttonVariants({ variant: "outline", size: "sm" })} shrink-0 max-[22rem]:px-3!`}>
+					<FileText aria-hidden className='size-4' />
+					<span>
+						<span className='hidden sm:inline'>View </span>CV
+					</span>
+				</CvLink>
+				<Link className={`${buttonVariants({ variant: "primary", size: "sm" })} hidden md:inline-flex`} href={contactHref}>
+					Let&apos;s talk
+				</Link>
+				<Navbar.MenuToggle aria-expanded={isMenuOpen} data-menu-toggle className='size-11 shrink-0 rounded-xl bg-background min-[68rem]:hidden' srLabel={isMenuOpen ? "Close menu" : "Open menu"} />
 			</Navbar.Header>
 
-			<Navbar.Menu>
-				<Navbar.MenuItem href='/' isCurrent={pathname === "/"}>
-					Home
-				</Navbar.MenuItem>
-
-				{navItems.map((item) => (
-					<Navbar.MenuItem className='font-bold' key={item.href} href={item.href} isCurrent={pathname === item.href}>
+			<Navbar.Menu className='min-[68rem]:hidden' inert={!isMenuOpen}>
+				{[{ href: "/", label: "Home" }, ...navItems, { href: contactHref, label: "Let's talk" }].map((item) => (
+					<Navbar.MenuItem
+						className='min-h-14 font-display text-[clamp(1.75rem,8vw,3rem)] font-extrabold tracking-tight data-[current=true]:text-highlight-text'
+						href={item.href}
+						isCurrent={item.href === "/" ? pathname === "/" : isCurrent(item.href)}
+						key={item.label}
+						onClick={() => setMenuOpenOn(null)}
+					>
 						{item.label}
 					</Navbar.MenuItem>
 				))}
+				<div className='mt-6'>
+					<ThemeSwitch withLabel />
+				</div>
 			</Navbar.Menu>
 		</Navbar>
 	);

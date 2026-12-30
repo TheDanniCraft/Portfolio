@@ -1,0 +1,257 @@
+/*
+ * A point without size: everything hangs from here. The script puts it at the top edge of the page or under the button
+ * on phones, next to the face.
+ * It must not get a z-index or transform, so the strap can hang behind the text and the badge in front of everything.
+ */
+.lanyard {
+	position: absolute;
+	top: 0;
+	left: calc(100% - 12.5vw - 4px);
+	width: 0;
+	height: 0;
+}
+.strap {
+	position: absolute;
+	z-index: 2;
+	width: 1px;
+	max-width: none;
+	height: 1px;
+	overflow: visible;
+	pointer-events: none;
+}
+.strap path {
+	fill: none;
+	stroke: var(--highlight);
+	stroke-width: 14;
+	stroke-linejoin: round;
+}
+.strap text {
+	fill: var(--ink);
+	font: 800 7px/1 var(--font-display);
+	font-stretch: 125%;
+	letter-spacing: 0.09em;
+	white-space: pre;
+}
+
+.badge {
+	--corner: 15px;
+	--width: clamp(84px, 25vw, 112px);
+	position: absolute;
+	top: 0;
+	left: calc(var(--width) / -2);
+	z-index: 30;
+	width: var(--width);
+	height: calc(var(--width) * 1.53);
+	transform: translateY(-120%);
+	transform-origin: 50% 0;
+	perspective: 1000px;
+	cursor: grab;
+	touch-action: pan-y;
+	-webkit-touch-callout: none;
+	user-select: none;
+	-webkit-user-select: none;
+}
+.badge * {
+	pointer-events: none;
+}
+.badge:active {
+	cursor: grabbing;
+}
+.badge:focus-visible {
+	outline: 3px solid var(--focus);
+	outline-offset: 5px;
+	border-radius: 20px;
+}
+.clip {
+	position: absolute;
+	top: -9px;
+	left: 50%;
+	z-index: 3;
+	width: 26px;
+	height: 26px;
+	margin-left: -13px;
+	border-radius: 9px 9px 12px 12px;
+	background: linear-gradient(90deg, #8f8088, #efe4e2 45%, #77696f);
+	box-shadow: 0 3px 6px rgb(0 0 0 / 0.4);
+}
+.card {
+	position: absolute;
+	inset: 10px 0 0;
+	transform-style: preserve-3d;
+}
+.edge {
+	position: absolute;
+	inset: 0;
+	border-radius: var(--corner);
+	background: #cbbdb1;
+}
+.side {
+	position: absolute;
+	inset: 0;
+	display: flex;
+	flex-direction: column;
+	padding: 24px 9px 0;
+	overflow: hidden;
+	border-radius: var(--corner);
+	color: var(--ink);
+	text-align: left;
+	backface-visibility: hidden;
+	-webkit-backface-visibility: hidden;
+	box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.4);
+}
+.front {
+	background: var(--bone);
+	transform: translateZ(3px);
+}
+.back {
+	background: var(--aqua);
+	transform: rotateY(180deg) translateZ(3px);
+}
+.slot {
+	position: absolute;
+	top: 9px;
+	left: 50%;
+	width: 34px;
+	height: 7px;
+	margin-left: -17px;
+	border-radius: 9px;
+	background: var(--ink);
+	opacity: 0.85;
+}
+.picture {
+	position: relative;
+	display: grid;
+	flex: 1;
+	place-items: center;
+	margin-bottom: 8px;
+	overflow: hidden;
+	border-radius: 11px;
+	background: var(--highlight);
+}
+.logo {
+	width: 76%;
+	height: auto;
+}
+.photo {
+	object-fit: cover;
+	object-position: 38% 12%;
+	transform: scale(1.45);
+	transform-origin: 38% 22%;
+}
+.name {
+	font: 800 calc(var(--width) * 0.138) / 1 var(--font-display);
+	font-stretch: 108%;
+	letter-spacing: -0.03em;
+	white-space: nowrap;
+}
+.role {
+	margin: 3px 0 7px;
+	font-size: max(11px, calc(var(--width) * 0.107));
+	font-weight: 600;
+	line-height: 1.3;
+	white-space: nowrap;
+}
+.bars {
+	flex: none;
+	height: 9px;
+	margin-inline: -9px;
+}
+.shine {
+	position: absolute;
+	inset: 0;
+	background: linear-gradient(105deg, transparent 32%, rgb(255 255 255 / 0.5) 48%, rgb(255 255 255 / 0.12) 56%, transparent 68%);
+	transform: translateX(-110%);
+}
+.hint {
+	position: absolute;
+	top: 0;
+	left: 0;
+	z-index: 30;
+	padding: 7px 10px;
+	border-radius: 11px;
+	background: var(--ink);
+	color: var(--bone);
+	font-size: 13px;
+	font-weight: 600;
+	line-height: 1;
+	white-space: nowrap;
+	opacity: 0;
+	transform: translateX(-50%);
+	transition: opacity 500ms;
+	pointer-events: none;
+}
+.hint[data-visible="true"] {
+	opacity: 1;
+}
+
+@media (min-width: 48rem) {
+	.lanyard {
+		/* Stays next to the portrait on screens wider than the page. */
+		left: min(100% - 94px, 50% + 41rem);
+	}
+	.strap path {
+		stroke-width: 25;
+	}
+	.strap text {
+		font-size: 10.5px;
+	}
+	.badge {
+		--corner: 20px;
+		--width: 192px;
+		height: 284px;
+	}
+	.clip {
+		width: 34px;
+		height: 32px;
+		margin-left: -17px;
+	}
+	.side {
+		padding: 30px 14px 0;
+	}
+	.slot {
+		top: 11px;
+		width: 44px;
+		height: 9px;
+		margin-left: -22px;
+	}
+	.picture {
+		margin-bottom: 12px;
+		border-radius: 12px;
+	}
+	.name {
+		font-size: 24px;
+	}
+	.role {
+		margin: 4px 0 12px;
+		font-size: 14px;
+	}
+	.bars {
+		height: 14px;
+		margin-inline: -14px;
+	}
+	.hint {
+		padding: 9px 14px;
+		font-size: 15px;
+	}
+}
+@media (min-width: 48rem) and (max-width: 63.99rem) {
+	.badge {
+		--width: 160px;
+		height: 240px;
+	}
+	.name {
+		font-size: 20px;
+	}
+}
+@media (min-width: 64rem) and (max-width: 79.9rem) {
+	.badge {
+		--width: 148px;
+		height: 222px;
+	}
+	.name {
+		font-size: 19px;
+	}
+	.role {
+		font-size: 13px;
+	}
+}

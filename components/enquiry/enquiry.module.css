@@ -1,0 +1,234 @@
+.station {
+	display: grid;
+	justify-items: center;
+}
+
+.printer {
+	position: relative;
+	z-index: 1;
+	width: min(100%, 28.75rem);
+	height: 5.25rem;
+	border-radius: 1.5rem 1.5rem 1rem 1rem;
+	background: linear-gradient(#4b3947, var(--case) 60%);
+	box-shadow:
+		inset 0 2px 0 rgb(255 255 255 / 0.18),
+		0 18px 30px -12px var(--drop);
+}
+.bars {
+	position: absolute;
+	left: 1.625rem;
+	top: 1.375rem;
+	width: 4.625rem;
+	height: 0.75rem;
+	overflow: hidden;
+	border-radius: 0.25rem;
+}
+.light {
+	position: absolute;
+	right: 1.625rem;
+	top: 1.375rem;
+	width: 0.75rem;
+	height: 0.75rem;
+	border-radius: 50%;
+	background: #46d160;
+}
+.printer[data-printing] .light,
+.printer[data-sending] .light {
+	animation: blink 160ms steps(2) infinite;
+}
+.printer[data-sending] .light {
+	animation-duration: 700ms;
+}
+@keyframes blink {
+	50% {
+		background: #0c3d18;
+	}
+}
+.slot {
+	position: absolute;
+	inset: auto 1.625rem 0.875rem;
+	height: 0.8125rem;
+	border-radius: 0.5rem;
+	background: #050305;
+	box-shadow:
+		inset 0 3px 5px #000,
+		0 1px 0 rgb(255 255 255 / 0.18);
+}
+
+/* Everything above the slot is still inside the printer. */
+.feed {
+	position: relative;
+	z-index: 2;
+	width: min(100% - 4.5rem, 23.75rem);
+	margin-top: -1.25rem;
+	clip-path: inset(0 -100vw -120vh -100vw);
+}
+.slip {
+	--tooth: 9px;
+	position: relative;
+	padding: 2.5rem 1.625rem 2.25rem;
+	background: linear-gradient(#cfc4ba, var(--bone) 34px);
+	color: var(--ink);
+	font: 500 1rem/1.4 var(--font-mono);
+	transform-origin: 50% 0;
+	user-select: none;
+	/* Cuts the hairline that rounding leaves under the teeth. */
+	clip-path: inset(0 0 1.5px);
+	mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% / calc(2 * var(--tooth)) 100%;
+}
+.shop {
+	font: 800 1.5625rem/1 var(--font-display);
+	font-stretch: 125%;
+	letter-spacing: -0.01em;
+	text-align: center;
+}
+.small {
+	margin-top: 0.5rem;
+	font-size: 0.875rem;
+	text-align: center;
+}
+.block {
+	margin-top: 1rem;
+	padding-top: 0.875rem;
+	border-top: 2px dashed rgb(20 12 19 / 0.4);
+}
+.row {
+	display: flex;
+	justify-content: space-between;
+	gap: 1rem;
+	min-height: 1.8125rem;
+}
+.row[data-item] > :last-child {
+	flex: none;
+	white-space: nowrap;
+}
+.row span + span {
+	min-width: 0;
+	overflow-wrap: anywhere;
+	color: #5d4d57;
+	text-align: right;
+}
+.quote {
+	display: -webkit-box;
+	margin-top: 0.625rem;
+	overflow: hidden;
+	overflow-wrap: anywhere;
+	font-size: 0.9375rem;
+	-webkit-box-orient: vertical;
+	-webkit-line-clamp: 6;
+}
+.total {
+	font-size: 1.25rem;
+	font-weight: 600;
+}
+.total .row span + span {
+	color: inherit;
+}
+.barcode {
+	height: 2.75rem;
+	margin-top: 1.25rem;
+	background: repeating-linear-gradient(90deg, var(--ink) 0 3px, #0000 3px 5px, var(--ink) 5px 6px, #0000 6px 10px, var(--ink) 10px 14px, #0000 14px 16px, var(--ink) 16px 17px, #0000 17px 21px);
+}
+
+.tearHint {
+	display: none;
+	align-items: center;
+	gap: 0.5rem;
+	margin-top: 1rem;
+	font-weight: 700;
+	color: var(--highlight-text);
+	transition: opacity 200ms;
+}
+.tearHint[data-hidden],
+.feed:has([data-held]) + .tearHint {
+	opacity: 0;
+}
+@media (hover: hover) and (pointer: fine) {
+	.tearHint {
+		display: flex;
+	}
+	.slip {
+		cursor: grab;
+	}
+	.slip[data-held] {
+		cursor: grabbing;
+	}
+	.feed:has(.slip:hover) + .tearHint svg {
+		animation: nudge 600ms ease-in-out;
+	}
+}
+@keyframes nudge {
+	50% {
+		transform: translateY(6px);
+	}
+}
+
+@media (max-width: 47.99rem) {
+	.slip {
+		padding-inline: 1.25rem;
+		font-size: 0.875rem;
+	}
+	.shop {
+		font-size: 1.3125rem;
+		font-stretch: 112%;
+	}
+	.row {
+		gap: 0.5rem;
+	}
+	.total {
+		font-size: 1rem;
+	}
+}
+@media (max-width: 24.3rem) {
+	.feed {
+		width: calc(100% - 3.25rem);
+	}
+	.slip {
+		font-size: 0.8125rem;
+		letter-spacing: -0.02em;
+	}
+	.shop {
+		font-size: 1.1875rem;
+	}
+	.row[data-item] {
+		flex-wrap: wrap;
+		gap: 0 0.5rem;
+		padding-bottom: 0.375rem;
+	}
+	.row[data-item] > :last-child {
+		margin-left: auto;
+	}
+}
+
+/* The Cap widget draws itself in a shadow root and takes its look from these variables. */
+.check {
+	--cap-widget-width: 100%;
+	--cap-widget-height: 3.625rem;
+	--cap-background: var(--field-background);
+	--cap-border-color: var(--field-border);
+	--cap-border-radius: 1.0625rem;
+	--cap-color: var(--field-foreground);
+	--cap-checkbox-border: 1.5px solid var(--field-border);
+	--cap-spinner-color: var(--highlight-text);
+	--cap-spinner-background-color: var(--border);
+	--cap-focus-ring: var(--focus);
+	--cap-troubleshoot-color: var(--highlight-text);
+	--cap-font: var(--font-sans);
+	--cap-font-size: 1rem;
+	--cap-font-weight: 600;
+	display: block;
+	width: 100%;
+	min-height: 3.625rem;
+}
+.check:not(:defined) {
+	border: 1px solid var(--field-border);
+	border-radius: 1.0625rem;
+	background: var(--field-background);
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.printer .light,
+	.tearHint svg {
+		animation: none !important;
+	}
+}

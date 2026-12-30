@@ -1,0 +1,137 @@
+.window {
+	container-type: size;
+	position: relative;
+	height: 100%;
+	overflow: hidden;
+	border-radius: 1.25rem;
+	background: #33204a;
+}
+.room {
+	position: absolute;
+	left: 0;
+	bottom: 0;
+	width: 100cqh;
+	height: 100%;
+	overflow: visible;
+}
+.lit,
+.beam {
+	fill: var(--light);
+}
+.lit {
+	fill-opacity: var(--glow);
+}
+.beam {
+	fill-opacity: calc(var(--glow) * 0.3);
+}
+.night {
+	fill: #0c0618;
+	fill-opacity: var(--shade);
+}
+/* 9 : 19.5, as tall as the room allows */
+.phone {
+	--height: min(92cqh, 32rem);
+	position: absolute;
+	right: 5cqw;
+	top: 50%;
+	height: var(--height);
+	aspect-ratio: 9 / 19.5;
+	padding: calc(var(--height) * 0.018);
+	border-radius: calc(var(--height) * 0.066);
+	background: #0b060a;
+	box-shadow:
+		0 0 0 1.5px #7d6d77,
+		0 18px 24px -8px rgb(0 0 0 / 0.6);
+	translate: 0 -50%;
+}
+.island {
+	position: absolute;
+	left: 35%;
+	top: 3.4%;
+	z-index: 1;
+	width: 30%;
+	height: 3.8%;
+	border-radius: 99px;
+	background: #0b060a;
+}
+.screen {
+	display: flex;
+	flex-direction: column;
+	height: 100%;
+	padding: calc(var(--height) * 0.1) 0.875rem 1rem;
+	border-radius: calc(var(--height) * 0.05);
+	background: #fffaf3;
+	color: var(--ink);
+}
+.name {
+	font: 800 1.1875rem / 1.05 var(--font-display);
+	letter-spacing: -0.02em;
+}
+.state {
+	margin-top: 0.25rem;
+	color: #5d4d57;
+	font-size: 0.875rem;
+	font-weight: 600;
+	line-height: 1.3;
+}
+.bulb {
+	flex: 1;
+	min-height: 2rem;
+	margin-block: 0.875rem;
+	border-radius: 1.25rem;
+	background: color-mix(in srgb, var(--light) calc(var(--glow) * 92% + 8%), #3b2a4a);
+}
+.slider {
+	--focus: var(--red-deep);
+	display: block;
+}
+.slider + .slider {
+	margin-top: 0.5rem;
+}
+.label {
+	display: block;
+	font-size: 0.875rem;
+	font-weight: 650;
+	line-height: 1.2;
+}
+.track {
+	height: 2.75rem;
+	border: 0 solid transparent;
+	border-inline-width: 0.875rem;
+	background: none;
+}
+.track::before {
+	content: "";
+	position: absolute;
+	inset: 0.625rem -0.875rem;
+	border-radius: 99px;
+}
+.tone::before {
+	background: linear-gradient(90deg, rgb(255 168 60) 1rem, rgb(255 128 190) 50%, rgb(108 214 255) calc(100% - 1rem));
+}
+.brightness::before {
+	background: linear-gradient(90deg, #3b2a4a, var(--light));
+}
+.thumb {
+	width: 2.75rem;
+	height: 2.75rem;
+	border-radius: 50%;
+	background: none;
+	touch-action: none;
+}
+.thumb::after {
+	width: 1.75rem;
+	height: 1.75rem;
+	border: 3px solid var(--ink);
+	border-radius: 50%;
+	background: #fff;
+}
+@container (max-width: 600px) {
+	.phone {
+		right: 0.75rem;
+	}
+	/* The lamp moves into the free strip beside the phone. It stands at 45.8% of the drawing. */
+	.room {
+		left: calc((100cqw - 0.75rem - 92cqh * 9 / 19.5) / 2 - 45.8cqh);
+	}
+}

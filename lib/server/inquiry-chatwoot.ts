@@ -2,6 +2,7 @@ import "server-only";
 
 import { createHash } from "node:crypto";
 import { z } from "zod";
+import { type Inquiry, inquiryNote, inquirySummary } from "@/lib/inquiry";
 
 const chatwootEnvironmentSchema = z.object({
 	CHATWOOT_BASE_URL: z.string().url(),
@@ -9,20 +10,6 @@ const chatwootEnvironmentSchema = z.object({
 	CHATWOOT_INBOX_ID: z.coerce.number().int().positive(),
 	CHATWOOT_API_ACCESS_TOKEN: z.string().min(1),
 });
-
-const subjectLabels = {
-	"general-inquiry": "General inquiry",
-	"new-product-build": "New product build",
-	"redesign-optimization": "Redesign and optimization",
-	"technical-advisory": "Technical advisory",
-} as const;
-
-type Inquiry = {
-	name: string;
-	email: string;
-	subject: keyof typeof subjectLabels;
-	message: string;
-};
 
 type ChatwootEnvironment = z.infer<typeof chatwootEnvironmentSchema>;
 
@@ -160,14 +147,8 @@ export async function createInquiryConversation(inquiry: Inquiry, inquiryId: str
 
 	try {
 		const { contact, sourceId, inquiry: normalizedInquiry } = await getOrCreateContact(environment, inquiry);
-		const subjectLabel = subjectLabels[normalizedInquiry.subject];
+		const subjectLabel = inquirySummary(normalizedInquiry.kinds);
 		const mailSubject = `Project inquiry: ${subjectLabel}`;
-		const inquiryNote = [
-			`New portfolio inquiry from ${normalizedInquiry.name} <${normalizedInquiry.email}>`,
-			`Subject: ${subjectLabel}`,
-			"",
-			normalizedInquiry.message,
-		].join("\n");
 		const conversation = conversationSchema.parse(
 			await requestChatwoot(environment, "conversation creation", "/conversations", {
 				method: "POST",
@@ -183,7 +164,7 @@ export async function createInquiryConversation(inquiry: Inquiry, inquiryId: str
 						mail_subject: mailSubject,
 					},
 					message: {
-						content: inquiryNote,
+						content: inquiryNote(normalizedInquiry),
 						message_type: "outgoing",
 						private: true,
 						content_type: "text",

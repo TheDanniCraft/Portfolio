@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Halflap Joinery: tables, shelving, stairs and kitchens in solid timber</title>
+<meta name="description" content="Halflap is a joinery workshop. Solid timber furniture and fittings held together by the joint, not by screws. Draw your piece online and start a request.">
+<meta name="theme-color" content="#bcd4e1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M2 4h12v12H2zM18 4h12v24H18V16h-4v12H2V20h12v-4h4z' fill='%2310288f'/%3E%3C/svg%3E">
+<meta name="robots" content="noindex">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="TheDanniCraft">
+<meta property="og:title" content="Halflap, a joinery workshop">
+<meta property="og:description" content="Example page by TheDanniCraft: a website for a joinery workshop where you draw your own piece of furniture.">
+<meta property="og:url" content="https://thedannicraft.de/examples/craft/index.html">
+<meta property="og:image" content="https://thedannicraft.de/og/example-craft.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Halflap, a joinery workshop, example page by TheDanniCraft">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="fonts/mona-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#timber">Skip to the timbers</a>
+<div class="example-bar"><p>Example page by TheDanniCraft</p><a href="/#examples">Back<span>&nbsp;to TheDanniCraft</span></a></div>
+<header class="hero" id="top">
+  <nav class="nav" aria-label="Main"><a href="#timber">Timber</a><a href="#build">What we build</a><a href="#visit">Workshop</a><a class="btn" href="#draw">Draw your piece</a></nav>
+  <p class="word" aria-hidden="true">Halflap</p>
+  <div class="joint" id="joint"><picture><source media="(max-width:699px)" srcset="img/hero-m.webp"><img src="img/hero.webp" alt="Two oak beams about to slot into each other: a half-lap joint" fetchpriority="high"></picture><canvas id="jc" aria-hidden="true"></canvas></div>
+  <div class="claim">
+    <h1><span class="vh">Halflap Joinery. </span>Furniture held together by the wood itself</h1>
+    <p>Two pieces, half cut from each, and they never let go. We build tables, shelving, stairs and kitchens this way.</p>
+  </div>
+  <div class="fit"><label for="lift">Push the joint together</label><input type="range" id="lift" min="0" max="100" value="18"><output id="liftv" for="lift">Open</output></div>
+</header>
+
+<main>
+<section class="timber" id="timber">
+  <div class="th">
+    <h2>Pick a timber. It changes with you.</h2>
+    <div class="years"><label for="age">See it <output id="agev">new</output></label><input type="range" id="age" min="0" max="100" value="0"><span class="ends"><span>New</span><span>Ten years on</span></span></div>
+  </div>
+  <fieldset class="planks" id="planks"><legend class="vh">Timber</legend>
+    <label class="pl"><input type="radio" name="wood" value="0" checked><span class="pi" style="--n:url(img/w00.webp);--o:url(img/w01.webp)"></span><span class="pn">Oak</span><span class="pd">Hard, open grain, forgives a family. Turns from straw to honey.</span><span class="pp">Tables, stairs, worktops</span></label>
+    <label class="pl"><input type="radio" name="wood" value="1"><span class="pi" style="--n:url(img/w10.webp);--o:url(img/w11.webp)"></span><span class="pn">Walnut</span><span class="pd">Dark and calm, easy to cut cleanly. Slowly gets lighter in the sun.</span><span class="pp">Sideboards, desks</span></label>
+    <label class="pl"><input type="radio" name="wood" value="2"><span class="pi" style="--n:url(img/w20.webp);--o:url(img/w21.webp)"></span><span class="pn">Ash</span><span class="pd">The palest and the most springy. Warms up to the colour of butter.</span><span class="pp">Benches, shelving</span></label>
+    <label class="pl"><input type="radio" name="wood" value="3"><span class="pi" style="--n:url(img/w30.webp);--o:url(img/w31.webp)"></span><span class="pn">Cherry</span><span class="pd">Smooth as soap. No timber changes more: pink at first, deep red later.</span><span class="pp">Cabinets, bedrooms</span></label>
+  </fieldset>
+</section>
+
+<section class="build" id="build">
+  <h2>What leaves the workshop</h2>
+  <div class="works">
+    <figure class="wk a"><img src="img/stairs.webp" width="1300" height="1300" loading="lazy" alt="Oak staircase behind a screen of upright slats"><figcaption><h3>Stairs</h3><p>Closed or open treads, with a slatted screen instead of a rail. Fitted in two days, and you can walk on them the same evening.</p></figcaption></figure>
+    <figure class="wk b"><img src="img/kitchen.webp" width="1300" height="1300" loading="lazy" alt="Kitchen with blue fronts, oak worktop and a free-standing oak table"><figcaption><h3>Kitchens</h3><p>Solid worktops, painted fronts, a table where an island would be. We plan around the appliances you already own.</p></figcaption></figure>
+    <figure class="wk c"><img src="img/window.webp" width="1300" height="1300" loading="lazy" alt="Oak window with a long bench and drawers below it"><figcaption><h3>Windows and seats</h3><p>New sashes for old openings. If there is room below, we make it a place to sit with drawers underneath.</p></figcaption></figure>
+    <figure class="wk d"><img src="img/library.webp" width="1300" height="1300" loading="lazy" alt="Wall-high walnut shelving"><figcaption><h3>Shelving</h3><p>Uprights and shelves lock into each other, so it stands straight without a back. It moves house with you.</p></figcaption></figure>
+  </div>
+</section>
+
+<section class="draw" id="draw">
+  <div class="dh"><h2>Draw your piece</h2><p>Set the size and see it built. The drawing goes along with your request, so our first call can start with the real thing.</p></div>
+  <div class="bench">
+    <div class="stage" id="stage"><canvas id="dc" role="img" aria-label="Your piece in three dimensions"></canvas><svg id="dims" aria-hidden="true"></svg><p class="hint" id="hint">Drag to turn it</p></div>
+    <form class="set" id="set">
+      <fieldset class="kinds"><legend>Piece</legend>
+        <label><input type="radio" name="kind" value="table" checked><span>Table</span></label><label><input type="radio" name="kind" value="shelf"><span>Shelving</span></label><label><input type="radio" name="kind" value="sideboard"><span>Sideboard</span></label><label><input type="radio" name="kind" value="bench"><span>Bench</span></label></fieldset>
+      <fieldset class="kinds"><legend>Timber</legend>
+        <label><input type="radio" name="wood2" value="0" checked><span>Oak</span></label><label><input type="radio" name="wood2" value="1"><span>Walnut</span></label><label><input type="radio" name="wood2" value="2"><span>Ash</span></label><label><input type="radio" name="wood2" value="3"><span>Cherry</span></label></fieldset>
+      <div class="sl"><label for="l">Length</label><output id="lo" for="l"></output><input type="range" id="l"></div>
+      <div class="sl"><label for="d">Depth</label><output id="do" for="d"></output><input type="range" id="d"></div>
+      <div class="sl"><label for="h">Height</label><output id="ho" for="h"></output><input type="range" id="h"></div>
+      <dl class="facts" aria-live="polite"><div><dt>Guide price</dt><dd id="price"></dd></div><div><dt>Weight</dt><dd id="kg"></dd></div><div><dt id="seatk">Seats</dt><dd id="seat"></dd></div><div><dt>Ready in</dt><dd id="wk"></dd></div></dl>
+    </form>
+  </div>
+  <form class="req" id="req" novalidate>
+    <h3>Send us this drawing</h3>
+    <p class="mine" id="mine"></p>
+    <div class="fl"><label for="name">Name</label><input id="name" autocomplete="name"><p class="err" id="e-name"></p></div>
+    <div class="fl"><label for="mail">Email</label><input id="mail" type="email" autocomplete="email"><p class="err" id="e-mail"></p></div>
+    <div class="fl wide"><label for="note">Where will it stand? Anything we should know?</label><textarea id="note" rows="3"></textarea></div>
+    <button class="btn" type="submit">Start the request</button>
+    <div class="done" id="done" tabindex="-1" hidden></div>
+  </form>
+</section>
+
+<section class="how">
+  <h2>From drawing to doorstep</h2>
+  <ol>
+    <li><b>We call you</b><span>Within two working days. Twenty minutes, no charge.</span></li>
+    <li><b>We measure</b><span>At your place, with timber samples to put on the floor.</span></li>
+    <li><b>You sign a drawing</b><span>Fixed price, fixed week. A third is due now.</span></li>
+    <li><b>We cut and fit</b><span>Come by and watch if you like. Then we bring it and set it level.</span></li>
+  </ol>
+</section>
+</main>
+<footer class="foot" id="visit">
+  <div class="fr"><p class="big">The door is open on Fridays, two to six.</p>
+  <address>Halflap Joinery<br>Unit 4, Old Rope Yard<br>Exampleton<br><a href="tel:+15555550178">(555) 555-0178</a><br><a href="mailto:bench@halflap.example.com">bench@halflap.example.com</a></address></div>
+  <p class="word" aria-hidden="true">Halflap</p>
+  <p class="cr">Concept by TheDanniCraft</p>
+</footer>
+<script src="script.js"></script>
+</body>
+</html>
