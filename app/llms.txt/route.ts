@@ -1,5 +1,6 @@
 import { siteDescription, siteUrl } from "@/lib/metadata";
 import { caseStudyProjects } from "@/lib/projects";
+import { cvUrl } from "@/lib/site";
 
 export const dynamic = "force-static";
 
@@ -12,13 +13,14 @@ export function GET() {
 		"",
 		`> ${siteDescription}`,
 		"",
-		"The portfolio of Daniel Trui, an independent product engineer based in Hockenheim, Germany. Work includes web applications, developer tools, games, and automation. For project inquiries, use the contact page.",
+		"The portfolio of Daniel Trui, a software developer who builds websites, apps, games, bots, Stream Deck plugins and other tools for clients and also runs independent products. For project inquiries, use the contact page.",
 		"",
 		"## Main pages",
 		"",
-		`- [Home](${siteUrl}/): Introduction and capabilities.`,
-		`- [Selected work](${siteUrl}/work): Full project catalog, including current status and technology choices.`,
-		`- [Case studies](${siteUrl}/case-studies): Engineering approaches, architecture, decisions, and outcomes.`,
+		`- [Home](${siteUrl}/): What Daniel builds, example sites and current projects.`,
+		`- [Projects](${siteUrl}/work): All projects with links to try them.`,
+		`- [About](${siteUrl}/about): Background, experience and skills.`,
+		`- [CV](${siteUrl}${cvUrl}): Curriculum vitae as a PDF.`,
 		`- [Contact](${siteUrl}/contact): Project inquiries and professional profiles.`,
 		"",
 		"## Project case studies",

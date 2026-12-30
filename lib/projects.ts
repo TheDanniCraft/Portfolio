@@ -1,4 +1,4 @@
-export type ProjectCategory = "web-apps" | "open-source" | "discord" | "experiments";
+export type ProjectCategory = "web-apps" | "stream-deck" | "open-source" | "discord" | "experiments";
 export type ProjectStatus = "active" | "maintained" | "completed" | "archived" | "retired";
 
 export type ProjectLink = {
@@ -7,7 +7,8 @@ export type ProjectLink = {
 };
 
 export type CaseStudy = {
-	eyebrow: string;
+	/** Title and description in search results. */
+	search: { title: string; description: string };
 	intro: string;
 	facts: Array<{ label: string; value: string }>;
 	challenge: string;
@@ -18,20 +19,33 @@ export type CaseStudy = {
 	result: string;
 };
 
+/** "screen" fills the frame. "mark" is a logo centred on its own background colour. */
+export type ProjectArtwork = {
+	kind: "screen" | "mark";
+	background: string;
+	position?: string;
+	pixelated?: boolean;
+};
+
 export type Project = {
 	slug: string;
 	title: string;
 	summary: string;
-	description: string;
 	tags: string[];
 	category: ProjectCategory;
 	status: ProjectStatus;
 	context: string;
 	year: string;
 	featured: boolean;
+	/** Short sticker on the picture. */
+	badge?: string;
+	/** Colour of the mat behind the picture. */
+	color: "yellow" | "aqua" | "pink" | "red" | "plum";
+	/** Lists the project under Open source even when its main category is another one. */
+	openSource?: boolean;
 	image: string;
 	imageAlt: string;
-	imagePosition?: string;
+	artwork: ProjectArtwork;
 	links: ProjectLink[];
 	caseStudy?: CaseStudy;
 };
@@ -40,83 +54,112 @@ export const projects: Project[] = [
 	{
 		slug: "clipify",
 		title: "Clipify",
-		summary: "A hosted Twitch product that keeps streams active by playing and controlling existing clips through browser-source overlays.",
-		description: "A full-stack Twitch platform for overlays, clip playlists, live playback controls, channel point integrations, creator pages, and team workflows.",
+		summary: "A web app that plays a streamer's own Twitch clips during breaks, so the stream never stands still.",
 		tags: ["Next.js", "Twitch", "SaaS"],
 		category: "web-apps",
+		openSource: true,
 		status: "active",
 		context: "Independent SaaS",
-		year: "2025—Now",
+		year: "2025 to now",
 		featured: true,
-		image: "/projects/clipify-penpot.png",
-		imageAlt: "Clipify dashboard presented in a custom project thumbnail",
-		imagePosition: "center",
-		links: [{ label: "Visit Clipify", href: "https://clipify.us" }],
+		badge: "Live product",
+		color: "pink",
+		image: "/projects/clipify.png",
+		imageAlt: "Clipify dashboard with a list of overlays",
+		artwork: { kind: "screen", background: "#5b0fc4", position: "left" },
+		links: [
+			{ label: "Visit Clipify", href: "https://clipify.us" },
+			{ label: "View code", href: "https://github.com/TheDanniCraft/clipify" },
+		],
 		caseStudy: {
-			eyebrow: "Active SaaS",
-			intro: "Clipify is a hosted Twitch playback system for creators who want their existing clips to keep a stream active during breaks or unattended periods. A configured overlay runs as a browser source in streaming software, while the dashboard, playlists, channel-point integration, and remote controller manage what viewers see.",
+			search: {
+				title: "Clipify, a Twitch clip player for stream breaks",
+				description: "Clipify plays a streamer's own Twitch clips during breaks, in OBS or Streamlabs. How Daniel Trui built the web app, the overlay and the remote control.",
+			},
+			intro: "Clipify plays a streamer's own Twitch clips while they take a break. The streamer adds one link to their streaming software, picks the clips on the website, and can control playback from a phone or a second screen.",
 			facts: [
-				{ label: "Product", value: "Hosted SaaS" },
-				{ label: "Primary surface", value: "OBS browser source" },
-				{ label: "Source", value: "Open source" },
+				{ label: "Works with", value: "OBS and Streamlabs" },
+				{ label: "Source code", value: "Open source" },
 			],
-			challenge: "A clip player looks simple in isolation, but a live-streaming product has several states that must agree. Creator configuration, Twitch events, a remote control surface, the playback queue, and the browser-source overlay all need to stay synchronized without asking a streamer to install or operate another local application.",
-			constraints: [
-				"The playback surface must work as a browser source inside common streaming software.",
-				"Dashboard and remote-control actions must reach an already-running overlay with little friction.",
-				"Twitch authentication, clip data, chat commands, and channel-point events depend on external APIs and event delivery.",
-				"Free and paid capabilities need explicit entitlement checks without splitting the product into separate experiences.",
+			challenge: "Playing clips is the easy part. The hard part is that the settings, the remote control, chat requests and the video on stream all have to agree at every moment, and the streamer should not have to install anything.",
+			approach: "I split Clipify into three parts: a dashboard for setup, an overlay that plays the clips on stream, and a remote control for quick actions. A live connection keeps them in step, so pressing Skip on a phone changes what viewers see.",
+			result: "Clipify is live at clipify.us, with a free plan and a paid plan. The code is open source, and I keep developing it.",
+			decisions: [
+				{ title: "Setup and live control are separate", detail: "The dashboard is for setup, the remote control is for quick actions during a stream, and the overlay only plays clips." },
+				{ title: "The server decides what is playing", detail: "The queue, mute and visibility live on the server, so no single browser tab has to stay open." },
+				{ title: "Teams do not share accounts", detail: "Every overlay and playlist checks who owns it and who may edit it, so moderators can help with their own login." },
+				{ title: "The overlay stays small", detail: "It loads only what it needs to play clips. Billing and account settings never reach the stream." },
 			],
-			approach: "I separated the product into clear operating surfaces: a dashboard for durable configuration, a lightweight overlay for playback, and a live controller for moment-to-moment actions. Server-side resource boundaries connect overlays, playlists, queues, creators, and collaborators; real-time messages then carry only the state changes the active player needs.",
 			architecture: [
 				"Next.js application with typed server actions and a Drizzle-backed relational data model.",
 				"Dedicated overlay and controller routes connected through a real-time WebSocket channel.",
 				"Twitch authentication and EventSub-driven integrations for channel activity and rewards.",
 				"Permission and entitlement boundaries for owners, collaborators, and plan-specific resources.",
 			],
-			decisions: [
-				{ title: "Separate setup from live operation", detail: "The dashboard owns configuration; the controller exposes immediate playback actions; the overlay remains focused on rendering. Each surface stays legible for its actual job." },
-				{ title: "Treat playback as shared state", detail: "Queues, mute and visibility changes, and manual clip actions are coordinated through server-side state and real-time messages instead of relying on one browser tab." },
-				{ title: "Model access at the resource boundary", detail: "Overlay and playlist operations check ownership, collaborator permissions, and retained plan access so team workflows do not require account sharing." },
-				{ title: "Keep the viewer-facing runtime lean", detail: "The browser source receives the information required to play and present clips while management, billing, and account concerns stay outside the broadcast surface." },
+			constraints: [
+				"The playback surface must work as a browser source inside common streaming software.",
+				"Dashboard and remote-control actions must reach an already-running overlay with little friction.",
+				"Twitch authentication, clip data, chat commands, and channel-point events depend on external APIs and event delivery.",
+				"Free and paid capabilities need explicit entitlement checks without splitting the product into separate experiences.",
 			],
-			result: "Clipify ships as a hosted, open-source product with plug-and-play browser-source overlays, reusable playlists, multiple playback strategies, a live remote controller, Twitch channel-point integration, and collaborator workflows. The result is one coherent system spanning creator setup, event handling, playback, and live operation rather than a collection of disconnected streaming utilities.",
 		},
+	},
+	{
+		slug: "babbler-awards",
+		title: "Babbler Awards",
+		summary: "Custom work for the German Twitch streamer DerDummbabbler. Viewers suggest clips and vote, and the winners are announced live on stream.",
+		tags: ["Next.js", "Twitch", "Custom work"],
+		category: "web-apps",
+		status: "active",
+		context: "Custom work for a streamer",
+		year: "2026",
+		featured: true,
+		badge: "Custom work",
+		color: "plum",
+		image: "/projects/babbler-awards.webp",
+		imageAlt: "Results page of the Babbler Awards 2026 with three nominees and the winner",
+		artwork: { kind: "screen", background: "#101010", position: "top" },
+		links: [{ label: "See the awards", href: "https://babblerawards.clipify.us" }],
 	},
 	{
 		slug: "cs2-companion",
 		title: "CS2 Companion",
-		summary: "A local-first Counter-Strike 2 dashboard built for Stream Deck.",
-		description: "Live match data, local session tracking, contextual round recaps, and quick-start profiles, with optional FACEIT and Leetify analytics in Pro.",
+		summary: "Stream Deck keys that show your live Counter-Strike 2 match: health, money, score and round timer.",
 		tags: ["Stream Deck", "CS2", "Local-first"],
-		category: "web-apps",
+		category: "stream-deck",
 		status: "active",
 		context: "Independent Stream Deck plugin",
-		year: "2026—Now",
+		year: "2026 to now",
 		featured: true,
+		badge: "On Elgato",
+		color: "yellow",
 		image: "/projects/cs2-companion.png",
 		imageAlt: "CS2 Companion live match dashboard on Stream Deck",
-		imagePosition: "center",
+		artwork: { kind: "screen", background: "#080b0f", position: "left" },
 		links: [
 			{ label: "View on Elgato", href: "https://marketplace.elgato.com/product/cs2-companion-b6381b73-7155-407a-b6df-b3efef0c9040" },
-			{ label: "View Pro", href: "https://marketplace.elgato.com/product/cs2-companion-pro-6f0ccf42-6392-4979-b8a7-8389353255ab" },
+			{ label: "Pro version", href: "https://marketplace.elgato.com/product/cs2-companion-pro-6f0ccf42-6392-4979-b8a7-8389353255ab" },
 		],
 		caseStudy: {
-			eyebrow: "Published Stream Deck Product",
-			intro: "CS2 Companion turns a Stream Deck into a persistent, glanceable view of a Counter-Strike 2 match. It surfaces the state that normally requires returning to the game or opening another service, while keeping the core experience local and available even when the game is not the active window.",
+			search: {
+				title: "CS2 Companion, live CS2 stats on your Stream Deck",
+				description: "Health, money, score and round timer from your Counter-Strike 2 match on Stream Deck keys. How Daniel Trui built the plugin for the Elgato Marketplace.",
+			},
+			intro: "CS2 Companion shows your running Counter-Strike 2 match on a Stream Deck: health, money, score, round timer and more, each on its own key. You see it at a glance, even when the game is not in front.",
 			facts: [
-				{ label: "Distribution", value: "Elgato Marketplace" },
-				{ label: "Data source", value: "CS2 Game State Integration" },
-				{ label: "Operating model", value: "Local-first" },
+				{ label: "Available on", value: "Elgato Marketplace" },
+				{ label: "Runs on", value: "Windows" },
+				{ label: "Account needed", value: "No" },
 			],
-			challenge: "Counter-Strike exposes useful live state, but that information is designed for the active game rather than a small secondary control surface. The product needed to translate a changing match payload into keys that remain legible at a glance, respond to different match phases, and continue to be useful when the player is tabbed out.",
-			constraints: [
-				"Stream Deck keys provide limited space, so each action needs a clear hierarchy and useful fallback state.",
-				"Game State Integration exposes different values depending on the current round, player state, and spectating context.",
-				"Setup must not require game injection, modification, or manual configuration beyond installing the plugin and restarting CS2.",
-				"Provider credentials and local match history must remain on the user's machine.",
+			challenge: "The game shares a lot of live data, but a Stream Deck key is tiny. Each key has to be readable in a split second, and what the game reports changes with the round, the game mode and whether you are playing or watching.",
+			approach: "The plugin reads the data that Counter-Strike 2 itself offers, without changing the game. Each key shows one thing and says so clearly when there is nothing to show. Your match history is saved on your own computer.",
+			result: "CS2 Companion and CS2 Companion Pro are both available on the Elgato Marketplace. Setup is automatic: install the plugin and restart the game once.",
+			decisions: [
+				{ title: "One key, one value", detail: "Each key shows a single value with its own label, colour and time period instead of a tiny statistics page." },
+				{ title: "The basics work without an account", detail: "Live data and session history need no login and no cloud service." },
+				{ title: "Missing data is shown as missing", detail: "If the game does not report a value, the key says so instead of showing a zero." },
+				{ title: "FACEIT and Leetify are optional", detail: "They add ratings in the Pro version. The live match view works without them." },
 			],
-			approach: "The plugin treats CS2's local Game State Integration feed as a stream of partial state rather than one fixed dashboard response. Each Stream Deck action selects the relevant value, presentation, and unavailable state for its key, while session tracking accumulates useful performance context locally. Optional provider integrations enrich that local view without becoming a dependency for the core product.",
 			architecture: [
 				"Automatic local Game State Integration setup connects CS2 to the plugin without modifying gameplay.",
 				"A normalized match-state layer feeds health, armor, weapon, economy, score, phase, timer, bomb, and performance actions.",
@@ -125,222 +168,395 @@ export const projects: Project[] = [
 				"Compatible game artwork is resolved from the local CS2 installation and rendered at runtime rather than redistributed.",
 				"Stream Deck actions turn focused state slices into responsive key layouts with configurable labels, colors, precision, and time periods.",
 			],
-			decisions: [
-				{ title: "Design for a glance, not a dashboard", detail: "Each key prioritizes one piece of match state with configurable labels, color, precision, and time period instead of compressing a full statistics screen into a tiny tile." },
-				{ title: "Keep the core path local", detail: "Live game state and session history work without a hosted account, reducing setup friction and keeping match data on the player's machine." },
-				{ title: "Treat absence as a real state", detail: "Values are shown only when CS2 or a connected provider can support them; match phase, spectating context, and provider processing are handled explicitly rather than represented as misleading zeroes." },
-				{ title: "Separate enrichment from dependency", detail: "FACEIT and Leetify extend the product in Pro, but the Stream Deck's live CS2 view remains useful without either provider." },
+			constraints: [
+				"Stream Deck keys provide limited space, so each action needs a clear hierarchy and useful fallback state.",
+				"Game State Integration exposes different values depending on the current round, player state, and spectating context.",
+				"Setup must not require game injection, modification, or manual configuration beyond installing the plugin and restarting CS2.",
+				"Match history must stay on the user's computer, and FACEIT or Leetify keys may only be sent to that service.",
 			],
-			result: "CS2 Companion and CS2 Companion Pro are published on the Elgato Marketplace with automatic local setup, live match actions, local session tracking, responsive Stream Deck artwork, and optional FACEIT and Leetify enrichment. The result is a compact second surface for understanding a match without turning the plugin into gameplay automation or another mandatory cloud service.",
 		},
+	},
+	{
+		slug: "payload-bay",
+		title: "Payload Bay",
+		summary: "A safe place for messages between apps. It keeps every event and delivers it again when your app was offline.",
+		tags: ["Webhooks", "PostgreSQL", "Self-hosted"],
+		category: "open-source",
+		status: "active",
+		context: "Open-source platform",
+		year: "2026 to now",
+		featured: true,
+		badge: "Webhooks",
+		color: "aqua",
+		image: "/projects/payload-bay-social.png",
+		imageAlt: "Payload Bay dashboard showing received webhook events and their delivery attempts",
+		artwork: { kind: "screen", background: "#02040c", position: "left" },
+		links: [
+			{ label: "Visit Payload Bay", href: "https://payloadbay.dev" },
+			{ label: "Read the docs", href: "https://docs.payloadbay.dev" },
+			{ label: "View code", href: "https://github.com/payloadbay/payloadbay" },
+		],
+		caseStudy: {
+			search: {
+				title: "Payload Bay, an open-source webhook gateway",
+				description: "Payload Bay stores every webhook and delivers it again when your app was offline. How Daniel Trui built it, and what is hard about never losing one.",
+			},
+			intro: "Many services tell your app when something happens, for example that a customer has paid. These messages are called webhooks. Payload Bay receives them, stores them and passes them on to your app. If your app is offline, the message is kept and sent again later.",
+			facts: [
+				{ label: "First release", value: "December 2026" },
+				{ label: "Source code", value: "Open source" },
+				{ label: "Hosted version", value: "By invitation" },
+			],
+			challenge: "Normally each service sends its messages straight to your app. If the app is down at that moment, a message can get lost, and often nobody notices until a customer asks.",
+			approach: "Payload Bay saves every message before it confirms receipt, and only then delivers it. You draw on a canvas what should happen with it. Every delivery attempt is recorded, so you can see what went wrong and send the message again with one click.",
+			result: "Version 0.1 was released in December 2026, and I keep developing it. You can run it on your own server for free. The hosted version is open by invitation.",
+			decisions: [
+				{ title: "Save first, confirm second", detail: "The sender only gets a success answer once the event is stored, even if your app is offline at that moment." },
+				{ title: "An event can arrive twice", detail: "A retry can deliver the same event again. The documentation says so, because no system like this can honestly promise exactly one delivery." },
+				{ title: "Routes are drawn", detail: "Routes used to be code. Now they are drawn on a canvas and can be tested with a recorded event before they go live. A code step is there for special cases." },
+				{ title: "Private networks stay closed", detail: "A small program called Crane connects outward to Payload Bay, so a private app receives events without being reachable from the internet." },
+			],
+			architecture: [
+				"A Next.js application provides the dashboard, the API, and the public webhook endpoints.",
+				"PostgreSQL with Drizzle holds the operational record, while Graphile Worker runs deliveries and retries.",
+				"A separate workerd-based executor runs user-written TypeScript away from the web application.",
+				"Crane, a small outbound-only agent, forwards deliveries to applications without a public address.",
+				"Failure alerts reach Slack, Discord, Microsoft Teams, or another webhook.",
+				"Published container images are the installation path for self-hosted instances.",
+			],
+			constraints: [
+				"Provider signatures must be checked against the unchanged request body.",
+				"An event must be persisted before the provider receives an acknowledgment.",
+				"Delivery is asynchronous and at-least-once, so duplicate attempts must be expected rather than hidden.",
+				"Private applications must be reachable without opening a public inbound port.",
+				"The Community edition must remain capable without event, source, or connection limits designed only to force an upgrade.",
+			],
+		},
+	},
+	{
+		slug: "datadeal",
+		title: "DataDeal",
+		summary: "Enter a website and see what it does with your data, before you sign up.",
+		tags: ["Privacy", "Next.js", "Browser Extension"],
+		category: "web-apps",
+		openSource: true,
+		status: "active",
+		context: "Early development",
+		year: "2026 to now",
+		featured: true,
+		badge: "Early days",
+		color: "red",
+		image: "/projects/datadeal.png",
+		imageAlt: "DataDeal privacy ratings for several websites",
+		artwork: { kind: "screen", background: "#0c0d10" },
+		links: [
+			{ label: "Visit DataDeal", href: "https://datadeal.app" },
+			{ label: "View code", href: "https://github.com/TheDanniCraft/datadeal" },
+		],
+	},
+	{
+		slug: "coolify-control",
+		title: "Coolify Control",
+		summary: "Stream Deck keys to watch your servers and put new versions online with one press.",
+		tags: ["Stream Deck", "Coolify", "TypeScript"],
+		category: "stream-deck",
+		status: "active",
+		context: "Independent Stream Deck plugin",
+		year: "2026 to now",
+		featured: true,
+		badge: "On Elgato",
+		color: "yellow",
+		image: "/projects/coolify-control.png",
+		imageAlt: "Coolify Control status and deployment keys on a Stream Deck",
+		artwork: { kind: "screen", background: "#f4f0ff" },
+		links: [
+			{ label: "View on Elgato", href: "https://marketplace.elgato.com/product/coolify-control-56cb4b09-55b1-477d-878d-f33cc94fb2df" },
+		],
+	},
+	{
+		slug: "dach-cs",
+		title: "DACH CS",
+		summary: "A Counter-Strike league for Germany, Austria and Switzerland. I build its frontend with the team, as a volunteer.",
+		tags: ["Frontend", "Esports", "Volunteering"],
+		category: "web-apps",
+		status: "active",
+		context: "Frontend developer in a team, as a volunteer",
+		year: "2026 to now",
+		featured: true,
+		badge: "Frontend developer",
+		color: "yellow",
+		image: "/off-air/stage.webp",
+		imageAlt: "Daniel on the stage of the DACH CS Masters finals",
+		artwork: { kind: "screen", background: "#17121a", position: "50% 55%" },
+		links: [{ label: "Visit DACH CS", href: "https://dachcs.de" }],
 	},
 	{
 		slug: "activity-log",
 		title: "activity-log",
-		summary: "A maintained GitHub Action that keeps profile READMEs current with recent activity.",
-		description: "A configurable GitHub Action that keeps profile READMEs current with custom templates, event filters, and rate-limit-aware processing.",
+		summary: "Keeps your GitHub profile up to date with what you did last. Add it once and it runs on its own.",
 		tags: ["GitHub Actions", "JavaScript", "Open Source"],
 		category: "open-source",
 		status: "maintained",
 		context: "Public open-source tool",
-		year: "2024—Now",
+		year: "2024 to now",
 		featured: true,
-		image: "/projects/activity-log-penpot.png",
-		imageAlt: "activity-log automation mark presented in a custom project thumbnail",
-		imagePosition: "center",
+		badge: "Open source",
+		color: "plum",
+		image: "/projects/activity-log.jpeg",
+		imageAlt: "activity-log logo, a cat surrounded by gears",
+		artwork: { kind: "mark", background: "#01121a" },
 		links: [
-			{ label: "GitHub Marketplace", href: "https://github.com/marketplace/actions/github-activity-log" },
-			{ label: "View repository", href: "https://github.com/TheDanniCraft/activity-log" },
+			{ label: "View on GitHub", href: "https://github.com/marketplace/actions/github-activity-log" },
+			{ label: "View code", href: "https://github.com/TheDanniCraft/activity-log" },
 		],
 		caseStudy: {
-			eyebrow: "Maintained Open Source",
-			intro: "activity-log is a GitHub Action that turns recent account activity into a maintained section of a profile or repository README. Repository owners control which events appear, how they are formatted, and whether a run should write a commit at all.",
+			search: {
+				title: "activity-log, GitHub activity in your README",
+				description: "A GitHub Action that keeps your profile README up to date with your latest activity. How Daniel Trui built it, and how it protects private projects.",
+			},
+			intro: "activity-log adds a list of your latest GitHub activity to your profile page and keeps it up to date. You choose what appears and how it looks.",
 			facts: [
-				{ label: "Distribution", value: "GitHub Marketplace" },
-				{ label: "Runtime", value: "GitHub Actions" },
-				{ label: "Maintenance", value: "Active" },
+				{ label: "Available on", value: "GitHub Marketplace" },
+				{ label: "Source code", value: "Open source" },
 			],
-			challenge: "GitHub exposes many event types with different payloads, visibility rules, and useful destinations. The action has to normalize those events into readable entries, update only its owned README section, and behave responsibly when API limits or private-repository details make the data incomplete.",
-			constraints: [
-				"The action must fit into an ordinary repository workflow without a separate service or account.",
-				"Generated content must stay inside explicit README markers and preserve everything around them.",
-				"GitHub API rate limiting and throttling must be handled without producing a misleading partial update.",
-				"Private-repository activity requires a deliberate choice about how much detail is shown.",
+			challenge: "GitHub reports many kinds of activity, each in a different format. The tool has to turn them into short, readable lines, must not touch the rest of the page, and must not reveal details of private projects by accident.",
+			approach: "It runs inside GitHub, so there is no extra service or account. It rewrites only the part of the page you marked for it, and a test mode shows the result before anything is saved.",
+			result: "activity-log is available on the GitHub Marketplace and I still maintain it. Setting it up takes one file.",
+			decisions: [
+				{ title: "You choose what is listed", detail: "EVENT_LIMIT sets how many entries appear, and IGNORE_EVENTS leaves out the types you do not want." },
+				{ title: "One template for all entries", detail: "EVENT_TEMPLATE changes the wording and links without changing the code." },
+				{ title: "Try it without saving", detail: "A dry run shows the result without changing the README or creating a commit." },
+				{ title: "Wait when GitHub says so", detail: "When GitHub limits requests, the action waits for the time GitHub gives and then tries again." },
 			],
-			approach: "The action maps supported GitHub events into a normalized rendering model, applies user configuration, and writes Markdown or HTML between stable section markers. Configuration remains workflow-native, so behavior is reviewable beside the repository code and can be tested with a dry run before a commit is created.",
 			architecture: [
 				"Workflow inputs define the account, output style, template, commit behavior, and privacy choices.",
 				"Event-specific normalization produces consistent placeholders for one shared rendering template.",
 				"Rate-limit responses trigger waiting and backoff rather than immediate repeated requests.",
 				"Marker-scoped output keeps the rest of the target README under the repository owner’s control.",
 			],
-			decisions: [
-				{ title: "Make event limits and exclusions explicitly configurable", detail: "EVENT_LIMIT controls the maximum output size, while IGNORE_EVENTS removes event families that are irrelevant to a particular profile." },
-				{ title: "Support a global event template", detail: "A documented placeholder set lets maintainers change wording and links without forking event-processing logic." },
-				{ title: "Provide a dry-run path", detail: "Maintainers can inspect generated output without changing the README or creating a commit." },
-				{ title: "Back off when GitHub throttles", detail: "The action respects retry guidance and waits instead of turning temporary API pressure into a noisy failure loop." },
+			constraints: [
+				"The action must fit into an ordinary repository workflow without a separate service or account.",
+				"Generated content must stay inside explicit README markers and preserve everything around them.",
+				"GitHub API rate limiting and throttling must be handled without producing a misleading partial update.",
+				"Private-repository activity requires a deliberate choice about how much detail is shown.",
 			],
-			result: "The result is a published and actively maintained Marketplace action that can be added with one workflow file, while still exposing meaningful control over event volume, filtering, formatting, privacy, and commit behavior.",
 		},
 	},
 	{
-		slug: "payload-bay",
-		title: "Payload Bay",
-		summary: "An early-stage open-source platform for operating webhook and event pipelines.",
-		description: "A platform for receiving, verifying, storing, routing, retrying, replaying, and inspecting webhooks and other events.",
-		tags: ["Webhooks", "Supabase", "Infrastructure"],
+		slug: "cs-stats-mcp",
+		title: "cs-stats-mcp",
+		summary: "Lets AI assistants answer questions about your Counter-Strike 2 stats.",
+		tags: ["MCP", "TypeScript", "CS2"],
 		category: "open-source",
 		status: "active",
-		context: "Early-stage open-source platform",
-		year: "2026—Now",
-		featured: true,
-		image: "/projects/payload-bay.png",
-		imageAlt: "Payload Bay project artwork",
-		imagePosition: "center",
-		links: [{ label: "Follow development", href: "https://github.com/payloadbay/payloadbay" }],
-		caseStudy: {
-			eyebrow: "Architecture in Progress",
-			intro: "Payload Bay is an open-source, self-hosted event-delivery platform being designed as the controlled layer between webhook providers and the applications that consume them. The current work establishes the reliability contract and backend foundation before public interfaces and installation paths are presented as finished.",
-			facts: [
-				{ label: "Stage", value: "Early development" },
-				{ label: "Model", value: "Open-source and self-hosted" },
-				{ label: "Current focus", value: "Ingress and delivery foundation" },
-			],
-			challenge: "Direct webhook integrations couple every provider to an application endpoint and leave each product team responsible for signature verification, durable storage, retries, replay, and incident visibility. Failures can become invisible precisely when the receiving application or network is least able to explain them.",
-			constraints: [
-				"Provider signatures must be checked against the unchanged request body.",
-				"An event must be persisted before the provider receives an acknowledgment.",
-				"Delivery is asynchronous and at-least-once, so duplicate attempts must be expected rather than hidden.",
-				"Private applications need an outbound connection model instead of another publicly exposed inbound endpoint.",
-				"The Community edition must remain capable without event, source, or runner limits designed only to force an upgrade.",
-			],
-			approach: "The platform is organized around a durable event record and explicit delivery lifecycle. A stable ingress accepts and verifies the original request, persistence separates provider acknowledgment from downstream availability, routing creates deliveries for the correct targets, and attempts retain enough evidence to understand failure and recovery.",
-			architecture: [
-				"Canonical endpoints and aliases receive events while preserving the original request used for verification.",
-				"Durable events, receipts, deliveries, attempts, responses, and incidents form the operational record.",
-				"Asynchronous workers deliver to HTTP targets with retry and replay support.",
-				"Outbound runners are planned to reach private applications without exposing them directly to providers.",
-				"The committed Supabase workspace currently contains the backend configuration, migrations, Edge Functions, queue, and scheduled-work foundation.",
-				"Operational views expose delivery state, retry history, replay controls, and incident context from the durable record.",
-			],
-			decisions: [
-				{ title: "Persist before acknowledging", detail: "Provider success means Payload Bay has accepted durable responsibility for the event, not that a downstream application happened to be online at that moment." },
-				{ title: "State at-least-once delivery honestly", detail: "Retries and recovery can produce duplicate attempts, so the platform documents that contract instead of implying exactly-once behavior it cannot guarantee." },
-				{ title: "Make recovery a product surface", detail: "Attempts, failures, replay, and incident context are modeled as inspectable operations rather than buried in worker logs." },
-				{ title: "Prove the backend path before polishing the dashboard", detail: "The repository currently prioritizes ingress, persistence, delivery, retry, and recovery while public interfaces and SDK boundaries remain intentionally unstable." },
-			],
-			result: "Payload Bay is not yet an installable release. The work completed so far defines the product boundary, repository structure, local Supabase development environment, and the reliability model that the implementation is being built to prove. Presenting it as an in-progress architecture case study makes that stage explicit while showing the engineering decisions already in place.",
-		},
+		context: "Public open-source tool",
+		year: "2026 to now",
+		featured: false,
+		color: "aqua",
+		image: "/projects/cs-stats-mcp.svg",
+		imageAlt: "cs-stats-mcp artwork combining a crosshair with a bar chart",
+		artwork: { kind: "mark", background: "#15161b" },
+		links: [
+			{ label: "View code", href: "https://github.com/TheDanniCraft/cs-stats-mcp" },
+			{ label: "View on npm", href: "https://www.npmjs.com/package/cs-stats-mcp" },
+		],
 	},
 	{
 		slug: "globaldiscord",
 		title: "GlobalDiscord",
-		summary: "A retired public bot that connected Discord communities and reached 10,000 users.",
-		description: "A configurable global-chat platform with multiple rooms, moderation workflows, translated conversations, and presentation choices for participating servers.",
-		tags: ["Discord.js", "Moderation", "10k Users"],
-		category: "open-source",
+		summary: "A Discord bot that connected chats across servers and reached 10,000 users.",
+		tags: ["Discord.js", "Moderation", "Chat"],
+		category: "discord",
 		status: "retired",
 		context: "Public Discord application",
-		year: "2021—2023",
-		featured: true,
-		image: "/projects/globaldiscord-penpot.png",
-		imageAlt: "GlobalDiscord mark presented in a custom project thumbnail",
-		imagePosition: "center",
-		links: [{ label: "Archived listing", href: "https://top.gg/bot/832303489027276800" }],
+		year: "2021 to 2023",
+		featured: false,
+		color: "pink",
+		image: "/projects/globaldiscord.png",
+		imageAlt: "GlobalDiscord logo, a speech bubble with a globe",
+		artwork: { kind: "mark", background: "#dfe3ff" },
+		links: [],
 		caseStudy: {
-			eyebrow: "Retired Public Platform",
-			intro: "GlobalDiscord connected conversations across Discord servers through configurable global chat rooms and a shared moderation layer.",
-			facts: [
-				{ label: "Product", value: "Public Discord bot" },
-				{ label: "Interface", value: "Slash commands" },
-				{ label: "Lifecycle", value: "Retired" },
+			search: {
+				title: "GlobalDiscord, a cross-server Discord chat bot",
+				description: "A Discord bot that connected chats across servers and reached 10,000 users. How Daniel Trui built it, and how moderation worked everywhere at once.",
+			},
+			intro: "GlobalDiscord connected chat channels on different Discord servers. A message written on one server appeared on all the others in the same room.",
+			facts: [],
+			challenge: "People from communities with different rules were suddenly in one chat. Spam on one server reached all of them, so moderation had to work everywhere at once, and setup still had to be easy.",
+			approach: "Everything was controlled with commands inside Discord. Each server chose its room and how messages looked, and moderators could remove a message or a user from all servers at once. Translation was optional.",
+			result: "The bot reached 10,000 users. I retired it in 2023.",
+			decisions: [
+				{ title: "Moderation for the whole network", detail: "Deleting a message on one server does not stop spam on the others, so moderators acted on all servers at once." },
+				{ title: "Each server chose its own look", detail: "Messages could appear as embeds or as normal messages sent through a webhook." },
+				{ title: "Setup inside Discord", detail: "Slash commands meant that nobody had to open a separate website." },
 			],
-			challenge: "Messages crossed independent communities, so the system had to balance ease of setup with moderation, presentation preferences, and controls that worked across server boundaries.",
-			constraints: [
-				"Participating servers kept their own channels, roles, and presentation preferences.",
-				"A moderation decision needed to protect the wider network rather than only one server.",
-				"Cross-language conversations required optional translation without forcing it on every room.",
-				"Configuration had to remain understandable inside Discord rather than depend on a separate dashboard.",
-			],
-			approach: "The bot treated each global room as a shared network with server-specific presentation settings. Discord-native commands handled setup, room selection, and moderation; message relaying then applied the selected embed or webhook style and optional translation before distribution.",
 			architecture: [
 				"Discord-native command surface for installation and configuration.",
 				"Multiple shared rooms with per-server routing and presentation choices.",
 				"Network-level moderation actions for behavior that crossed server boundaries.",
 				"Optional translation as part of the relay pipeline.",
 			],
-			decisions: [
-				{ title: "Moderate at network scope", detail: "Cross-server abuse cannot be contained by a local channel action alone, so moderator controls were designed around the shared network." },
-				{ title: "Let communities choose presentation", detail: "Servers could select embed or webhook-based messages without changing the underlying conversation model." },
-				{ title: "Keep setup inside Discord", detail: "Slash commands reduced context switching and made the operating model discoverable where administrators already worked." },
+			constraints: [
+				"Participating servers kept their own channels, roles, and presentation preferences.",
+				"A moderation decision needed to protect the wider network rather than only one server.",
+				"Cross-language conversations required optional translation without forcing it on every room.",
+				"Configuration had to remain understandable inside Discord rather than depend on a separate dashboard.",
 			],
-			result: "The public application reached Discord’s 10,000-user verification threshold before the project was eventually retired.",
 		},
 	},
 	{
 		slug: "wiresense",
 		title: "Wiresense",
-		summary: "A collaborative school project for viewing live sensor data without a directly connected PC.",
-		description: "A TypeScript sensor client and live dashboard for streaming measurements, visualizing graphs, and exporting captured data without a directly attached PC.",
+		summary: "A school team project that shows live sensor data without connecting the sensor to a PC.",
 		tags: ["TypeScript", "Sensors", "Real-time Data"],
 		category: "experiments",
 		status: "completed",
 		context: "Collaborative school project",
 		year: "2024",
-		featured: true,
+		featured: false,
+		color: "yellow",
 		image: "/projects/wiresense.jpg",
 		imageAlt: "Wiresense sensor visualization artwork",
-		links: [{ label: "View organization", href: "https://github.com/Wiresense/" }],
+		artwork: { kind: "mark", background: "#d5dee3" },
+		links: [
+			{ label: "View organization", href: "https://github.com/Wiresense/" },
+		],
 	},
 	{
 		slug: "flagsvg",
 		title: "FlagSVG",
-		summary: "A straightforward collection of country flags served as reusable SVG assets.",
-		description: "A public utility repository that makes country flag assets easy to reference directly in other projects.",
-		tags: ["SVG", "Utility", "Open Source"], category: "open-source", status: "maintained", context: "Public utility", year: "2025—Now", featured: false,
-		image: "/projects/flagsvg-penpot.png", imageAlt: "FlagSVG project artwork", links: [{ label: "View repository", href: "https://github.com/TheDanniCraft/FlagSVG/" }],
+		summary: "A collection of country flags as SVG files, ready to use in any project.",
+		tags: ["SVG", "Utility", "Open Source"],
+		category: "open-source",
+		status: "maintained",
+		context: "Public utility",
+		year: "2024 to now",
+		featured: false,
+		color: "red",
+		image: "/projects/flagsvg.svg",
+		imageAlt: "FlagSVG project artwork",
+		artwork: { kind: "mark", background: "#0a1322" },
+		links: [
+			{ label: "View code", href: "https://github.com/TheDanniCraft/FlagSVG/" },
+		],
 	},
 	{
 		slug: "terminal-website",
 		title: "Terminal Website",
-		summary: "A terminal-inspired React website deployed through GitHub Pages.",
-		description: "An interface experiment that translates terminal interaction patterns into a navigable personal website.",
-		tags: ["React", "Website", "Experiment"], category: "experiments", status: "completed", context: "Interface experiment", year: "2024", featured: false,
-		image: "/projects/terminal.png", imageAlt: "Terminal Website project artwork", links: [{ label: "View repository", href: "https://github.com/TheDanniCraft/TerminalWebsite" }],
+		summary: "A personal website you use like a terminal, by typing commands.",
+		tags: ["React", "Website", "Experiment"],
+		category: "experiments",
+		openSource: true,
+		status: "completed",
+		context: "Interface experiment",
+		year: "2023",
+		featured: false,
+		color: "aqua",
+		image: "/projects/terminal.png",
+		imageAlt: "Terminal Website project artwork",
+		artwork: { kind: "screen", background: "#3a4a55" },
+		links: [
+			{ label: "Open website", href: "https://terminal.thedannicraft.de" },
+			{ label: "View code", href: "https://github.com/TheDanniCraft/TerminalWebsite" },
+		],
 	},
 	{
 		slug: "monsterbattle-cards",
 		title: "MonsterBattle Cards",
-		summary: "A card-battling game created in four days for a game jam.",
-		description: "A compact Unity project built under a four-day deadline, combining card choices with turn-based encounters.",
-		tags: ["Unity", "C#", "Game Jam"], category: "experiments", status: "completed", context: "Four-day game jam", year: "2024", featured: false,
-		image: "/projects/monsterbattle.png", imageAlt: "MonsterBattle Cards project artwork", links: [{ label: "Play on itch.io", href: "https://thedannicraft.itch.io/monsterbattle-cards" }],
+		summary: "A card battle game I made in five days for a game jam.",
+		tags: ["Unity", "C#", "Game Jam"],
+		category: "experiments",
+		status: "completed",
+		context: "Five-day game jam",
+		year: "2023",
+		featured: false,
+		color: "plum",
+		image: "/projects/monsterbattle.png",
+		imageAlt: "MonsterBattle Cards project artwork",
+		artwork: { kind: "screen", background: "#17121a", pixelated: true },
+		links: [
+			{ label: "Play on itch.io", href: "https://thedannicraft.itch.io/monsterbattle-cards" },
+		],
 	},
 	{
 		slug: "time-kills-you",
 		title: "Time Kills You",
-		summary: "A four-day collaborative game-jam project about racing against time.",
-		description: "A puzzle-driven Unity game made with a teammate under a short game-jam deadline.",
-		tags: ["Unity", "C#", "Game Jam"], category: "experiments", status: "completed", context: "Collaborative four-day game jam", year: "2024", featured: false,
-		image: "/projects/time-kills-you.png", imageAlt: "Time Kills You project artwork", links: [{ label: "Play on itch.io", href: "https://thedannicraft.itch.io/time-kills-you" }],
+		summary: "A puzzle game about racing against time, made with a teammate for a game jam.",
+		tags: ["Unity", "C#", "Game Jam"],
+		category: "experiments",
+		status: "completed",
+		context: "Game jam with a teammate",
+		year: "2023",
+		featured: false,
+		color: "yellow",
+		image: "/projects/time-kills-you.png",
+		imageAlt: "Time Kills You project artwork",
+		artwork: { kind: "screen", background: "#30356b", position: "top", pixelated: true },
+		links: [
+			{ label: "Play on itch.io", href: "https://thedannicraft.itch.io/time-kills-you" },
+		],
 	},
 	{
 		slug: "quickdrop",
 		title: "Quickdrop",
-		summary: "A purpose-built file-sharing tool that helped children take their digital work home.",
-		description: "Created during my FSJ to give children a simple way to transfer the digital projects they made and continue using them at home.",
-		tags: ["Web App", "File Sharing", "FSJ"], category: "web-apps", status: "completed", context: "Purpose-built FSJ project", year: "2025", featured: false,
-		image: "/projects/quickdrop.svg", imageAlt: "Quickdrop project artwork", links: [],
+		summary: "A simple file-sharing tool that let children take their digital projects home.",
+		tags: ["Web App", "File Sharing"],
+		category: "web-apps",
+		status: "completed",
+		context: "Built during my voluntary social year",
+		year: "2025",
+		featured: false,
+		color: "pink",
+		image: "/projects/quickdrop.webp",
+		imageAlt: "Quickdrop project artwork",
+		artwork: { kind: "mark", background: "#0d3f63" },
+		links: [],
 	},
 	{
 		slug: "gamerforge-system",
 		title: "GamerForge System",
-		summary: "The first released bot project, built for the GamerForge community.",
-		description: "A private Discord bot system for community tooling, server workflows, moderation support, and continuously evolving member features.",
-		tags: ["Discord.js", "Node.js", "Automation"], category: "discord", status: "archived", context: "GamerForge community system", year: "2021", featured: false,
-		image: "/projects/gamerforge.png", imageAlt: "GamerForge System project artwork", links: [{ label: "View public guide", href: "https://github.com/TheDanniCraft/gamerforge-guide" }],
+		summary: "My first released bot, built for the GamerForge community.",
+		tags: ["Discord.js", "Node.js", "Automation"],
+		category: "discord",
+		status: "archived",
+		context: "GamerForge community system",
+		year: "2021",
+		featured: false,
+		color: "aqua",
+		image: "/projects/gamerforge.webp",
+		imageAlt: "GamerForge System project artwork",
+		artwork: { kind: "mark", background: "#fb2e49" },
+		links: [
+			{ label: "View public guide", href: "https://github.com/TheDanniCraft/gamerforge-guide" },
+		],
 	},
 ];
+
+export type ProjectFilter = "all" | ProjectCategory;
+
+export const projectFilters: Array<{ id: ProjectFilter; label: string }> = [
+	{ id: "all", label: "All" },
+	{ id: "web-apps", label: "Web apps" },
+	{ id: "stream-deck", label: "Stream Deck" },
+	{ id: "open-source", label: "Open source" },
+	{ id: "discord", label: "Discord" },
+	{ id: "experiments", label: "Games and experiments" },
+];
+
+export function parseProjectFilter(value: string | string[] | undefined): ProjectFilter {
+	return projectFilters.find((filter) => filter.id === value)?.id ?? "all";
+}
+
+export function filterProjects(filter: ProjectFilter) {
+	if (filter === "all") return projects;
+	return projects.filter((project) => project.category === filter || (filter === "open-source" && project.openSource));
+}
+
+/** Where a project is best explained: its case study here, otherwise its first public link. */
+export function getProjectHref(project: Project) {
+	return project.caseStudy ? `/work/${project.slug}` : project.links[0]?.href;
+}
 
 export const caseStudyProjects = projects.filter((project) => project.caseStudy);
 

@@ -1,9 +1,10 @@
-import { pageMetadata } from "@/lib/metadata";
+import { buttonVariants } from "@heroui/react";
+import { pageMetadata, pages } from "@/lib/metadata";
 import { CookiePreferencesButton } from "@/components/consent-manager";
 import { LegalPage } from "@/components/legal-page";
 import { necessaryConsentServices, optionalConsentServices, type ConsentService } from "@/lib/consent-services";
 
-export const metadata = pageMetadata("/legal/cookies", "Storage & Cookies", "Browser storage and cookie information for TheDanniCraft.");
+export const metadata = pageMetadata(pages.cookies);
 
 const storageServices = [...necessaryConsentServices, ...optionalConsentServices];
 
@@ -16,20 +17,22 @@ function StorageServiceCard({ service }: { service: ConsentService }) {
 	];
 
 	return (
-		<article className='overflow-hidden border border-border bg-surface text-foreground'>
-			<div className='flex flex-col gap-4 p-5 sm:flex-row sm:items-start sm:justify-between sm:p-6'>
-				<div className='min-w-0'>
-					<h3 className='text-xl font-black'>{service.name}</h3>
-					<p className='mt-2 max-w-2xl leading-7 text-muted'>{service.description}</p>
-					{service.privacyUrl ? <a className='mt-3 inline-block font-bold text-accent hover:underline' href={service.privacyUrl} rel='noreferrer' target='_blank'>Privacy policy</a> : null}
-				</div>
-				<span className='w-fit shrink-0 border border-border bg-background px-3 py-1 text-[0.6875rem] font-bold uppercase tracking-[0.12em] text-muted'>{service.category === "functionality" ? "Optional" : "Always active"}</span>
+		<article className='overflow-hidden rounded-3xl border border-border bg-surface p-5 text-foreground sm:p-7'>
+			<div className='flex flex-wrap items-center justify-between gap-x-4 gap-y-2'>
+				<h3 className='text-xl leading-tight'>{service.name}</h3>
+				<span className={`rounded-lg px-3 py-1 text-base font-bold ${service.category === "functionality" ? "bg-highlight text-ink" : "bg-surface-tertiary"}`}>{service.category === "functionality" ? "Optional" : "Always active"}</span>
 			</div>
-			<dl className='grid border-t border-border bg-background/40 sm:grid-cols-2'>
-				{details.map((detail, index) => (
-					<div className={`p-5 sm:p-6 ${index > 0 ? "border-t border-border" : ""} ${index === 1 ? "sm:border-t-0" : ""} ${index % 2 === 1 ? "sm:border-l sm:border-border" : ""}`} key={detail.label}>
-						<dt className='text-[0.6875rem] font-bold uppercase tracking-[0.16em] text-accent'>{detail.label}</dt>
-						<dd className='mt-2 leading-7 text-muted'>{detail.value}</dd>
+			<p className='mt-3 text-muted'>{service.description}</p>
+			{service.privacyUrl ? (
+				<a className='mt-2 inline-block' href={service.privacyUrl} rel='noreferrer' target='_blank'>
+					Privacy policy
+				</a>
+			) : null}
+			<dl className='mt-5 grid gap-x-8 gap-y-4 border-t border-border pt-5 sm:grid-cols-2'>
+				{details.map((detail) => (
+					<div key={detail.label}>
+						<dt className='font-bold'>{detail.label}</dt>
+						<dd className='text-muted'>{detail.value}</dd>
 					</div>
 				))}
 			</dl>
@@ -41,13 +44,12 @@ export default function CookiesPage() {
 	return (
 		<LegalPage
 			activePath='/legal/cookies'
-			eyebrow='Legal'
 			title='Storage & Cookies'
 			intro='A plain-language record of the browser storage and external services used by this portfolio, when they activate, and what choices you have.'
 			sections={[
 				{
 					title: "What is stored in your browser",
-					content: <><p>Cookies are small records a website can ask a browser to store. Local storage and short-lived challenge tokens serve similar technical purposes, but they are not all cookies.</p><p>This portfolio does not use advertising cookies, build cross-site profiles, or sell browsing activity. It stores a theme preference, protects the inquiry form against abuse, and measures aggregate traffic without placing an analytics cookie.</p></>,
+					content: <><p>Cookies are small records a website can ask a browser to store. Local storage and short-lived challenge tokens serve similar technical purposes, but they are not all cookies.</p><p>This portfolio does not use advertising cookies, build cross-site profiles, or sell browsing activity. It stores a theme preference and the stickers you place or unlock, protects the inquiry form against abuse, and measures aggregate traffic without placing an analytics cookie.</p></>,
 				},
 				{
 					title: "How optional consent works",
@@ -59,7 +61,7 @@ export default function CookiesPage() {
 				},
 				{
 					title: "Your choices",
-					content: <><p>You can change optional choices at any time. Withdrawing functionality consent prevents the Morgen embed from loading again after c15t applies the updated preference.</p><CookiePreferencesButton className='w-fit border border-border bg-surface px-4 py-2 text-sm font-bold text-foreground hover:border-accent hover:text-accent' /><p>You can also clear this site&apos;s browser storage. Blocking necessary storage may prevent privacy preferences, protected forms, or interface settings from working as expected.</p></>,
+					content: <><p>You can change optional choices at any time. Withdrawing functionality consent prevents the Morgen embed from loading again after c15t applies the updated preference.</p><CookiePreferencesButton className={`${buttonVariants({ variant: "outline" })} w-fit text-foreground`} /><p>You can also clear this site&apos;s browser storage. Blocking necessary storage may prevent privacy preferences, protected forms, or interface settings from working as expected.</p></>,
 				},
 			]}
 		/>

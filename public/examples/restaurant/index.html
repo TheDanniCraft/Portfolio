@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Oxlamp, an evening restaurant with twenty-two seats</title>
+<meta name="description" content="Oxlamp is a small evening restaurant. One sitting a night, twenty-two seats, dinner by lamp and candle. See the menu, the hours and ask for a table.">
+<meta name="theme-color" content="#2b0509">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%237d1216'/%3E%3Cpath d='M16 5c4 6 6 8 6 12a6 6 0 0 1-12 0c0-4 2-6 6-12z' fill='%23f6d79a'/%3E%3C/svg%3E">
+<meta name="robots" content="noindex">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="TheDanniCraft">
+<meta property="og:title" content="Oxlamp, an evening restaurant">
+<meta property="og:description" content="Example page by TheDanniCraft: a website for an evening restaurant, with menu, opening hours and table request.">
+<meta property="og:url" content="https://thedannicraft.de/examples/restaurant/index.html">
+<meta property="og:image" content="https://thedannicraft.de/og/example-restaurant.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Oxlamp, an evening restaurant, example page by TheDanniCraft">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="fonts/kalnia.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#menu">Skip to the menu</a>
+<div class="example-bar"><p>Example page by TheDanniCraft</p><a href="/#examples">Back<span>&nbsp;to TheDanniCraft</span></a></div>
+
+<header class="hero" id="top">
+  <div class="scene" aria-hidden="true">
+    <picture class="f"><source media="(max-width:699px)" srcset="img/m0.webp"><img src="img/t0.webp" alt=""></picture>
+    <picture class="f on"><source media="(max-width:699px)" srcset="img/m1.webp"><img src="img/t1.webp" alt="" fetchpriority="high"></picture>
+    <picture class="f"><source media="(max-width:699px)" srcset="img/m2.webp"><img src="img/t2.webp" alt=""></picture>
+    <picture class="f"><source media="(max-width:699px)" srcset="img/m3.webp"><img src="img/t3.webp" alt=""></picture>
+    <picture class="f"><source media="(max-width:699px)" srcset="img/m4.webp"><img src="img/t4.webp" alt=""></picture>
+    <i class="glow"></i>
+  </div>
+  <nav class="nav" aria-label="Main">
+    <a href="#menu">Menu</a><a href="#table">The room</a><a href="#hours">Hours</a>
+    <a class="btn" href="#table">Ask for a table</a>
+  </nav>
+  <div class="intro">
+    <h1><span class="vh">Oxlamp. </span>Dinner takes all evening here</h1>
+    <p>Twenty-two seats, one sitting a night. Nobody will ask for the table back.</p>
+  </div>
+  <div class="evening">
+    <p class="now"><output id="clock" for="time">7.30 pm</output><span id="what">First plates. Burrata, black figs, basil.</span></p>
+    <div class="track">
+      <input type="range" id="time" min="0" max="330" step="5" value="90" aria-label="Move through the evening">
+      <div class="stops">
+        <button type="button" data-t="0">Bread</button><button type="button" data-t="90">First plates</button><button type="button" data-t="180">Mains</button><button type="button" data-t="255">Sweet</button><button type="button" data-t="330">Last glass</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+<section class="menu" id="menu">
+  <div class="mhead">
+    <h2>On the table this week</h2>
+    <p>The menu is short, so everything on it is good. Tell us about allergies when you ask for a table and we cook around them.</p>
+    <dl class="share">
+      <div><dt>Sourdough and salted butter</dt><dd>5</dd></div>
+      <div><dt>Green olives with orange peel <abbr title="vegan">vg</abbr></dt><dd>4</dd></div>
+      <div><dt>Anchovies on hot toast</dt><dd>8</dd></div>
+    </dl>
+  </div>
+
+  <article class="course">
+    <div class="plate"><img src="img/p1.webp" width="1000" height="1000" loading="lazy" alt="A plate from above: burrata with halved figs, basil and green olive oil"></div>
+    <div class="list"><h3>First plates</h3>
+      <dl>
+        <div><dt>Burrata, black figs, basil <abbr title="vegetarian">v</abbr></dt><dd>14</dd></div>
+        <div><dt>Cold leeks, egg, hazelnut dressing <abbr title="vegetarian">v</abbr></dt><dd>12</dd></div>
+        <div><dt>Cured trout, cucumber, dill oil</dt><dd>15</dd></div>
+      </dl></div>
+  </article>
+  <article class="course flip">
+    <div class="plate"><img src="img/p2.webp" width="1000" height="1000" loading="lazy" alt="A plate from above: sliced duck breast, squash purée, blackberries and gravy"></div>
+    <div class="list"><h3>Mains</h3>
+      <dl>
+        <div><dt>Duck breast, squash, blackberries</dt><dd>27</dd></div>
+        <div><dt>Hake, white beans, shrimp butter</dt><dd>26</dd></div>
+        <div><dt>Celeriac baked in salt, walnuts, sherry <abbr title="vegan">vg</abbr></dt><dd>21</dd></div>
+      </dl></div>
+  </article>
+  <article class="course">
+    <div class="plate"><img src="img/p3.webp" width="1000" height="1000" loading="lazy" alt="A plate from above: a whole pear in red wine syrup with cream and oat crumble"></div>
+    <div class="list"><h3>Something sweet</h3>
+      <dl>
+        <div><dt>Whole pear in red wine, cream, oat crumble <abbr title="vegetarian">v</abbr></dt><dd>10</dd></div>
+        <div><dt>Dark chocolate tart, sour cherries <abbr title="vegetarian">v</abbr></dt><dd>10</dd></div>
+        <div><dt>One good cheese, quince, oatcakes</dt><dd>11</dd></div>
+      </dl></div>
+  </article>
+  <p class="key">Prices in euros. <b>v</b> vegetarian, <b>vg</b> vegan. The wine list has thirty bottles and all of them come by the glass.</p>
+</section>
+
+<section class="room" id="table">
+  <form id="ask" novalidate>
+    <div class="plan">
+      <h2>Light the candle where you would like to sit</h2>
+      <fieldset class="floor">
+        <legend class="vh">Choose a table</legend>
+        <span class="win w1"></span><span class="win w2"></span><span class="win w3"></span>
+        <span class="lab lw">Tall windows, Tallow Lane</span><span class="lab lk">Open kitchen</span><span class="lab ld">Door</span><span class="door"></span><span class="pass"></span>
+        <div id="tables"></div>
+      </fieldset>
+      <p class="legend"><span><i class="k free"></i>Free</span><span><i class="k lit"></i>Yours</span><span><i class="k gone"></i>Taken or too small</span></p>
+    </div>
+    <div class="ask">
+      <div class="row">
+        <label for="date">Evening</label><select id="date"></select>
+      </div>
+      <fieldset class="row"><legend>Guests</legend><div class="seg" id="guests"></div></fieldset>
+      <fieldset class="row"><legend>Arriving at</legend><div class="seg" id="arrive"></div></fieldset>
+      <div class="row"><label for="name">Name</label><input id="name" autocomplete="name" required><p class="err" id="e-name"></p></div>
+      <div class="row"><label for="mail">Email</label><input id="mail" type="email" autocomplete="email" required><p class="err" id="e-mail"></p></div>
+      <div class="row"><label for="note">Allergies, birthdays, a pram</label><textarea id="note" rows="2"></textarea></div>
+      <p class="sum" id="sum" aria-live="polite"></p>
+      <button class="btn big" type="submit">Ask for this table</button>
+      <div class="done" id="done" tabindex="-1" hidden></div>
+    </div>
+  </form>
+</section>
+
+<section class="hours" id="hours">
+  <picture aria-hidden="true"><source media="(max-width:699px)" srcset="img/end-m.webp"><img src="img/end.webp" alt="" loading="lazy"></picture>
+  <div class="hin">
+    <h2 id="tonight">Open Wednesday to Sunday</h2>
+    <table>
+      <caption class="vh">Opening hours</caption>
+      <tr data-d="3,4"><th scope="row">Wednesday, Thursday</th><td>6 pm to midnight</td></tr>
+      <tr data-d="5,6"><th scope="row">Friday, Saturday</th><td>6 pm to 1 am</td></tr>
+      <tr data-d="0"><th scope="row">Sunday</th><td>5 pm to 10 pm</td></tr>
+      <tr data-d="1,2"><th scope="row">Monday, Tuesday</th><td>Closed</td></tr>
+    </table>
+    <address>12 Tallow Lane, Exampleford<br><a href="tel:+15555550142">(555) 555-0142</a>, from 3 pm<br><a href="mailto:hello@oxlamp.example.com">hello@oxlamp.example.com</a></address>
+  </div>
+  <footer><span>Oxlamp</span><span>Concept by TheDanniCraft</span></footer>
+</section>
+</main>
+<script src="script.js"></script>
+</body>
+</html>

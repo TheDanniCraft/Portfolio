@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Daniel Trui, CV</title>
+<!-- Print to PDF (A4, no margins, with background) and save as public/Daniel-Trui-CV.pdf -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap">
+<style>
+@page { size: A4; margin: 0 }
+* { box-sizing: border-box; margin: 0; padding: 0 }
+:root { --navy: #2b3654; --coral: #f05d6c; --coral-text: #d43c4e; --ink: #232a3d; --muted: #667085; --line: #dfe2e9 }
+body { width: 210mm; height: 297mm; overflow: hidden; display: grid; grid-template-columns: 70mm 1fr; font: 400 10pt/1.5 Figtree, "Segoe UI", sans-serif; color: var(--ink); background: #fff; -webkit-print-color-adjust: exact }
+a { color: inherit; text-decoration: none }
+ul { list-style: none }
+h2 { font-size: 13pt; font-weight: 700; line-height: 1.2; letter-spacing: -.01em }
+h3 { font-size: 11pt; font-weight: 700; line-height: 1.35 }
+
+aside { padding: 18mm 8mm 0 12mm; color: #fff; background: var(--navy) }
+aside img { display: block; width: 44mm; height: 44mm; border-radius: 50%; object-fit: cover }
+aside section { margin-top: 10.5mm }
+aside h2 { margin-bottom: 3.5mm }
+aside h3 { font-size: 10pt; font-weight: 600 }
+aside p { color: #c3cadb }
+.contact { margin-top: 10mm; display: grid; gap: 3mm; font-size: 9.5pt }
+.contact li { display: grid; grid-template-columns: 4mm 1fr; gap: 3mm; align-items: center }
+.contact svg { width: 4mm; height: 4mm; fill: none; stroke: var(--coral); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round }
+.skills > li + li { margin-top: 3.2mm }
+.plain li + li { margin-top: 1.2mm }
+.lang { margin-right: 3mm; display: flex; justify-content: space-between; align-items: center }
+.lang + .lang { margin-top: 2mm }
+.dots { display: flex; gap: 1.3mm }
+.dots i { width: 2.2mm; height: 2.2mm; border-radius: 50%; background: var(--coral) }
+.dots i.off { background: #4b5675 }
+
+main { padding: 18mm 15mm 0 14mm }
+h1 { font-size: 37pt; font-weight: 800; line-height: 1; letter-spacing: -.03em; color: var(--navy) }
+.role { margin-top: 2.5mm; font-size: 14pt; font-weight: 500; line-height: 1.2; color: var(--coral-text) }
+main section { margin-top: 8.5mm }
+main h2 { font-size: 16pt; color: var(--navy); margin-bottom: 3.4mm }
+.entry + .entry { margin-top: 3.8mm }
+.products { display: grid; grid-template-columns: 1fr 1fr; gap: 3.8mm 9mm }
+.products .row { gap: 2mm }
+.products h3 { white-space: nowrap }
+main h2 { padding-bottom: 2.2mm; border-bottom: .35mm solid var(--line) }
+.row { display: flex; justify-content: space-between; align-items: baseline; gap: 6mm }
+.date { flex: none; font-size: 9.4pt; color: var(--muted); font-variant-numeric: tabular-nums }
+.sub { color: var(--muted) }
+.products .sub { line-height: 1.4; text-wrap: balance }
+</style>
+</head>
+<body>
+<aside>
+  <img src="portrait.jpg" alt="Portrait of Daniel Trui">
+  <ul class="contact">
+    <li><svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 7 10 7L22 7"/></svg><a href="mailto:mail@thedannicraft.de">mail@thedannicraft.de</a></li>
+    <li><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20 15 15 0 0 1 0-20"/></svg><a href="https://thedannicraft.de">thedannicraft.de</a></li>
+    <li><svg viewBox="0 0 24 24"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.500.080-1.250-.270-2.480-1-3.500.280-1.150.280-2.350 0-3.500 0 0-1 0-3 1.500-2.640-.500-5.360-.500-8 0C6 2 5 2 5 2c-.300 1.150-.300 2.350 0 3.500A5.400 5.400 0 0 0 4 9c0 3.500 3 5.500 6 5.500-.390.490-.680 1.050-.850 1.650S8.930 17.380 9 18v4M9 18c-4.510 2-5-2-7-2"/></svg><a href="https://github.com/TheDanniCraft">github.com/TheDanniCraft</a></li>
+    <li><svg viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg><a href="https://www.linkedin.com/in/thedannicraft/">in/thedannicraft</a></li>
+  </ul>
+  <section>
+    <h2>Skills</h2>
+    <ul class="skills">
+      <li><h3>Web</h3><p>TypeScript, React, Next.js, Vue, Node.js, Tailwind CSS</p></li>
+      <li><h3>Databases</h3><p>PostgreSQL, MySQL</p></li>
+      <li><h3>Servers and deployment</h3><p>Linux, Docker, Coolify, GitHub&nbsp;Actions, Cloudflare</p></li>
+      <li><h3>SAP</h3><p>ABAP, Fiori</p></li>
+      <li><h3>Automation</h3><p style="white-space: nowrap">AI-assisted development, n8n</p></li>
+      <li><h3>More languages</h3><p>Java, Python, C#, C++</p></li>
+    </ul>
+  </section>
+  <section>
+    <h2>Languages</h2>
+    <div class="lang"><span>German</span><span class="dots"><i></i><i></i><i></i><i></i><i></i></span></div>
+    <div class="lang"><span>English</span><span class="dots"><i></i><i></i><i></i><i></i><i class="off"></i></span></div>
+  </section>
+  <section>
+    <h2>Udemy courses</h2>
+    <ul class="plain">
+      <li>Web development</li>
+      <li>C# and Unity</li>
+      <li>Java</li>
+    </ul>
+  </section>
+</aside>
+<main>
+  <h1>Daniel Trui</h1>
+  <p class="role">Software Developer</p>
+  <section>
+    <h2>Projects</h2>
+    <div class="products">
+      <div><div class="row"><h3><a href="https://clipify.us">Clipify</a></h3><span class="date">since 2025</span></div><p class="sub">SaaS that turns Twitch clips into break screens for OBS</p></div>
+      <div><div class="row"><h3><a href="https://marketplace.elgato.com/product/cs2-companion-b6381b73-7155-407a-b6df-b3efef0c9040">CS2 Companion</a></h3><span class="date">since 2026</span></div><p class="sub">Stream Deck plugin with live Counter-Strike 2 match data</p></div>
+      <div><div class="row"><h3><a href="https://marketplace.elgato.com/product/coolify-control-56cb4b09-55b1-477d-878d-f33cc94fb2df">Coolify Control</a></h3><span class="date">since 2026</span></div><p class="sub">Stream Deck plugin for deployments and server status</p></div>
+      <div><div class="row"><h3><a href="https://payloadbay.dev">Payload Bay</a></h3><span class="date">since 2026</span></div><p class="sub">Open-source webhook gateway with storage and retries</p></div>
+      <div><div class="row"><h3><a href="https://github.com/TheDanniCraft/activity-log">activity-log</a></h3><span class="date">since 2024</span></div><p class="sub">GitHub Action that keeps profile pages up to date</p></div>
+      <div><div class="row"><h3>GlobalDiscord</h3><span class="date">2021 – 2023</span></div><p class="sub">Discord bot for chat across servers, 10,000 users</p></div>
+    </div>
+  </section>
+  <section>
+    <h2>Experience</h2>
+    <div class="entry"><div class="row"><h3>Apprentice Application Developer</h3><span class="date">06/2025 – present</span></div><p class="sub">sophisTex</p><p>SAP development with ABAP, Fiori and SQL</p><p>AI-assisted development</p></div>
+    <div class="entry"><div class="row"><h3>Voluntary Social Year (FSJ)</h3><span class="date">09/2024 – 06/2025</span></div><p class="sub">tecspaze, TB Technologieförderung Bretten</p><p>Planned and led a weekly web development course</p></div>
+    <div class="entry"><div class="row"><h3>Freelance Developer</h3><span class="date">05/2022 – present</span></div><p class="sub">Websites, web apps, bots and automation</p></div>
+  </section>
+  <section>
+    <h2>Education</h2>
+    <div class="entry"><div class="row"><h3>Technical High School</h3><span class="date">09/2018 – 07/2024</span></div><p class="sub">Heinrich-Wieland-Schule, Pforzheim</p></div>
+    <div class="entry"><div class="row"><h3>Secondary School</h3><span class="date">07/2015 – 07/2018</span></div><p class="sub">Salzach-Gymnasium, Maulbronn</p></div>
+  </section>
+  <section>
+    <h2>Certificates and awards</h2>
+    <div class="entry"><div class="row"><h3><a href="https://www.credly.com/badges/9704e2e4-6e59-4fda-9e4d-5cd785f397ab/public_url">SAP Fiori Application Developer</a></h3><span class="date">12/2026</span></div><p class="sub">SAP Certified</p></div>
+    <div class="entry"><div class="row"><h3>Special Prize for Environmental Technology</h3><span class="date">03/2023</span></div><p class="sub">Deutsche Bundesstiftung Umwelt</p></div>
+  </section>
+</main>
+</body>
+</html>

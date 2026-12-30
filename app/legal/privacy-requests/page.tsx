@@ -1,19 +1,18 @@
-import { pageMetadata } from "@/lib/metadata";
+import { pageMetadata, pages } from "@/lib/metadata";
 import { LegalPage } from "@/components/legal-page";
 
-export const metadata = pageMetadata("/legal/privacy-requests", "Privacy Requests", "How to exercise privacy rights concerning TheDanniCraft.");
+export const metadata = pageMetadata(pages.privacyRequests);
 
 export default function PrivacyRequestsPage() {
 	return (
 		<LegalPage
 			activePath='/legal/privacy-requests'
-			eyebrow='Legal'
 			title='Privacy Requests'
 			intro='Use this process to request access, correction, deletion, portability, restriction, object to processing, or ask a privacy question.'
 			sections={[
 				{
 					title: "Submit a request",
-					content: <p>Email <a className='font-bold text-accent hover:underline' href='mailto:mail@thedannicraft.de?subject=Privacy%20request'>mail@thedannicraft.de</a> with the subject “Privacy request”. Describe the right you want to exercise and the website interaction or inquiry concerned. Do not send identity documents, passwords, or access tokens in the first message.</p>,
+					content: <p>Email <a href='mailto:mail@thedannicraft.de?subject=Privacy%20request'>mail@thedannicraft.de</a> with the subject “Privacy request”. Describe the right you want to exercise and the website interaction or inquiry concerned. Do not send identity documents, passwords, or access tokens in the first message.</p>,
 				},
 				{
 					title: "Identity verification",

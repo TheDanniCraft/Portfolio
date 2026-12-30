@@ -1,0 +1,658 @@
+.panel {
+	background: var(--pink);
+	color: var(--ink);
+}
+/*
+ * Layers from back to front: calendar and phone, cable, form and prongs, socket, plug.
+ * The prongs slide behind the socket while the body stays in front of everything.
+ * The calendar must not get a z-index or transform, or its socket could not stand in front of the prongs.
+ */
+.board {
+	--socket-angle: 0;
+	--home-angle: 12;
+	/* Plug, prongs and socket are drawn in the same unit, so they always fit into each other. */
+	--u: 1.3px;
+	position: relative;
+	isolation: isolate;
+	height: 100%;
+	min-height: 34rem;
+}
+.text {
+	max-width: min(66%, 40rem);
+}
+.text p {
+	max-width: 32em;
+	margin-top: 0.75rem;
+	font-size: 1.125rem;
+	font-weight: 500;
+	line-height: 1.45;
+	text-wrap: pretty;
+}
+.paper {
+	padding: 1.375rem;
+	border-radius: 1.625rem;
+	background: var(--bone);
+	box-shadow: 0 14px 24px -10px rgb(90 20 50 / 0.4);
+}
+.name {
+	font: 800 clamp(1.1875rem, 1.6vw, 1.625rem) / 1 var(--font-display);
+	font-stretch: 112%;
+	letter-spacing: -0.02em;
+}
+.request {
+	margin-block: 0.75rem;
+	padding: 0.6875rem 0.8125rem;
+	border-radius: 0.75rem;
+	background: #fff;
+	font-size: clamp(0.875rem, 1.15vw, 1rem);
+	font-weight: 600;
+	line-height: 1.3;
+}
+.send {
+	--button-bg: var(--ink);
+	--button-bg-hover: var(--ink);
+	--button-bg-pressed: var(--ink);
+	--button-fg: var(--bone);
+	--key-edge: #6b4a5b;
+	--focus: var(--red-deep);
+}
+.status {
+	min-height: 1.3em;
+	margin-top: 0.875rem;
+	color: #6b4a5b;
+	font-size: 0.9375rem;
+	font-weight: 600;
+	line-height: 1.3;
+}
+.form,
+.calendar,
+.phone {
+	position: absolute;
+}
+/* Stands in front of the cable, which comes out from behind it. */
+.form {
+	z-index: 2;
+	left: 0;
+	top: clamp(8.25rem, 22%, 11rem);
+	width: 30%;
+}
+.cableStart,
+.home,
+.linkStart,
+.linkEnd {
+	position: absolute;
+	width: 0;
+	height: 0;
+}
+.cableStart {
+	left: 26%;
+	bottom: 1.5rem;
+}
+.home {
+	left: 27%;
+	bottom: 11%;
+}
+.calendar {
+	left: 42%;
+	bottom: 4%;
+	width: 30%;
+}
+.linkStart {
+	right: -10px;
+	top: 50%;
+}
+.days {
+	display: grid;
+	grid-template-columns: repeat(7, 1fr);
+	gap: 5px;
+	margin-top: 0.875rem;
+}
+.days div {
+	display: grid;
+	gap: 5px;
+	font-size: 0.875rem;
+	font-weight: 700;
+	text-align: center;
+}
+.days i {
+	height: clamp(20px, 4.6svh, 44px);
+	border-radius: 6px;
+	background: #e6d8ca;
+}
+.days i[data-full="true"] {
+	background: var(--red);
+	animation: pop 420ms ease-out;
+}
+
+/* ---- socket, 40 x 80, its front on the left ---- */
+.socket {
+	position: absolute;
+	z-index: 3;
+	left: calc(-39 * var(--u));
+	top: calc(50% - 40 * var(--u));
+	width: calc(40 * var(--u));
+	height: calc(80 * var(--u));
+	rotate: calc(var(--socket-angle) * 1deg);
+}
+.socket > i {
+	position: absolute;
+	left: 0;
+	top: 50%;
+	width: 0;
+	height: 0;
+}
+.socket svg {
+	width: 100%;
+	height: 100%;
+	overflow: visible;
+}
+.housing {
+	fill: #e4d3c3;
+}
+.plate {
+	fill: #fff;
+	transition: fill 200ms;
+}
+.holes {
+	fill: var(--ink);
+	transition: opacity 120ms;
+}
+/* The prongs fill them. */
+.board[data-connected] .holes {
+	opacity: 0;
+}
+.bolt {
+	fill: #b7a08f;
+	transition: fill 200ms;
+}
+.lamp {
+	fill: #b7a08f;
+	transition: fill 200ms;
+}
+.socket::before {
+	content: "";
+	position: absolute;
+	left: calc(-46 * var(--u));
+	top: calc(-6 * var(--u));
+	width: calc(92 * var(--u));
+	height: calc(92 * var(--u));
+	border-radius: 50%;
+	background: radial-gradient(#fff 12%, rgb(255 255 255 / 0.55) 34%, transparent 70%);
+	opacity: 0;
+	scale: 0.6;
+	transition:
+		opacity 200ms,
+		scale 300ms var(--ease-spring);
+	z-index: -1;
+}
+.board[data-near] .plate {
+	fill: var(--yellow);
+}
+.board[data-near] .bolt {
+	fill: var(--ink);
+}
+.board[data-near] .socket::before {
+	opacity: 1;
+	scale: 1;
+}
+.board[data-connected] .lamp {
+	fill: #1f9d4f;
+}
+.board[data-connected] .bolt {
+	fill: #1f9d4f;
+}
+.board[data-connected] .socket {
+	animation: impact 260ms ease-out;
+}
+.board[data-connected] .socket::after {
+	content: "";
+	position: absolute;
+	left: calc(-32 * var(--u));
+	top: calc(8 * var(--u));
+	width: calc(64 * var(--u));
+	height: calc(64 * var(--u));
+	border: 5px solid #fff;
+	border-radius: 50%;
+	opacity: 0;
+	z-index: -1;
+	animation: ring 480ms ease-out;
+}
+
+/* ---- plug: the origin is the middle of its front ---- */
+.plug,
+.prongs {
+	position: absolute;
+	left: 0;
+	top: 0;
+	visibility: hidden;
+}
+.board[data-ready] :is(.plug, .prongs) {
+	visibility: visible;
+}
+.plug {
+	z-index: 4;
+	width: calc(72 * var(--u));
+	height: calc(48 * var(--u));
+	margin: calc(-24 * var(--u)) 0 0 calc(-72 * var(--u));
+	border-radius: 10px;
+	transform-origin: 100% 50%;
+	cursor: grab;
+	touch-action: pan-y;
+	-webkit-tap-highlight-color: transparent;
+}
+.plug::before {
+	content: "";
+	position: absolute;
+	inset: -8px;
+}
+.plug:active {
+	cursor: grabbing;
+}
+.plug:focus-visible {
+	outline: 3px solid var(--ink);
+	outline-offset: 4px;
+}
+.plug svg {
+	position: relative;
+	width: 100%;
+	height: 100%;
+	filter: drop-shadow(0 5px 3px rgb(90 20 50 / 0.35));
+	pointer-events: none;
+}
+.prongs {
+	z-index: 2;
+	width: 0;
+	height: 0;
+}
+.prongs i {
+	position: absolute;
+	left: -4px;
+	top: calc(8.5 * var(--u));
+	width: calc(24 * var(--u) + 4px);
+	height: calc(5 * var(--u));
+	border-radius: 0 3px 3px 0;
+	background: linear-gradient(#fff, #b7a9b1 60%, #85747f);
+}
+.prongs i:first-child {
+	top: calc(-13.5 * var(--u));
+}
+
+.wires {
+	position: absolute;
+	inset: 0;
+	z-index: 1;
+	width: 100%;
+	height: 100%;
+	overflow: visible;
+	pointer-events: none;
+}
+.wires path {
+	fill: none;
+	stroke-linecap: round;
+}
+.cable {
+	stroke: var(--ink);
+	stroke-width: calc(10 * var(--u));
+}
+.cableShadow {
+	stroke: rgb(90 20 50 / 0.2);
+	stroke-width: calc(10 * var(--u));
+	transform: translate(3px, 8px);
+}
+.link {
+	stroke: var(--ink);
+	stroke-width: 4;
+	stroke-dasharray: 1 12;
+}
+.light {
+	fill: var(--yellow);
+	stroke: var(--ink);
+	stroke-width: 3;
+	opacity: 0;
+}
+
+/* ---- the phone, 9 : 19.5 ---- */
+.phone {
+	--phone-height: min(100%, 38rem, 40vw);
+	right: 0;
+	top: 50%;
+	height: var(--phone-height);
+	aspect-ratio: 9 / 19.5;
+	border-radius: 13% / 6%;
+	background: #0b060a;
+	box-shadow:
+		0 0 0 1.5px #6b5767,
+		0 18px 26px -10px rgb(90 20 50 / 0.5);
+	translate: 0 -50%;
+}
+.linkEnd {
+	left: -10px;
+	/* Level with the middle of the calendar. */
+	top: 50%;
+}
+.phoneScreen {
+	container-type: size;
+	position: absolute;
+	inset: 2.1% 4.6%;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	overflow: hidden;
+	border-radius: 9.5% / 4.4%;
+	color: #fff;
+}
+.wallpaper {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+}
+.phoneScreen > :not(svg) {
+	position: relative;
+}
+.statusBar {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	width: 100%;
+	padding: 5.2cqw 8cqw 0 10cqw;
+	font-size: max(0.625rem, 5.6cqw);
+	font-weight: 700;
+	line-height: 1;
+}
+.statusBar svg {
+	width: 17cqw;
+}
+.island {
+	position: absolute;
+	left: 35%;
+	top: 3.6%;
+	width: 30%;
+	height: 4%;
+	border-radius: 99px;
+	background: #0b060a;
+}
+.phoneName {
+	margin-top: 15cqw;
+	font-size: max(0.8125rem, 7cqw);
+	font-weight: 600;
+	line-height: 1;
+}
+.clock {
+	margin-top: 3cqw;
+	font: 800 29cqw / 1 var(--font-display);
+	font-stretch: 88%;
+	letter-spacing: -0.03em;
+}
+/* All in the same place. The older ones look out below the newest one. */
+.notes {
+	display: grid;
+	width: calc(100% - 7cqw);
+	margin-top: 9cqw;
+}
+.note {
+	position: relative;
+	z-index: 3;
+	display: flex;
+	grid-area: 1 / 1;
+	gap: 0.5rem;
+	padding: 0.625rem;
+	border-radius: 1rem;
+	background: #fffaf3;
+	color: var(--ink);
+	font-size: 0.8125rem;
+	line-height: 1.3;
+	box-shadow: 0 2px 7px rgb(20 12 19 / 0.28);
+	cursor: grab;
+	touch-action: pan-y;
+	user-select: none;
+	-webkit-user-select: none;
+	transition:
+		translate 260ms ease-out,
+		scale 260ms ease-out,
+		background-color 260ms ease-out;
+	transform-origin: 50% 100%;
+}
+.note[data-new] {
+	animation: drop 520ms var(--ease-spring);
+}
+.note[data-depth="1"],
+.note[data-depth="2"] {
+	z-index: 2;
+	translate: 0 calc(9px * (1 - var(--pull, 0)));
+	scale: calc(0.93 + 0.07 * var(--pull, 0));
+	background: #f1e4d8;
+	pointer-events: none;
+}
+.note[data-depth="2"] {
+	z-index: 1;
+	translate: 0 calc(17px - 8px * var(--pull, 0));
+	scale: calc(0.86 + 0.07 * var(--pull, 0));
+	background: #e2d1c3;
+	@starting-style {
+		translate: 0 9px;
+	}
+}
+.note:active {
+	cursor: grabbing;
+}
+/* For keyboards. Everybody else swipes. */
+.dismiss {
+	position: absolute;
+	right: 0.5rem;
+	bottom: 0.5rem;
+	padding: 0.25rem 0.625rem;
+	border-radius: 0.5rem;
+	background: var(--ink);
+	color: var(--bone);
+	font-weight: 700;
+	outline-offset: 2px;
+}
+.dismiss:not(:focus-visible) {
+	opacity: 0;
+	pointer-events: none;
+}
+.note > i {
+	display: grid;
+	flex: none;
+	place-items: center;
+	width: 1.75rem;
+	height: 1.75rem;
+	border-radius: 0.5rem;
+	background: var(--red);
+	color: #fff;
+}
+.note b {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: space-between;
+	gap: 0 0.5rem;
+}
+.note p {
+	flex: 1;
+	min-width: 0;
+}
+.note small {
+	color: #6b4a5b;
+	font-size: 0.75rem;
+	font-weight: 500;
+}
+@container (max-width: 165px) {
+	.note small {
+		display: none;
+	}
+}
+.noNote {
+	margin-top: 9cqw;
+	font-size: 0.875rem;
+}
+.homeBar {
+	width: 34%;
+	height: 4px;
+	margin: auto 0 2.5cqw;
+	border-radius: 9px;
+	background: #fff;
+}
+
+@keyframes pop {
+	from {
+		opacity: 0;
+		transform: scale(0.5);
+	}
+	60% {
+		transform: scale(1.15);
+	}
+}
+@keyframes drop {
+	from {
+		opacity: 0;
+		transform: translateY(-40px) scale(0.85);
+	}
+}
+@keyframes impact {
+	30% {
+		translate: 3px 0;
+	}
+}
+@keyframes ring {
+	from {
+		opacity: 0.9;
+		scale: 0.5;
+	}
+	to {
+		opacity: 0;
+		scale: 2;
+	}
+}
+
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) and (min-width: 1024px) and (min-height: 640px) {
+	.panel {
+		width: var(--w-plug);
+	}
+	.board {
+		min-height: 0;
+	}
+}
+
+/* Low windows: more air between the cards, so the plug has a free way. */
+@media (min-width: 1024px) and (max-height: 760px) {
+	.form {
+		top: 8.125rem;
+		width: 27%;
+	}
+	.calendar {
+		left: 45%;
+		bottom: 0;
+		width: 28%;
+	}
+	.home {
+		left: 29%;
+		bottom: 8%;
+	}
+}
+
+/* Tablet: the two cards below each other, the phone beside them. */
+@media (max-width: 1023px) {
+	.board {
+		--socket-angle: 90;
+		--home-angle: 74;
+		--u: 1.1px;
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) auto;
+		grid-template-rows: auto auto auto;
+		align-items: start;
+		gap: 0 3.5rem;
+		height: auto;
+		min-height: 0;
+	}
+	.text {
+		grid-column: 1 / -1;
+		max-width: none;
+		margin-bottom: 1.75rem;
+	}
+	.form,
+	.calendar,
+	.phone {
+		position: relative;
+		inset: auto;
+		width: auto;
+	}
+	.form {
+		grid-area: 2 / 1;
+	}
+	.calendar {
+		grid-area: 3 / 1;
+		margin-top: 11.5rem;
+	}
+	.phone {
+		--phone-height: 34rem;
+		grid-column: 2;
+		grid-row: 2 / 4;
+		align-self: center;
+		translate: none;
+	}
+	.linkEnd {
+		top: 78%;
+	}
+	.cableStart {
+		left: 14%;
+	}
+	/* The plug rests between the two cards. */
+	.home {
+		position: relative;
+		grid-area: 2 / 1;
+		align-self: end;
+		left: 27%;
+		top: 6.75rem;
+		bottom: auto;
+	}
+	.socket {
+		left: calc(66% - 20 * var(--u));
+		top: calc(-59 * var(--u));
+	}
+	.days i {
+		height: 1.75rem;
+	}
+	@keyframes impact {
+		30% {
+			translate: 0 3px;
+		}
+	}
+}
+@media (max-width: 767px) {
+	.board {
+		grid-template-columns: minmax(0, 1fr);
+	}
+	.text p {
+		font-size: 1rem;
+	}
+	.paper {
+		padding: 1.125rem;
+		border-radius: 1.25rem;
+	}
+	.phone {
+		--phone-height: 29rem;
+		grid-area: 4 / 1;
+		justify-self: center;
+		margin-top: 3.25rem;
+	}
+	.linkStart {
+		left: 50%;
+		right: auto;
+		top: auto;
+		bottom: -10px;
+	}
+	.linkEnd {
+		left: 50%;
+		top: -10px;
+	}
+	.days i {
+		height: 1.25rem;
+	}
+}
+@media (prefers-reduced-motion: reduce) {
+	.board * {
+		animation: none !important;
+		transition: none !important;
+	}
+}
