@@ -1,0 +1,36 @@
+.screen {
+	position: relative;
+	height: 100%;
+	overflow: hidden;
+	border-radius: 1.6875rem 1.6875rem 0 0;
+	background: #0b060a;
+}
+@media (min-width: 64rem) {
+	.screen {
+		border-radius: 2rem 2rem 0 0;
+	}
+}
+.bars {
+	height: 100%;
+}
+/* The overlap hides the hairlines between bars at odd widths. */
+.bar {
+	margin-right: -1px;
+	animation: rise 700ms var(--ease-settle) backwards;
+}
+.bar:nth-child(1) { animation-delay: 100ms; }
+.bar:nth-child(2) { animation-delay: 180ms; }
+.bar:nth-child(3) { animation-delay: 260ms; }
+.bar:nth-child(4) { animation-delay: 340ms; }
+.bar:nth-child(5) { animation-delay: 420ms; }
+.bar:nth-child(6) { animation-delay: 500ms; }
+@keyframes rise {
+	from {
+		transform: translateY(100%);
+	}
+}
+@media (prefers-reduced-motion: reduce) {
+	.bar {
+		animation: none;
+	}
+}

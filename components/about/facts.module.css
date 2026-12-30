@@ -1,0 +1,48 @@
+.stack {
+	position: relative;
+	height: clamp(30rem, 43vw, 39rem);
+}
+.card {
+	position: absolute;
+	inset: 0;
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	width: min(100% - 1rem, 35rem);
+	height: 88%;
+	margin: auto;
+	padding: clamp(1.625rem, 2.8vw, 2.75rem);
+	border-radius: 2rem;
+	background: var(--card);
+	color: var(--card-text, var(--ink));
+	box-shadow: 0 14px 26px -16px var(--drop);
+	transform: translateY(calc(var(--depth) * 10px)) rotate(calc(var(--depth) * 2.5deg));
+	transition:
+		transform 500ms var(--ease-settle),
+		visibility 500ms;
+	touch-action: pan-y;
+	user-select: none;
+}
+.card[data-hidden] {
+	visibility: hidden;
+}
+.card[data-top] {
+	cursor: grab;
+}
+.card[data-held] {
+	cursor: grabbing;
+	transition: none;
+}
+.card[data-leaving="right"] {
+	z-index: 20;
+	transform: translate(118%, 8%) rotate(20deg);
+}
+.card[data-leaving="left"] {
+	z-index: 20;
+	transform: translate(-118%, 8%) rotate(-20deg);
+}
+@media (prefers-reduced-motion: reduce) {
+	.card {
+		transition: none;
+	}
+}

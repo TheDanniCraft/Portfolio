@@ -1,0 +1,48 @@
+.night {
+	display: grid;
+	flex: 1;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	width: 100%;
+	min-height: 0;
+	margin-top: 1rem;
+	padding: 0.375rem;
+	border-radius: 1rem;
+	background: linear-gradient(#0d0a1c, #1b1430);
+}
+.sculpture {
+	min-width: 2.75rem;
+	min-height: 2.75rem;
+	padding: 0.25rem;
+	border-radius: 0.75rem;
+	cursor: pointer;
+	touch-action: manipulation;
+}
+.sculpture:focus-visible {
+	outline: 3px solid var(--bone);
+	outline-offset: -3px;
+}
+.glow {
+	display: block;
+	height: 100%;
+	filter: drop-shadow(0 0 5px var(--light));
+	opacity: 0.85;
+	transition: opacity 200ms;
+}
+.sculpture:hover .glow,
+.sculpture:focus-visible .glow {
+	filter: drop-shadow(0 0 3px var(--light)) drop-shadow(0 0 10px var(--light));
+	opacity: 1;
+}
+.line {
+	display: block;
+	height: 100%;
+	background: var(--light);
+	mask: var(--shape) center / contain no-repeat;
+	transition: background-color 300ms;
+}
+@media (prefers-reduced-motion: reduce) {
+	.glow,
+	.line {
+		transition: none;
+	}
+}

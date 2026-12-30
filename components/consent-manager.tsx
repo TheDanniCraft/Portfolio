@@ -2,13 +2,14 @@
 
 import type { Key } from "@heroui/react";
 import type { ReactNode } from "react";
-import { useEffect, useState, useSyncExternalStore } from "react";
+import { useEffect, useRef, useState } from "react";
 import { ConsentManagerProvider, policyPackPresets, useConsentManager } from "@c15t/nextjs";
 import { useHeadlessConsentUI } from "@c15t/nextjs/headless";
-import { Accordion, Button, Card, Modal, Switch } from "@heroui/react";
-import { Check, ChevronDown, Database, FloppyDisk, Gear, Globe, Lock, ShieldCheck, Xmark } from "@gravity-ui/icons";
+import { Accordion, Button, Modal, Switch } from "@heroui/react";
+import { ChevronDown } from "@gravity-ui/icons";
 import { consentCategoryDetails, necessaryConsentServices, optionalConsentServices, type ConsentCategory } from "@/lib/consent-services";
 import { OPEN_CONSENT_PREFERENCES_EVENT, type OpenConsentPreferencesDetail } from "@/lib/consent-events";
+import { useMounted } from "@/lib/use-mounted";
 
 const europePolicy = policyPackPresets.europeOptIn();
 const portfolioPolicy = {
@@ -16,14 +17,66 @@ const portfolioPolicy = {
 	consent: { ...europePolicy.consent, expiryDays: 180 },
 };
 
-const bannerActionClassName = "h-auto min-h-11 w-full min-w-0 whitespace-normal px-1.5 py-2 text-xs leading-4 sm:h-9 sm:min-h-9 sm:whitespace-nowrap sm:px-3 sm:py-0 sm:text-sm lg:w-auto";
+/** Tells the page how much space the banner takes, so focused fields and floating buttons stay clear of it. */
+function useBannerSpace(isVisible: boolean) {
+	const bannerRef = useRef<HTMLElement>(null);
 
-const subscribeToHydration = () => () => undefined;
-const getHydratedSnapshot = () => true;
-const getServerHydratedSnapshot = () => false;
+	useEffect(() => {
+		const banner = bannerRef.current;
+		if (!isVisible || !banner) return;
+		const root = document.documentElement;
+		const observer = new ResizeObserver(() => {
+			const space = `${banner.offsetHeight + 24}px`;
+			root.style.setProperty("--consent-banner-space", space);
+			root.style.scrollPaddingBottom = space;
+		});
+		observer.observe(banner);
+		return () => {
+			observer.disconnect();
+			root.style.removeProperty("--consent-banner-space");
+			root.style.scrollPaddingBottom = "";
+		};
+	}, [isVisible]);
+
+	return bannerRef;
+}
+
+function ServiceList({ category }: { category: ConsentCategory }) {
+	const services = [...necessaryConsentServices, ...optionalConsentServices].filter((service) => service.category === category);
+
+	return (
+		<ul className='mt-4 divide-y divide-border border-t border-border'>
+			{services.map((service) => (
+				<li className='py-3.5 last:pb-0' key={service.id}>
+					<div className='flex items-baseline justify-between gap-3'>
+						<h4 className='font-bold text-foreground'>{service.name}</h4>
+						{service.privacyUrl ? (
+							<a className='shrink-0 font-bold text-link underline underline-offset-4' href={service.privacyUrl} rel='noreferrer' target='_blank'>
+								Privacy
+							</a>
+						) : null}
+					</div>
+					<p className='mt-0.5 text-muted'>{service.description}</p>
+					<dl className='mt-2 grid gap-x-4 gap-y-0.5 text-sm sm:grid-cols-[auto_minmax(0,1fr)]'>
+						{[
+							{ label: "Provider", value: service.provider },
+							{ label: "Storage", value: service.storage },
+							{ label: "Scope", value: service.scope },
+						].map((detail) => (
+							<div className='contents' key={detail.label}>
+								<dt className='font-bold text-foreground max-sm:mt-1'>{detail.label}</dt>
+								<dd className='text-muted'>{detail.value}</dd>
+							</div>
+						))}
+					</dl>
+				</li>
+			))}
+		</ul>
+	);
+}
 
 function ConsentInterface() {
-	const hydrated = useSyncExternalStore(subscribeToHydration, getHydratedSnapshot, getServerHydratedSnapshot);
+	const isMounted = useMounted();
 	const { banner, dialog, openBanner, openDialog, closeUI, performBannerAction, performDialogAction, saveCustomPreferences } = useHeadlessConsentUI();
 	const { consents, selectedConsents, setSelectedConsent, getDisplayedConsents, hasConsented } = useConsentManager();
 	const [pendingAction, setPendingAction] = useState<string | null>(null);
@@ -31,6 +84,7 @@ function ConsentInterface() {
 	const [expandedCategories, setExpandedCategories] = useState<Set<Key>>(new Set());
 	const [saveError, setSaveError] = useState<string | null>(null);
 	const pending = pendingAction !== null;
+	const bannerRef = useBannerSpace(isMounted && banner.isVisible && !dialog.isVisible);
 
 	useEffect(() => {
 		function openRequestedPreferences(event: Event) {
@@ -43,7 +97,7 @@ function ConsentInterface() {
 		return () => window.removeEventListener(OPEN_CONSENT_PREFERENCES_EVENT, openRequestedPreferences);
 	}, [hasConsented]);
 
-	if (!hydrated) return null;
+	if (!isMounted) return null;
 
 	async function save(actionName: "accept" | "reject" | "save", action: () => Promise<unknown>) {
 		setPendingAction(actionName);
@@ -65,7 +119,7 @@ function ConsentInterface() {
 	}
 
 	function leavePreferences() {
-		if (returnToBanner) {
+		if (returnToBanner || !hasConsented()) {
 			setReturnToBanner(false);
 			openBanner({ force: true });
 			return;
@@ -75,75 +129,72 @@ function ConsentInterface() {
 
 	if (dialog.isVisible) {
 		return (
-			<Modal.Backdrop className='z-[110] bg-black/70' isOpen onOpenChange={(isOpen) => !isOpen && leavePreferences()} variant='blur'>
-				<Modal.Container placement='center' scroll='inside' size='lg'>
-					<Modal.Dialog aria-describedby='consent-dialog-description' aria-labelledby='consent-dialog-title' className='overflow-hidden border border-border bg-surface shadow-2xl'>
-						<Modal.CloseTrigger aria-label='Close privacy preferences' />
-						<Modal.Header className='flex-row items-center gap-3 border-b border-border px-5 py-4 pr-14 sm:px-6 sm:pr-14'>
-							<Modal.Icon className='shrink-0 bg-accent/10 text-accent'>
-								<ShieldCheck className='size-5' aria-hidden='true' />
-							</Modal.Icon>
-							<Modal.Heading id='consent-dialog-title'>Privacy preferences</Modal.Heading>
+			<Modal.Backdrop className='z-[110] bg-black/70' isOpen onOpenChange={(isOpen) => !isOpen && leavePreferences()}>
+				<Modal.Container className='max-sm:p-2' placement='center' scroll='inside' size='lg'>
+					<Modal.Dialog aria-describedby='consent-dialog-description' className='max-w-2xl overflow-hidden border border-border p-0'>
+						<Modal.Header className='flex-row items-center py-3 pl-5 pr-16 sm:pl-7'>
+							<Modal.Heading className='flex min-h-11 items-center font-display text-xl font-extrabold leading-tight tracking-tight sm:text-2xl'>Privacy preferences</Modal.Heading>
+							<Modal.CloseTrigger aria-label='Close privacy preferences' className='right-3 top-3 size-11' />
 						</Modal.Header>
-						<Modal.Body className='space-y-4 px-4 py-4 sm:px-6'>
-							<p id='consent-dialog-description' className='text-sm leading-6 text-muted'>Choose which optional categories this portfolio may use. Expand a category to see every service, provider, storage method, and scope.</p>
-							<Accordion className='w-full overflow-hidden rounded-xl border border-border' expandedKeys={expandedCategories} onExpandedChange={setExpandedCategories} variant='surface'>
+						<Modal.Body className='m-0! px-5 pb-5 pt-1 text-base sm:px-7'>
+							<p className='leading-7 text-muted' id='consent-dialog-description'>
+								Choose which optional categories this portfolio may use. Expand a category to see every service, provider, storage method, and scope.
+							</p>
+							<Accordion className='mt-5 overflow-hidden rounded-2xl border border-border' expandedKeys={expandedCategories} onExpandedChange={setExpandedCategories} variant='surface'>
 								{getDisplayedConsents().map((type) => {
 									const category = type.name as ConsentCategory;
 									const details = consentCategoryDetails[category];
 									const necessary = category === "necessary";
 									const selected = necessary || (selectedConsents[type.name] ?? consents[type.name] ?? false);
-									const services = necessary ? necessaryConsentServices : optionalConsentServices.filter((service) => service.category === category);
-									const CategoryIcon = necessary ? Lock : Gear;
 
 									return (
 										<Accordion.Item id={type.name} key={type.name}>
-											<div className='group flex min-h-12 items-center gap-3 px-3 transition-colors hover:bg-background/55 sm:px-4'>
+											<div className='flex min-h-14 items-center gap-3 pr-4'>
 												<Accordion.Heading className='min-w-0 flex-1'>
-													<Accordion.Trigger className='gap-2.5 py-3 hover:bg-transparent'>
-														<CategoryIcon className={`size-4 shrink-0 ${necessary ? "text-success" : "text-muted"}`} aria-hidden='true' />
-														<span className='min-w-0 flex-1 text-left text-sm font-bold'>{details.title}</span>
-														{necessary ? <span className='hidden text-xs text-muted sm:inline'>Always active</span> : null}
-														<Accordion.Indicator><ChevronDown className='size-4' aria-hidden='true' /></Accordion.Indicator>
+													<Accordion.Trigger className='min-h-14 gap-2.5 py-2 pl-4 pr-2 text-base'>
+														<span className='min-w-0 flex-1 text-left font-bold'>
+															{details.title}
+															{necessary ? <span className='block text-sm font-medium text-muted'>Always active</span> : null}
+														</span>
+														<Accordion.Indicator>
+															<ChevronDown aria-hidden className='size-4' />
+														</Accordion.Indicator>
 													</Accordion.Trigger>
 												</Accordion.Heading>
-												<Switch aria-label={`Allow ${details.title}`} isDisabled={necessary || pending} isSelected={selected} onChange={(value) => setSelectedConsent(type.name, value)}>
-													<Switch.Content><Switch.Control><Switch.Thumb /></Switch.Control></Switch.Content>
+												<Switch aria-label={`Allow ${details.title}`} className='min-h-11' isDisabled={necessary || pending} isSelected={selected} onChange={(value) => setSelectedConsent(type.name, value)}>
+													<Switch.Content>
+														<Switch.Control>
+															<Switch.Thumb />
+														</Switch.Control>
+													</Switch.Content>
 												</Switch>
 											</div>
 											<Accordion.Panel>
-												<Accordion.Body className='space-y-3 px-4 pb-4 pt-0'>
-													<p className='text-xs leading-5 text-muted'>{details.description}</p>
-													<ul className='space-y-2'>
-														{services.map((service) => (
-															<li className='rounded-lg border border-border bg-surface px-3 py-2.5' key={service.id}>
-																<div className='flex items-start justify-between gap-3'>
-																	<div>
-																		<span className='text-sm font-bold'>{service.name}</span>
-																		<p className='mt-1 text-xs leading-5 text-muted'>{service.description}</p>
-																	</div>
-																	{service.privacyUrl ? <a className='shrink-0 text-xs font-bold text-accent underline underline-offset-2' href={service.privacyUrl} rel='noreferrer' target='_blank'>Privacy</a> : null}
-																</div>
-																<dl className='mt-2 flex flex-wrap gap-1.5 text-xs text-muted'>
-																	<div className='flex min-w-0 items-center gap-1 rounded-md bg-background/70 px-2 py-1' title={`Provider: ${service.provider}`}><ShieldCheck className='size-3.5 shrink-0' aria-hidden='true' /><dt className='sr-only'>Provider</dt><dd className='truncate'>{service.provider}</dd></div>
-																	<div className='flex min-w-0 items-center gap-1 rounded-md bg-background/70 px-2 py-1' title={`Storage: ${service.storage}`}><Database className='size-3.5 shrink-0' aria-hidden='true' /><dt className='sr-only'>Storage</dt><dd className='truncate'>{service.storage}</dd></div>
-																	<div className='flex min-w-0 items-center gap-1 rounded-md bg-background/70 px-2 py-1' title={`Scope: ${service.scope}`}><Globe className='size-3.5 shrink-0' aria-hidden='true' /><dt className='sr-only'>Scope</dt><dd className='truncate'>{service.scope}</dd></div>
-																</dl>
-															</li>
-														))}
-													</ul>
+												<Accordion.Body className='px-4 pb-5 pt-0 text-base'>
+													<p className='text-muted'>{details.description}</p>
+													<ServiceList category={category} />
 												</Accordion.Body>
 											</Accordion.Panel>
 										</Accordion.Item>
 									);
 								})}
 							</Accordion>
-							{saveError ? <p className='text-sm font-bold text-danger' role='alert'>{saveError}</p> : null}
+							{saveError ? (
+								<p className='mt-4 font-bold text-danger' role='alert'>
+									{saveError}
+								</p>
+							) : null}
 						</Modal.Body>
-						<Modal.Footer className='flex flex-col gap-2 border-t border-border px-4 py-4 sm:flex-row sm:justify-center sm:px-6'>
-							<Button isDisabled={pending} isPending={pendingAction === "reject"} onPress={() => void save("reject", () => performDialogAction("reject"))} variant='secondary'><Xmark className='size-4' aria-hidden='true' />Reject optional</Button>
-							<Button isDisabled={pending} isPending={pendingAction === "save"} onPress={() => void save("save", saveCustomPreferences)} variant='secondary'><FloppyDisk className='size-4' aria-hidden='true' />Save choices</Button>
-							<Button isDisabled={pending} isPending={pendingAction === "accept"} onPress={() => void save("accept", () => performDialogAction("accept"))} variant='primary'><Check className='size-4' aria-hidden='true' />Accept all</Button>
+						<Modal.Footer className='m-0! grid grid-cols-2 justify-stretch gap-3 border-t border-border px-5 pb-5 pt-4 sm:grid-cols-3 sm:px-7 sm:pb-6 *:w-full *:px-2'>
+							<Button isDisabled={pending} isPending={pendingAction === "reject"} onPress={() => void save("reject", () => performDialogAction("reject"))} size='sm' variant='secondary'>
+								Reject optional
+							</Button>
+							<Button className='max-sm:order-last max-sm:col-span-2' isDisabled={pending} isPending={pendingAction === "save"} onPress={() => void save("save", saveCustomPreferences)} size='sm' variant='secondary'>
+								Save choices
+							</Button>
+							<Button isDisabled={pending} isPending={pendingAction === "accept"} onPress={() => void save("accept", () => performDialogAction("accept"))} size='sm' variant='primary'>
+								Accept all
+							</Button>
 						</Modal.Footer>
 					</Modal.Dialog>
 				</Modal.Container>
@@ -153,25 +204,44 @@ function ConsentInterface() {
 
 	if (!banner.isVisible) return null;
 
+	// Lies below the header (z-index 40), so the open mobile menu covers it.
 	return (
-		<aside aria-labelledby='consent-banner-title' className='fixed inset-x-3 bottom-3 z-[100]'>
-			<Card className='mx-auto w-full max-w-[1280px] overflow-hidden border border-border bg-surface/95 shadow-2xl backdrop-blur-xl'>
-				<div className='grid gap-3 p-3 sm:p-4 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-center lg:gap-5'>
-					<div className='flex min-w-0 items-center gap-3'>
-						<div className='hidden size-9 shrink-0 items-center justify-center rounded-lg bg-accent/10 text-accent sm:flex'><ShieldCheck className='size-5' aria-hidden='true' /></div>
-						<div className='min-w-0'>
-							<h2 className='text-sm font-bold sm:text-base' id='consent-banner-title'>Your privacy choices</h2>
-							<p className='mt-0.5 text-xs leading-5 text-muted sm:text-sm'>Optional functionality stays off until you choose. Essential security and cookieless analytics remain active. <a className='font-bold text-foreground underline underline-offset-2' href='/legal/privacy'>Privacy</a> <span aria-hidden='true'>·</span> <a className='font-bold text-foreground underline underline-offset-2' href='/legal/cookies'>Cookies</a></p>
-						</div>
-					</div>
-					<div className='grid grid-cols-3 gap-2 lg:flex lg:items-center'>
-						<Button className={bannerActionClassName} isDisabled={pending} onPress={showPreferencesFromBanner} size='sm' variant='secondary'><Gear className='hidden size-4 sm:block' aria-hidden='true' />Preferences</Button>
-						<Button className={bannerActionClassName} isDisabled={pending} isPending={pendingAction === "reject"} onPress={() => void save("reject", () => performBannerAction("reject"))} size='sm' variant='secondary'>Reject optional</Button>
-						<Button className={bannerActionClassName} isDisabled={pending} isPending={pendingAction === "accept"} onPress={() => void save("accept", () => performBannerAction("accept"))} size='sm' variant='primary'>Accept all</Button>
-					</div>
-					{saveError ? <p className='text-sm font-bold text-danger lg:col-span-2' role='alert'>{saveError}</p> : null}
-				</div>
-			</Card>
+		<aside
+			aria-labelledby='consent-banner-title'
+			className='fixed inset-x-3 bottom-3 z-30 rounded-3xl border-[1.5px] border-field-border bg-overlay p-4 pt-2 text-overlay-foreground shadow-[0_18px_36px_-12px_var(--drop)] sm:left-auto sm:w-[29rem] sm:p-5 sm:pt-3'
+			ref={bannerRef}
+		>
+			<div className='flex items-center justify-between gap-3'>
+				<h2 className='text-base sm:text-lg' id='consent-banner-title'>
+					Your privacy choices
+				</h2>
+				<Button className='-mr-2 px-2 text-base underline underline-offset-4' isDisabled={pending} onPress={showPreferencesFromBanner} size='sm' variant='ghost'>
+					Preferences
+				</Button>
+			</div>
+			<p className='text-[0.9375rem] leading-snug text-muted'>
+				Optional functionality stays off until you choose. Essential security and cookieless analytics remain active.{" "}
+				<a className='font-bold text-foreground underline underline-offset-2' href='/legal/privacy'>
+					Privacy
+				</a>
+				,{" "}
+				<a className='font-bold text-foreground underline underline-offset-2' href='/legal/cookies'>
+					Cookies
+				</a>
+			</p>
+			<div className='mb-1 mt-3.5 grid grid-cols-2 gap-3 *:w-full *:px-2'>
+				<Button isDisabled={pending} isPending={pendingAction === "reject"} onPress={() => void save("reject", () => performBannerAction("reject"))} size='sm' variant='secondary'>
+					Reject optional
+				</Button>
+				<Button isDisabled={pending} isPending={pendingAction === "accept"} onPress={() => void save("accept", () => performBannerAction("accept"))} size='sm' variant='primary'>
+					Accept all
+				</Button>
+			</div>
+			{saveError ? (
+				<p className='mt-3 font-bold text-danger' role='alert'>
+					{saveError}
+				</p>
+			) : null}
 		</aside>
 	);
 }

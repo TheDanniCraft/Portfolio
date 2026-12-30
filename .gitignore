@@ -19,7 +19,6 @@
 
 # production
 /build
-/public/pdf.worker.min.mjs
 
 # misc
 .DS_Store
@@ -58,3 +57,6 @@ __pycache__/
 /graphify-out/.graphify_root
 /graphify-out/.graphify_*.json
 /graphify-out/health.json
+
+# private notes
+/docs/ideas/
