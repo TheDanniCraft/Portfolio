@@ -2,7 +2,7 @@
 	"name": "portfolio",
 	"version": "0.1.0",
 	"private": true,
-	"packageManager": "bun@1.4.4",
+	"packageManager": "bun@1.5.0",
 	"engines": {
 		"node": ">=22 <27"
 	},
