@@ -9,14 +9,14 @@ const run = (game: Game, seconds: number, onFrame: (game: Game) => Game = (curre
 };
 
 describe("jump game", () => {
-	test("plays a whole minute by itself without falling or collecting coins", () => {
+	test("plays a whole minute by itself and collects coins, but earns no row", () => {
 		let falls = 0;
 		const game = run(createGame(), 60, (current) => {
 			if (current.isFalling) falls++;
 			return current;
 		});
 		expect(falls).toBe(0);
-		expect(game.coins).toBe(0);
+		expect(game.coins).toBeGreaterThan(10);
 		expect(game.streak).toBe(0);
 	});
 	test("a press lifts the figure off the ground", () => {
