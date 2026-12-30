@@ -9,6 +9,7 @@
   "internalChecksAsSuccess": true,
   "prCreation": "not-pending",
   "dependencyDashboard": true,
+  "gitIgnoredAuthors": ["364551569+kodiak-thedannicraft[bot]@users.noreply.github.com"],
   "timezone": "Europe/Berlin",
   "schedule": ["* 0-3 * * *"],
   "updateNotScheduled": false,
