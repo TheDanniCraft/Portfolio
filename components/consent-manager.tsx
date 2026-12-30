@@ -3,19 +3,19 @@
 import type { Key } from "@heroui/react";
 import type { ReactNode } from "react";
 import { useEffect, useRef, useState } from "react";
-import { ConsentManagerProvider, policyPackPresets, useConsentManager } from "@c15t/nextjs";
-import { useHeadlessConsentUI } from "@c15t/nextjs/headless";
+import { local } from "c15t";
+import { ConsentDraftProvider, ConsentProvider, useConsentDraft, useExplicitChoice } from "c15t/react";
+import { useHeadlessConsentUI } from "c15t/react/headless";
 import { Accordion, Button, Modal, Switch } from "@heroui/react";
 import { ChevronDown } from "@gravity-ui/icons";
 import { consentCategoryDetails, necessaryConsentServices, optionalConsentServices, type ConsentCategory } from "@/lib/consent-services";
 import { OPEN_CONSENT_PREFERENCES_EVENT, type OpenConsentPreferencesDetail } from "@/lib/consent-events";
 import { useMounted } from "@/lib/use-mounted";
 
-const europePolicy = policyPackPresets.europeOptIn();
-const portfolioPolicy = {
-	...europePolicy,
-	consent: { ...europePolicy.consent, expiryDays: 180 },
-};
+/** The same opt-in rule for every visitor. An allowed service is asked for again after six months. */
+const consentMode = local({
+	policyRules: [{ id: "portfolio-opt-in", match: { isDefault: true }, model: "opt-in", prompt: "choice", validity: { choiceDays: 180 } }],
+});
 
 /** Tells the page how much space the banner takes, so focused fields and floating buttons stay clear of it. */
 function useBannerSpace(isVisible: boolean) {
@@ -78,7 +78,8 @@ function ServiceList({ category }: { category: ConsentCategory }) {
 function ConsentInterface() {
 	const isMounted = useMounted();
 	const { banner, dialog, openBanner, openDialog, closeUI, performBannerAction, performDialogAction, saveCustomPreferences } = useHeadlessConsentUI();
-	const { consents, selectedConsents, setSelectedConsent, getDisplayedConsents, hasConsented } = useConsentManager();
+	const { displayedCategories, values, set: setSelectedConsent, reset: resetSelection } = useConsentDraft();
+	const hasConsented = useExplicitChoice() !== null;
 	const [pendingAction, setPendingAction] = useState<string | null>(null);
 	const [returnToBanner, setReturnToBanner] = useState(false);
 	const [expandedCategories, setExpandedCategories] = useState<Set<Key>>(new Set());
@@ -89,7 +90,7 @@ function ConsentInterface() {
 	useEffect(() => {
 		function openRequestedPreferences(event: Event) {
 			const detail = (event as CustomEvent<OpenConsentPreferencesDetail>).detail;
-			setReturnToBanner(!hasConsented());
+			setReturnToBanner(!hasConsented);
 			setExpandedCategories(detail?.category ? new Set([detail.category]) : new Set());
 		}
 
@@ -99,11 +100,13 @@ function ConsentInterface() {
 
 	if (!isMounted) return null;
 
-	async function save(actionName: "accept" | "reject" | "save", action: () => Promise<unknown>) {
+	async function save(actionName: "accept" | "reject" | "save", action: () => ReturnType<typeof performDialogAction>) {
 		setPendingAction(actionName);
 		setSaveError(null);
 		try {
-			await action();
+			// c15t reports a failed save as a result, not as an error.
+			const result = await action();
+			if (result && !result.ok) throw new Error("Consent was not saved");
 			setReturnToBanner(false);
 		} catch {
 			setSaveError("Your privacy choice could not be saved. Please try again.");
@@ -119,9 +122,10 @@ function ConsentInterface() {
 	}
 
 	function leavePreferences() {
-		if (returnToBanner || !hasConsented()) {
+		resetSelection();
+		if (returnToBanner || !hasConsented) {
 			setReturnToBanner(false);
-			openBanner({ force: true });
+			openBanner();
 			return;
 		}
 		closeUI();
@@ -141,14 +145,14 @@ function ConsentInterface() {
 								Choose which optional categories this portfolio may use. Expand a category to see every service, provider, storage method, and scope.
 							</p>
 							<Accordion className='mt-5 overflow-hidden rounded-2xl border border-border' expandedKeys={expandedCategories} onExpandedChange={setExpandedCategories} variant='surface'>
-								{getDisplayedConsents().map((type) => {
-									const category = type.name as ConsentCategory;
+								{displayedCategories.map((name) => {
+									const category = name as ConsentCategory;
 									const details = consentCategoryDetails[category];
 									const necessary = category === "necessary";
-									const selected = necessary || (selectedConsents[type.name] ?? consents[type.name] ?? false);
+									const selected = necessary || values[name];
 
 									return (
-										<Accordion.Item id={type.name} key={type.name}>
+										<Accordion.Item id={name} key={name}>
 											<div className='flex min-h-14 items-center gap-3 pr-4'>
 												<Accordion.Heading className='min-w-0 flex-1'>
 													<Accordion.Trigger className='min-h-14 gap-2.5 py-2 pl-4 pr-2 text-base'>
@@ -161,7 +165,7 @@ function ConsentInterface() {
 														</Accordion.Indicator>
 													</Accordion.Trigger>
 												</Accordion.Heading>
-												<Switch aria-label={`Allow ${details.title}`} className='min-h-11' isDisabled={necessary || pending} isSelected={selected} onChange={(value) => setSelectedConsent(type.name, value)}>
+												<Switch aria-label={`Allow ${details.title}`} className='min-h-11' isDisabled={necessary || pending} isSelected={selected} onChange={(value) => setSelectedConsent(name, value)}>
 													<Switch.Content>
 														<Switch.Control>
 															<Switch.Thumb />
@@ -189,7 +193,7 @@ function ConsentInterface() {
 							<Button isDisabled={pending} isPending={pendingAction === "reject"} onPress={() => void save("reject", () => performDialogAction("reject"))} size='sm' variant='secondary'>
 								Reject optional
 							</Button>
-							<Button className='max-sm:order-last max-sm:col-span-2' isDisabled={pending} isPending={pendingAction === "save"} onPress={() => void save("save", saveCustomPreferences)} size='sm' variant='secondary'>
+							<Button className='max-sm:order-last max-sm:col-span-2' isDisabled={pending} isPending={pendingAction === "save"} onPress={() => void save("save", () => saveCustomPreferences())} size='sm' variant='secondary'>
 								Save choices
 							</Button>
 							<Button isDisabled={pending} isPending={pendingAction === "accept"} onPress={() => void save("accept", () => performDialogAction("accept"))} size='sm' variant='primary'>
@@ -253,16 +257,11 @@ export function CookiePreferencesButton({ className }: { className?: string }) {
 
 export function ConsentManager({ children }: { children: ReactNode }) {
 	return (
-		<ConsentManagerProvider
-			options={{
-				mode: "offline",
-				consentCategories: ["necessary", "functionality"],
-				offlinePolicy: { policyPacks: [portfolioPolicy] },
-				overrides: { country: "DE" },
-			}}
-		>
-			<ConsentInterface />
+		<ConsentProvider options={{ mode: consentMode, consentCategories: ["necessary", "functionality"] }}>
+			<ConsentDraftProvider>
+				<ConsentInterface />
+			</ConsentDraftProvider>
 			{children}
-		</ConsentManagerProvider>
+		</ConsentProvider>
 	);
 }

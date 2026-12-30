@@ -1,8 +1,8 @@
 "use client";
 
 import { Calendar } from "@gravity-ui/icons";
-import { useConsentManager } from "@c15t/nextjs";
-import { useHeadlessConsentUI } from "@c15t/nextjs/headless";
+import { useConsent } from "c15t/react";
+import { useHeadlessConsentUI } from "c15t/react/headless";
 import { Button, buttonVariants, Modal } from "@heroui/react";
 import { useState } from "react";
 import { OPEN_CONSENT_PREFERENCES_EVENT, type OpenConsentPreferencesDetail } from "@/lib/consent-events";
@@ -13,9 +13,8 @@ type State = "closed" | "open" | "asked" | "choosing";
 
 export function BookingButton() {
 	const [state, setState] = useState<State>("closed");
-	const { has, hasConsented } = useConsentManager();
 	const { openDialog, dialog: preferences } = useHeadlessConsentUI();
-	const embedAllowed = hasConsented() && has("functionality");
+	const embedAllowed = useConsent("functionality");
 
 	if (state === "asked" && preferences.isVisible) setState("choosing");
 	// Without the permission the calendar must not pop up later, when the visitor is doing something else.

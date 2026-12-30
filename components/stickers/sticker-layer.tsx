@@ -1,6 +1,6 @@
 "use client";
 
-import { useHeadlessConsentUI } from "@c15t/nextjs/headless";
+import { useHeadlessConsentUI } from "c15t/react/headless";
 import { Button } from "@heroui/react";
 import { useTheme } from "next-themes";
 import { usePathname } from "next/navigation";
