@@ -21,17 +21,14 @@ describe("slideProgress", () => {
 });
 
 describe("isFlapTucked", () => {
-	test("shows the flap while the folder is still below the previous one", () => {
-		expect(isFlapTucked(800, 752)).toBe(false);
+	test("keeps the flap hidden for the whole way up", () => {
+		expect(isFlapTucked(1200)).toBe(true);
+		expect(isFlapTucked(700)).toBe(true);
+		expect(isFlapTucked(60)).toBe(true);
 	});
 
-	test("hides the flap while it would slide over the previous folder", () => {
-		expect(isFlapTucked(700, 752)).toBe(true);
-		expect(isFlapTucked(60, 752)).toBe(true);
-	});
-
-	test("shows the flap again when the folder is in place", () => {
-		expect(isFlapTucked(10, 752)).toBe(false);
-		expect(isFlapTucked(-300, 752)).toBe(false);
+	test("shows the flap once the folder is in place", () => {
+		expect(isFlapTucked(10)).toBe(false);
+		expect(isFlapTucked(-300)).toBe(false);
 	});
 });

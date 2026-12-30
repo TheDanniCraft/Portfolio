@@ -4,21 +4,20 @@ import { isFlapTucked, slideProgress } from "@/lib/folder-stack";
 /** The folders stick to the top only in this case; examples.module.css uses the same condition. */
 const stackQuery = "(min-width: 768px) and (min-height: 700px) and (prefers-reduced-motion: no-preference)";
 
-type Layout = { tops: number[]; height: number; stickyTop: number; viewport: number };
+type Layout = { tops: number[]; stickyTop: number; viewport: number };
 
 /** Where every folder would lie on the page if it did not stick. */
 function measure(stack: HTMLElement): Layout {
 	const folders = stack.querySelectorAll<HTMLElement>("[data-folder]");
 	const gap = Number.parseFloat(getComputedStyle(stack).rowGap) || 0;
 	const top = stack.getBoundingClientRect().top + window.scrollY;
-	const height = folders[0].offsetHeight;
 	let next = top;
 	const tops = Array.from(folders, (folder) => {
 		const current = next;
 		next += folder.offsetHeight + gap;
 		return current;
 	});
-	return { tops, height, stickyTop: Number.parseFloat(getComputedStyle(folders[0]).top) || 0, viewport: window.innerHeight };
+	return { tops, stickyTop: Number.parseFloat(getComputedStyle(folders[0]).top) || 0, viewport: window.innerHeight };
 }
 
 export function useFolderStack(stackRef: RefObject<HTMLDivElement | null>) {
@@ -62,7 +61,7 @@ export function useFolderStack(stackRef: RefObject<HTMLDivElement | null>) {
 			const isStacking = media.matches;
 			folders.forEach((_, index) => {
 				const top = layout.tops[index] - window.scrollY;
-				show(index, isStacking ? slideProgress(top, layout.viewport) : 1, isStacking && index > 0 && isFlapTucked(top - layout.stickyTop, layout.height));
+				show(index, isStacking ? slideProgress(top, layout.viewport) : 1, isStacking && index > 0 && isFlapTucked(top - layout.stickyTop));
 			});
 		};
 		const requestUpdate = () => {

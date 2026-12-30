@@ -8,7 +8,6 @@
 }
 
 .folder,
-.waitingFlap,
 .tab,
 .panel {
 	--folder: var(--red);
@@ -45,8 +44,7 @@
 .folder > * {
 	pointer-events: auto;
 }
-.flap,
-.waitingFlap {
+.flap {
 	position: absolute;
 	top: 0;
 	left: 0;
@@ -63,22 +61,6 @@
 	font-weight: 800;
 	letter-spacing: -0.015em;
 	transition: translate 260ms var(--ease-settle);
-}
-/* Reaches further down, so the colour also fills the rounded corner of the first folder. */
-.waitingFlap {
-	display: none;
-	height: calc(var(--flap) + 2.5rem);
-	padding-bottom: 2.5rem;
-}
-.waitingFlap:nth-child(2) {
-	left: 25%;
-}
-.waitingFlap:nth-child(3) {
-	left: 50%;
-}
-.waitingFlap:nth-child(4) {
-	left: 75%;
-	width: 25%;
 }
 .flap:focus-visible {
 	outline: 3px solid var(--folder-ink);
@@ -240,9 +222,6 @@
 		position: sticky;
 		top: var(--folder-top);
 	}
-	.waitingFlap {
-		display: flex;
-	}
 }
 
 /* ---------- narrow screens: text above, pictures below ---------- */
@@ -252,8 +231,7 @@
 		--body: clamp(38rem, calc(100svh - var(--folder-top) - var(--flap) - 1.5rem), 47.5rem);
 		--pocket: 7.5rem;
 	}
-	.flap,
-	.waitingFlap {
+	.flap {
 		padding-inline: 1rem;
 		font-size: 1rem;
 	}
