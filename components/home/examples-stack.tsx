@@ -36,21 +36,11 @@ function FolderStack({ folders }: { folders: Folder[] }) {
 					<Button aria-label={`Show the ${folder.tab.toLowerCase()} example`} className={styles.flap} onPress={() => goToFolder(index)} variant='ghost'>
 						{folder.tab}
 					</Button>
-					{index === 0 ? <WaitingFlaps folders={folders} onSelect={goToFolder} /> : null}
 					{folder.content}
 				</div>
 			))}
 		</div>
 	);
-}
-
-/** The tabs of the folders still to come. Each one is covered by the real folder once that has arrived. */
-function WaitingFlaps({ folders, onSelect }: { folders: Folder[]; onSelect: (index: number) => void }) {
-	return folders.slice(1).map((folder, index) => (
-		<Button aria-hidden className={styles.waitingFlap} data-color={folder.color} excludeFromTabOrder key={folder.id} onPress={() => onSelect(index + 1)} variant='ghost'>
-			{folder.tab}
-		</Button>
-	));
 }
 
 function FolderTabs({ folders }: { folders: Folder[] }) {
