@@ -10,7 +10,7 @@ export type Game = {
 	streak: number;
 	/** Coins that were collected a moment ago, so they are not drawn or counted again. */
 	taken: number[];
-	/** Seconds until the game plays by itself again. It collects no coins then, so waiting earns nothing. */
+	/** Seconds until the game plays by itself again. */
 	playerFor: number;
 };
 
@@ -106,7 +106,7 @@ export function stepGame(before: Game, seconds: number): Game {
 		speedY = 0;
 	}
 
-	const found = playerFor === 0 ? [] : coinsBetween(distance + runnerX - 14, distance + runnerX + 14)
+	const found = coinsBetween(distance + runnerX - 14, distance + runnerX + 14)
 		.filter((coin) => Math.abs(coin.x - distance - runnerX) < 14 && Math.abs(coin.y - y) < 18 && !game.taken.includes(coin.id))
 		.map((coin) => coin.id);
 
