@@ -9,14 +9,15 @@ const run = (game: Game, seconds: number, onFrame: (game: Game) => Game = (curre
 };
 
 describe("jump game", () => {
-	test("plays a whole minute by itself without falling", () => {
+	test("plays a whole minute by itself without falling or collecting coins", () => {
 		let falls = 0;
 		const game = run(createGame(), 60, (current) => {
 			if (current.isFalling) falls++;
 			return current;
 		});
 		expect(falls).toBe(0);
-		expect(game.coins).toBeGreaterThan(10);
+		expect(game.coins).toBe(0);
+		expect(game.streak).toBe(0);
 	});
 	test("a press lifts the figure off the ground", () => {
 		const start = createGame();
@@ -43,12 +44,23 @@ describe("jump game", () => {
 	test("takes over again when nobody presses", () => {
 		expect(run(jump(createGame()), 8).playerFor).toBe(0);
 	});
+	test("counts the gaps a player jumps in a row and starts over after a fall", () => {
+		const jumpAtEdge = (current: Game) => (surfaceAt(current.distance + runnerX + 5) === null ? jump(current) : current);
+		const good = run(jump(createGame()), 30, jumpAtEdge);
+		expect(good.streak).toBeGreaterThanOrEqual(10);
+		const idle = run({ ...good, playerFor: 5 }, 4, (current) => ({ ...current, playerFor: 5 }));
+		expect(idle.streak).toBe(0);
+	});
+	test("the game's own jumps end the row", () => {
+		expect(run({ ...createGame(), streak: 7 }, 8).streak).toBe(0);
+	});
 	test("a coin counts once", () => {
 		const collected = new Set<number>();
 		const game = run(createGame(), 20, (current) => {
 			for (const id of current.taken) collected.add(id);
-			return current;
+			return jump(current);
 		});
+		expect(game.coins).toBeGreaterThan(3);
 		expect(game.coins).toBe(collected.size);
 	});
 	test("the figure starts on ground", () => {

@@ -2,11 +2,13 @@ import { describe, expect, test } from "bun:test";
 import { existsSync } from "node:fs";
 import path from "node:path";
 import sitemap from "@/app/sitemap";
+import { examples } from "./examples";
+import { industries, industryPage } from "./industries";
 import { caseStudyPage, pageMetadata, pages } from "./metadata";
 import { caseStudyProjects } from "./projects";
 import { breadcrumbJsonLd, toJsonLd } from "./structured-data";
 
-const allPages = [...Object.values(pages), ...caseStudyProjects.map(caseStudyPage)];
+const allPages = [...Object.values(pages), ...industries.map(industryPage), ...caseStudyProjects.map(caseStudyPage)];
 const fullTitle = (page: (typeof allPages)[number]) => String(pageMetadata(page).openGraph?.title);
 
 describe("search results and link previews", () => {
@@ -22,8 +24,8 @@ describe("search results and link previews", () => {
 	});
 
 	test("has a picture file for every page and every example", () => {
-		const examples = ["restaurant", "craft", "sales", "studio"].map((name) => `/og/example-${name}.jpg`);
-		expect([...allPages.map((page) => page.image), ...examples].filter((image) => !existsSync(path.join(import.meta.dir, "../public", image)))).toEqual([]);
+		const examplePictures = examples.map(({ id }) => `/og/example-${id}.jpg`);
+		expect([...allPages.map((page) => page.image), ...examplePictures].filter((image) => !existsSync(path.join(import.meta.dir, "../public", image)))).toEqual([]);
 	});
 
 	test("lists every page in the sitemap", () => {

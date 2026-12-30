@@ -1,16 +1,16 @@
-# Graph Report - portfolio  (2026-12-30)
+# Graph Report - prs  (2026-12-30)
 
 ## Corpus Check
-- 198 files · ~79,128 words
+- 201 files · ~81,119 words
 - Verdict: corpus is large enough that graph structure adds value.
 
 ## Summary
-- 1332 nodes · 2476 edges · 92 communities (78 shown, 14 thin omitted)
-- Extraction: 100% EXTRACTED · 0% INFERRED · 0% AMBIGUOUS · INFERRED: 10 edges (avg confidence: 0.82)
+- 1488 nodes · 2693 edges · 88 communities (77 shown, 11 thin omitted)
+- Extraction: 100% EXTRACTED · 0% INFERRED · 0% AMBIGUOUS · INFERRED: 12 edges (avg confidence: 0.82)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `3f492b1f`
+- Built from commit: `35c0b1dc`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -86,13 +86,9 @@
 - [[_COMMUNITY_Community 68|Community 68]]
 - [[_COMMUNITY_Community 69|Community 69]]
 - [[_COMMUNITY_Community 70|Community 70]]
-- [[_COMMUNITY_Community 71|Community 71]]
 - [[_COMMUNITY_Community 72|Community 72]]
-- [[_COMMUNITY_Community 73|Community 73]]
 - [[_COMMUNITY_Community 74|Community 74]]
 - [[_COMMUNITY_Community 75|Community 75]]
-- [[_COMMUNITY_Community 76|Community 76]]
-- [[_COMMUNITY_Community 77|Community 77]]
 - [[_COMMUNITY_Community 78|Community 78]]
 - [[_COMMUNITY_Community 79|Community 79]]
 - [[_COMMUNITY_Community 80|Community 80]]
@@ -108,62 +104,62 @@
 - [[_COMMUNITY_Community 91|Community 91]]
 
 ## God Nodes (most connected - your core abstractions)
-1. `pageMetadata()` - 24 edges
+1. `pageMetadata()` - 27 edges
 2. `prefersReducedMotion()` - 20 edges
 3. `app/layout.tsx` - 19 edges
 4. `useMediaQuery()` - 17 edges
 5. `compilerOptions` - 16 edges
 6. `compilerOptions` - 16 edges
-7. `LegalPage()` - 14 edges
-8. `StickerKind` - 14 edges
-9. `next` - 14 edges
-10. `cookies/page.tsx` - 14 edges
+7. `compilerOptions` - 16 edges
+8. `LegalPage()` - 14 edges
+9. `StickerKind` - 14 edges
+10. `next` - 14 edges
 
 ## Surprising Connections (you probably didn't know these)
+- `WorkPage()` --calls--> `ProjectImage()`  [EXTRACTED]
+  app/work/page.tsx → components/project-image.tsx
 - `npm.exclude` --extends--> `next`  [EXTRACTED]
   .vscode/settings.json → package.json
-- `submitInquiry()` --calls--> `createInquiryConversation()`  [EXTRACTED]
-  app/actions/submit-inquiry.ts → lib/server/inquiry-chatwoot.ts
-- `generateMetadata()` --calls--> `getProject()`  [EXTRACTED]
-  app/work/[slug]/page.tsx → lib/projects.ts
-- `ProjectCaseStudy()` --calls--> `getProject()`  [EXTRACTED]
-  app/work/[slug]/page.tsx → lib/projects.ts
-- `ProjectCaseStudy()` --calls--> `caseStudyJsonLd()`  [EXTRACTED]
-  app/work/[slug]/page.tsx → lib/structured-data.ts
+- `generateMetadata()` --calls--> `pageMetadata()`  [EXTRACTED]
+  app/websites/[slug]/page.tsx → lib/metadata.ts
+- `IndustryPage()` --calls--> `industryExample()`  [EXTRACTED]
+  app/websites/[slug]/page.tsx → lib/industries.ts
+- `IndustryPage()` --calls--> `industryJsonLd()`  [EXTRACTED]
+  app/websites/[slug]/page.tsx → lib/structured-data.ts
 
-## Communities (92 total, 14 thin omitted)
+## Communities (88 total, 11 thin omitted)
 
 ### Community 0 - "Community 0"
 Cohesion: 0.06
 Nodes (31): ignoreScripts, name, packageManager, private, trustedDependencies, version, @babel/core, c15t (+23 more)
 
 ### Community 1 - "Community 1"
-Cohesion: 0.17
-Nodes (10): contact/page.tsx, ContactTile, contactTiles, metadata, FooterColumn, footerColumns, FooterLink, ServiceStatus (+2 more)
+Cohesion: 0.13
+Nodes (15): contact/page.tsx, ContactTile, contactTiles, metadata, work/page.tsx, FilterId, WorkPage(), FooterColumn (+7 more)
 
 ### Community 2 - "Community 2"
-Cohesion: 0.18
-Nodes (8): about/page.tsx, health/route.ts, dynamic, robots(), siteUrl, socialImage, next, npm.exclude
+Cohesion: 0.25
+Nodes (5): about/page.tsx, health/route.ts, dynamic, next, npm.exclude
 
 ### Community 3 - "Community 3"
 Cohesion: 0.07
 Nodes (37): capResponseSchema, inquirySchema, submitInquiry(), SubmitInquiryResult, ChatwootEnvironment, chatwootEnvironmentSchema, ChatwootRequestError, contactCreateSchema (+29 more)
 
 ### Community 4 - "Community 4"
-Cohesion: 0.11
-Nodes (23): cookies/page.tsx, CookiesPage(), metadata, StorageServiceCard(), storageServices, State, ConsentInterface(), CookiePreferencesButton() (+15 more)
+Cohesion: 0.12
+Nodes (22): cookies/page.tsx, CookiesPage(), metadata, StorageServiceCard(), storageServices, ConsentInterface(), consentMode, CookiePreferencesButton() (+14 more)
 
 ### Community 5 - "Community 5"
-Cohesion: 0.09
-Nodes (22): additionalBranchPrefix, branchPrefix, commitMessageAction, commitMessageExtra, commitMessagePrefix, commitMessageTopic, dependencyDashboard, enabledManagers (+14 more)
+Cohesion: 0.07
+Nodes (28): additionalBranchPrefix, branchPrefix, commitMessageAction, commitMessageExtra, commitMessagePrefix, commitMessageTopic, dependencyDashboard, enabledManagers (+20 more)
 
 ### Community 6 - "Community 6"
 Cohesion: 0.07
 Nodes (28): dependencies, c15t, @c15t/nextjs, cap-widget, embla-carousel, embla-carousel-react, @gravity-ui/icons, @heroui-pro/react (+20 more)
 
 ### Community 7 - "Community 7"
-Cohesion: 0.16
-Nodes (18): app/page.tsx, Home(), work/page.tsx, FilterId, WorkPage(), [slug]/page.tsx, generateMetadata(), PageProps (+10 more)
+Cohesion: 0.07
+Nodes (28): dependencies, c15t, cap-widget, embla-carousel, embla-carousel-react, @gravity-ui/icons, gsap, @heroui-pro/react (+20 more)
 
 ### Community 8 - "Community 8"
 Cohesion: 0.10
@@ -174,8 +170,8 @@ Cohesion: 0.13
 Nodes (16): imprint/page.tsx, ImprintPage(), metadata, privacy/page.tsx, metadata, PrivacyPage(), privacy-requests/page.tsx, metadata (+8 more)
 
 ### Community 11 - "Community 11"
-Cohesion: 0.29
-Nodes (6): cap-widget, react, CapWidgetAttributes, IntrinsicElements, JSX, react
+Cohesion: 0.33
+Nodes (5): cap-widget, CapWidgetAttributes, IntrinsicElements, JSX, react
 
 ### Community 12 - "Community 12"
 Cohesion: 0.20
@@ -202,180 +198,180 @@ Cohesion: 0.09
 Nodes (22): BuildDeck(), colourNames, KeyProps, pieceColours, pressed, surprises, Sweep, useTimeout() (+14 more)
 
 ### Community 21 - "Community 21"
-Cohesion: 0.10
-Nodes (23): dealIn(), dealOut(), makePhotosMovable(), photosIn(), wait(), whenLoaded(), Card, drawHand() (+15 more)
+Cohesion: 0.17
+Nodes (10): dealIn(), dealOut(), makePhotosMovable(), photosIn(), wait(), whenLoaded(), Card, Hand (+2 more)
 
 ### Community 22 - "Community 22"
-Cohesion: 0.14
-Nodes (26): clamp(), findParts(), hang(), hangBadge(), measureStrap(), badgePose(), clamp(), createLanyard() (+18 more)
+Cohesion: 0.13
+Nodes (27): clamp(), findParts(), hang(), hangBadge(), measureStrap(), Part(), badgePose(), clamp() (+19 more)
 
 ### Community 23 - "Community 23"
 Cohesion: 0.07
 Nodes (29): dependencies, c15t, @c15t/nextjs, cap-widget, embla-carousel, embla-carousel-react, @gravity-ui/icons, gsap (+21 more)
 
 ### Community 24 - "Community 24"
-Cohesion: 0.13
-Nodes (18): StickerKind, stickerNames, centers, fitSticker(), StickerFace(), useStickerHosts(), StickerLayer(), instructions (+10 more)
+Cohesion: 0.16
+Nodes (12): GlueMark(), fitSticker(), useStickerHosts(), StickerLayer(), ShredderState, StickerShredder(), useGreeter(), useStickers() (+4 more)
 
 ### Community 25 - "Community 25"
-Cohesion: 0.16
-Nodes (18): prefersReducedMotion(), animateFold(), findFace(), LiftedSticker, liftSticker(), peelAway(), pickAngle(), stickDown() (+10 more)
+Cohesion: 0.44
+Nodes (7): prefersReducedMotion(), animateFold(), findFace(), liftSticker(), peelAway(), stickDown(), StickerPose
 
 ### Community 26 - "Community 26"
-Cohesion: 0.14
-Nodes (14): ExampleFolders(), ExampleFolder(), ExampleLink(), ExampleStack(), Folder, FolderStack(), Layout, useFolderStack() (+6 more)
+Cohesion: 0.23
+Nodes (10): generateMetadata(), PageProps, ExampleFolders(), ExampleFolder(), ExampleLink(), Example, examples, exampleUrl() (+2 more)
 
 ### Community 27 - "Community 27"
-Cohesion: 0.13
-Nodes (14): measure(), createYard(), LoosePart, YardControls, YardEvents, makeMovable(), arrowStep(), DragHandlers (+6 more)
+Cohesion: 0.15
+Nodes (11): StickerKind, LiftedSticker, PlacedSticker(), PlacedStickerProps, centers, StickerFace(), instructions, newsText() (+3 more)
 
 ### Community 28 - "Community 28"
-Cohesion: 0.15
-Nodes (15): addSticker(), clamp(), moveSticker(), parseStickers(), PlacedSticker, pointInHost(), removeSticker(), sticker (+7 more)
+Cohesion: 0.17
+Nodes (14): addSticker(), clamp(), moveSticker(), parseStickers(), PlacedSticker, pointInHost(), removeSticker(), sticker (+6 more)
 
 ### Community 29 - "Community 29"
-Cohesion: 0.15
-Nodes (21): inquiryNote(), inquirySummary(), labelsOf(), ChatwootEnvironment, chatwootEnvironmentSchema, ChatwootRequestError, contactCreateSchema, contactInboxSchema (+13 more)
+Cohesion: 0.05
+Nodes (53): capResponseSchema, submitInquiry(), SubmitInquiryResult, tokenSchema, EnquiryDesk(), Status, ReceiptPrinter(), ReceiptPrinterProps (+45 more)
 
 ### Community 30 - "Community 30"
-Cohesion: 0.09
-Nodes (22): additionalBranchPrefix, branchPrefix, commitMessageAction, commitMessageExtra, commitMessagePrefix, commitMessageTopic, dependencyDashboard, enabledManagers (+14 more)
+Cohesion: 0.04
+Nodes (45): additionalBranchPrefix, branchPrefix, commitMessageAction, commitMessageExtra, commitMessagePrefix, commitMessageTopic, dependencyDashboard, enabledManagers (+37 more)
 
 ### Community 31 - "Community 31"
-Cohesion: 0.19
-Nodes (19): drawBox(), drawCloud(), drawGame(), drawRunner(), picture, coinsBetween(), coinsOnCourse, course (+11 more)
+Cohesion: 0.17
+Nodes (22): BuildGame(), drawBox(), drawCloud(), drawGame(), drawRunner(), picture, coinsBetween(), coinsOnCourse (+14 more)
 
 ### Community 32 - "Community 32"
-Cohesion: 0.09
-Nodes (21): compilerOptions, allowJs, esModuleInterop, incremental, isolatedModules, jsx, lib, module (+13 more)
+Cohesion: 0.05
+Nodes (42): compilerOptions, allowJs, esModuleInterop, incremental, isolatedModules, jsx, lib, module (+34 more)
 
 ### Community 33 - "Community 33"
-Cohesion: 0.16
-Nodes (12): NotFound(), pictures, sitemap(), caseStudyPage(), PageInfo, pageMetadata(), preview(), allPages (+4 more)
+Cohesion: 0.11
+Nodes (22): NotFound(), app/page.tsx, Home(), metadata, [slug]/page.tsx, generateMetadata(), PageProps, ProjectCaseStudy() (+14 more)
 
 ### Community 34 - "Community 34"
-Cohesion: 0.19
-Nodes (15): matColors, ProjectCard(), ProjectCardProps, ProjectImageProps, filterProjects(), getProjectHref(), parseProjectFilter(), Project (+7 more)
+Cohesion: 0.15
+Nodes (20): matColors, ProjectCard(), ProjectCardProps, ProjectGrid(), featured, ProjectShelf(), CaseStudy, filterProjects() (+12 more)
 
 ### Community 35 - "Community 35"
-Cohesion: 0.18
-Nodes (15): app_globals, app/layout.tsx, inter, metadata, RootLayout(), viewport, ConsentManager(), Providers() (+7 more)
+Cohesion: 0.20
+Nodes (14): app_globals, app/layout.tsx, inter, metadata, RootLayout(), viewport, ConsentManager(), Providers() (+6 more)
 
 ### Community 36 - "Community 36"
-Cohesion: 0.15
-Nodes (12): EnquiryDesk(), Status, SecurityCheck(), SecurityCheckHandle, SecurityCheckProps, feed(), prefersStillness(), useSlip() (+4 more)
+Cohesion: 0.21
+Nodes (13): drawHand(), OffAirPhoto, offAirPhotos, Deal, dealHand(), DealPhoto, pickFresh(), pickOne() (+5 more)
 
 ### Community 37 - "Community 37"
-Cohesion: 0.17
-Nodes (15): buildTimelines(), Callbacks, colourPlan, drawSketch(), PenMove, scattered, stepStarts, svgNode() (+7 more)
+Cohesion: 0.19
+Nodes (13): buildTimelines(), Callbacks, colourPlan, drawSketch(), PenMove, scattered, stepStarts, svgNode() (+5 more)
 
 ### Community 38 - "Community 38"
-Cohesion: 0.21
-Nodes (16): bringsStar(), findCaught(), landsByItself(), Point, between(), catchFlying(), createFlyingSticker(), Flying (+8 more)
+Cohesion: 0.18
+Nodes (18): bringsStar(), findCaught(), landsByItself(), Point, between(), catchFlying(), createFlyingSticker(), Flying (+10 more)
 
 ### Community 39 - "Community 39"
-Cohesion: 0.15
-Nodes (12): metadata, ProjectGrid(), SectionHeading(), SectionHeadingProps, LogoPuzzle(), LogoYard(), OffAir(), PhotoTable() (+4 more)
+Cohesion: 0.18
+Nodes (11): devDependencies, @babel/core, eslint, eslint-config-next, tailwindcss, @tailwindcss/postcss, @types/bun, @types/node (+3 more)
 
 ### Community 40 - "Community 40"
-Cohesion: 0.20
-Nodes (13): BuildWorkshop(), ColumnProps, columns, createJob(), firstJobs, Job, lastReadyJob(), nextJob() (+5 more)
+Cohesion: 0.08
+Nodes (27): BuildBot(), Entry, Question, questions, start, ExampleProps, Name, names (+19 more)
 
 ### Community 41 - "Community 41"
-Cohesion: 0.16
-Nodes (12): colors, TestBars(), TvReception(), Hero(), lightColor, HeroTestCard(), edgeLayers, NameBadge() (+4 more)
+Cohesion: 0.19
+Nodes (10): colors, TestBars(), Hero(), lightColor, HeroTestCard(), edgeLayers, NameBadge(), availability (+2 more)
 
 ### Community 42 - "Community 42"
-Cohesion: 0.21
-Nodes (16): discoveriesFrom(), Discovery, parseUnlocks(), stickerFrom(), changeStickers(), forgetNews(), getGreeter(), getOwnStickers() (+8 more)
+Cohesion: 0.27
+Nodes (12): changeStickers(), forgetNews(), getGreeter(), getOwnStickers(), getState(), listeners, readStorage(), serverState (+4 more)
 
 ### Community 43 - "Community 43"
-Cohesion: 0.20
-Nodes (16): boundsOf(), clamp(), easeInOut(), halfSize(), homeCenter(), isNearSlot(), limitsFor(), logoParts (+8 more)
+Cohesion: 0.10
+Nodes (27): measure(), LogoPuzzle(), LogoYard(), createYard(), LoosePart, YardControls, YardEvents, DragHandlers (+19 more)
 
 ### Community 44 - "Community 44"
-Cohesion: 0.24
-Nodes (16): addUnlock(), bookPages, countFound(), discoveries, discoveryOf(), isDiscovery(), isUnlocked(), lockedHint() (+8 more)
+Cohesion: 0.15
+Nodes (26): listenForDrag(), addUnlock(), bookPages, countFound(), discoveries, discoveriesFrom(), discoveryOf(), isDiscovery() (+18 more)
 
 ### Community 45 - "Community 45"
-Cohesion: 0.18
-Nodes (12): JsonLd(), metadata, Enquiry(), aboutJsonLd, absolute(), breadcrumbJsonLd(), caseStudyJsonLd(), contactJsonLd (+4 more)
+Cohesion: 0.14
+Nodes (18): metadata, JsonLd(), metadata, Enquiry(), Toolbox(), aboutJsonLd, absolute(), breadcrumbJsonLd() (+10 more)
 
 ### Community 46 - "Community 46"
 Cohesion: 0.21
 Nodes (14): allRanges, allSeries, BuildSensors(), chart, gridValues, heightOf(), ranges, useMorph() (+6 more)
 
 ### Community 47 - "Community 47"
-Cohesion: 0.15
-Nodes (10): BuildBot(), Entry, Question, questions, start, BuildExamples(), ExampleProps, Name (+2 more)
+Cohesion: 0.25
+Nodes (8): scripts, build, dev, lint, og, start, test, typecheck
 
 ### Community 48 - "Community 48"
 Cohesion: 0.17
 Nodes (11): caprasimo, gaegu, ProjectScene(), leaves, LemonSlice(), pieces, Plate(), scales (+3 more)
 
 ### Community 49 - "Community 49"
-Cohesion: 0.20
-Nodes (10): Fact, facts, Picture, lights, LightSculptures(), sculptures, ProjectFilter(), ProjectFilterProps (+2 more)
+Cohesion: 0.07
+Nodes (27): Fact, facts, Picture, lights, LightSculptures(), sculptures, people, PeopleIMet() (+19 more)
 
 ### Community 50 - "Community 50"
-Cohesion: 0.23
-Nodes (10): pressBars(), squashLetters(), FrameTask, runFrame(), runTask(), startTask(), stopTask(), tasks (+2 more)
+Cohesion: 0.19
+Nodes (12): pressBars(), makeMovable(), squashLetters(), FrameTask, runFrame(), runTask(), startTask(), stopTask() (+4 more)
 
 ### Community 51 - "Community 51"
-Cohesion: 0.21
-Nodes (5): CvLink(), CvPages, loadPages(), ThemeSwitch(), useMounted()
+Cohesion: 0.25
+Nodes (4): CvLink(), CvPages, loadPages(), navItems
 
 ### Community 52 - "Community 52"
-Cohesion: 0.36
-Nodes (8): BuildPin(), scrollToPanel(), approach(), clamp(), currentStep(), pinProgress(), trackOffset(), usePinnedScroll()
+Cohesion: 0.32
+Nodes (9): BuildPin(), scrollToPanel(), approach(), clamp(), currentStep(), pinProgress(), trackOffset(), PinnedFrame (+1 more)
 
 ### Community 53 - "Community 53"
-Cohesion: 0.19
-Nodes (10): emptyDraft, findProblems(), Inquiry, InquiryKind, inquiryLimits, InquiryProblems, inquirySchema, itemNotes (+2 more)
+Cohesion: 0.48
+Nodes (3): ThemeSwitch(), TouchWord(), useMounted()
 
 ### Community 54 - "Community 54"
-Cohesion: 0.15
-Nodes (12): engines, node, ignoreScripts, name, overrides, @typescript-eslint/typescript-estree, packageManager, private (+4 more)
+Cohesion: 0.12
+Nodes (17): engines, node, ignoreScripts, name, packageManager, private, trustedDependencies, version (+9 more)
 
 ### Community 55 - "Community 55"
-Cohesion: 0.15
-Nodes (12): Chatwoot inquiry inbox, Coolify deployment, Dependency updates and CI, Example sites, Local development, Preview deployments, Privacy preferences, Production environment (+4 more)
+Cohesion: 0.08
+Nodes (24): Chatwoot inquiry inbox, Coolify deployment, Dependency updates and CI, Example sites, Local development, Preview deployments, Privacy preferences, Production environment (+16 more)
 
 ### Community 56 - "Community 56"
-Cohesion: 0.20
-Nodes (6): metadata, MovingRow(), MovingRowProps, rows, Tool, Toolbox()
+Cohesion: 0.18
+Nodes (8): SectionHeading(), SectionHeadingProps, MovingRow(), MovingRowProps, OffAir(), PhotoTable(), rows, Tool
 
 ### Community 57 - "Community 57"
 Cohesion: 0.29
 Nodes (7): LOADING_SERVICE_STATUS, serviceStatusBadge, ServiceStatusSummary, SummaryStatus, down, up, UNKNOWN_SERVICE_STATUS
 
 ### Community 58 - "Community 58"
-Cohesion: 0.31
-Nodes (6): BuildGame(), BuildScreens(), cards, createGame(), useInView(), useMediaQuery()
+Cohesion: 0.16
+Nodes (10): BuildExamples(), BuildScreens(), cards, BuildTrack(), ExampleStack(), Folder, FolderStack(), useFolderStack() (+2 more)
 
 ### Community 59 - "Community 59"
-Cohesion: 0.29
-Nodes (6): BuildLamp(), LightSliderProps, describeLight(), lampLight(), Rgb, tones
+Cohesion: 0.60
+Nodes (3): Layout, isFlapTucked(), slideProgress()
 
 ### Community 60 - "Community 60"
 Cohesion: 0.22
-Nodes (8): describeRequest(), Part(), PartProps, SceneStage(), SceneStageProps, steps, times, useSceneTimeline()
+Nodes (8): describeRequest(), PartProps, SceneStage(), SceneStageProps, steps, times, useSceneTimeline(), SketchKind
 
 ### Community 61 - "Community 61"
 Cohesion: 0.18
 Nodes (11): devDependencies, @babel/core, eslint, eslint-config-next, tailwindcss, @tailwindcss/postcss, @types/bun, @types/node (+3 more)
 
 ### Community 62 - "Community 62"
-Cohesion: 0.33
-Nodes (6): burstSize(), dominantColors(), pickWeighted(), known, readColors(), toDataUrl()
+Cohesion: 0.31
+Nodes (7): burstSize(), dominantColors(), pickWeighted(), known, readColors(), stickerColors(), toDataUrl()
 
 ### Community 63 - "Community 63"
-Cohesion: 0.31
-Nodes (5): TvFrame(), metadata, LostSignal(), LostSignalProps, DiscoverSticker()
+Cohesion: 0.33
+Nodes (6): vulnerabilityAlerts, groupName, labels, minimumReleaseAge, prCreation, schedule
 
 ### Community 64 - "Community 64"
-Cohesion: 0.29
-Nodes (5): BookingButton(), CopyButton(), ServiceStatusLink(), columns, [mailbox, domain]
+Cohesion: 0.22
+Nodes (7): BookingButton(), State, CopyButton(), ServiceStatusLink(), columns, [mailbox, domain], OPEN_CONSENT_PREFERENCES_EVENT
 
 ### Community 65 - "Community 65"
 Cohesion: 0.25
@@ -386,28 +382,24 @@ Cohesion: 0.25
 Nodes (8): scripts, build, dev, lint, og, start, test, typecheck
 
 ### Community 67 - "Community 67"
-Cohesion: 0.25
-Nodes (7): deploy, startCommand, packages, bun, node, provider, $schema
+Cohesion: 0.13
+Nodes (14): deploy, startCommand, packages, bun, node, provider, $schema, deploy (+6 more)
 
 ### Community 68 - "Community 68"
-Cohesion: 0.33
-Nodes (5): people, PeopleIMet(), Channel, channels, Television()
+Cohesion: 0.67
+Nodes (3): overrides, @typescript-eslint/typescript-estree, minimatch
+
+### Community 69 - "Community 69"
+Cohesion: 0.67
+Nodes (3): overrides, @typescript-eslint/typescript-estree, minimatch
 
 ### Community 70 - "Community 70"
-Cohesion: 0.33
-Nodes (4): llms.txt/route.ts, dynamic, siteDescription, caseStudyProjects
-
-### Community 71 - "Community 71"
-Cohesion: 0.38
-Nodes (5): ReceiptPrinter(), ReceiptPrinterProps, today(), InquiryDraft, receiptItems()
+Cohesion: 0.14
+Nodes (16): llms.txt/route.ts, dynamic, robots(), pictures, sitemap(), industries, Industry, industryExample() (+8 more)
 
 ### Community 72 - "Community 72"
 Cohesion: 0.29
 Nodes (7): scripts, build, dev, lint, postinstall, start, typecheck
-
-### Community 73 - "Community 73"
-Cohesion: 0.40
-Nodes (5): capResponseSchema, submitInquiry(), SubmitInquiryResult, tokenSchema, readInquiry()
 
 ### Community 74 - "Community 74"
 Cohesion: 0.33
@@ -417,14 +409,6 @@ Nodes (5): Development tooling, Feature workflow, Graph discovery and refresh, I
 Cohesion: 0.33
 Nodes (6): vulnerabilityAlerts, groupName, labels, minimumReleaseAge, prCreation, schedule
 
-### Community 76 - "Community 76"
-Cohesion: 0.33
-Nodes (6): vulnerabilityAlerts, groupName, labels, minimumReleaseAge, prCreation, schedule
-
-### Community 77 - "Community 77"
-Cohesion: 0.50
-Nodes (3): anybody, hanken, splineMono
-
 ### Community 78 - "Community 78"
 Cohesion: 0.50
 Nodes (3): 2026-10-13 — Bootstrap branch baseline, Entry template, Test execution learning
@@ -433,33 +417,41 @@ Nodes (3): 2026-10-13 — Bootstrap branch baseline, Entry template, Test execut
 Cohesion: 0.50
 Nodes (3): eslintConfig, eslint, eslint-config-next
 
+### Community 80 - "Community 80"
+Cohesion: 0.40
+Nodes (4): Graph-first source discovery, Spec Kit and quality policy, Graph-first source discovery, Spec Kit and quality policy
+
+### Community 81 - "Community 81"
+Cohesion: 0.40
+Nodes (4): movedFiles, nextConfig, movedFiles, nextConfig
+
 ### Community 82 - "Community 82"
 Cohesion: 0.67
 Nodes (3): overrides, figlet, tar
 
 ### Community 83 - "Community 83"
-Cohesion: 0.67
-Nodes (3): extends, config:recommended, extends
+Cohesion: 0.50
+Nodes (4): extends, extends, config:recommended, extends
 
 ## Knowledge Gaps
-- **477 isolated node(s):** `eslintConfig`, `movedFiles`, `nextConfig`, `name`, `version` (+472 more)
+- **602 isolated node(s):** `eslintConfig`, `movedFiles`, `nextConfig`, `name`, `version` (+597 more)
   These have ≤1 connection - possible missing edges or undocumented components.
-- **14 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+- **11 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `pageMetadata()` connect `Community 33` to `Community 1`, `Community 34`, `Community 35`, `Community 4`, `Community 2`, `Community 7`, `Community 39`, `Community 10`, `Community 45`, `Community 56`?**
-  _High betweenness centrality (0.112) - this node is a cross-community bridge._
-- **Why does `app/layout.tsx` connect `Community 35` to `Community 1`, `Community 2`, `Community 33`, `Community 4`, `Community 3`, `Community 70`, `Community 7`?**
-  _High betweenness centrality (0.070) - this node is a cross-community bridge._
+- **Why does `pageMetadata()` connect `Community 33` to `Community 1`, `Community 34`, `Community 35`, `Community 4`, `Community 70`, `Community 10`, `Community 45`, `Community 26`?**
+  _High betweenness centrality (0.141) - this node is a cross-community bridge._
 - **Why does `@heroui-pro/react` connect `Community 54` to `Community 0`, `Community 35`?**
-  _High betweenness centrality (0.069) - this node is a cross-community bridge._
+  _High betweenness centrality (0.122) - this node is a cross-community bridge._
+- **Why does `app/layout.tsx` connect `Community 35` to `Community 1`, `Community 2`, `Community 33`, `Community 4`, `Community 3`, `Community 70`?**
+  _High betweenness centrality (0.097) - this node is a cross-community bridge._
 - **What connects `eslintConfig`, `movedFiles`, `nextConfig` to the rest of the system?**
-  _477 weakly-connected nodes found - possible documentation gaps or missing edges._
+  _602 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `Community 0` be split into smaller, more focused modules?**
   _Cohesion score 0.0625 - nodes in this community are weakly interconnected._
+- **Should `Community 1` be split into smaller, more focused modules?**
+  _Cohesion score 0.1323529411764706 - nodes in this community are weakly interconnected._
 - **Should `Community 3` be split into smaller, more focused modules?**
   _Cohesion score 0.06666666666666667 - nodes in this community are weakly interconnected._
-- **Should `Community 4` be split into smaller, more focused modules?**
-  _Cohesion score 0.11379800853485064 - nodes in this community are weakly interconnected._

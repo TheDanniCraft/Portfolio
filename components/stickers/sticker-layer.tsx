@@ -251,7 +251,7 @@ export function StickerLayer() {
 				ref={buttonRef}
 				variant='outline'
 			>
-				{isWaitingForTap ? "Put it back" : greeter && <StickerFace className={styles.openerSticker} kind={greeter} style={fitSticker(greeter, 42)} />}
+				{isWaitingForTap ? "Put it back" : greeter && <StickerFace className={styles.openerSticker} kind={greeter} style={fitSticker(greeter, 32)} />}
 			</Button>
 			<div data-sticker-template hidden>
 				<StickerFace kind='hi' />

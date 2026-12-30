@@ -21,7 +21,7 @@ const rewards: Record<Discovery, { sticker: StickerKind; hint: string; reason: s
 	photos: { sticker: "smile", hint: "The photos on the home page are only one hand of many.", reason: "You dealt new photos." },
 	lights: { sticker: "shades", hint: "It's a bit dark in here. Where were the lights?", reason: "You turned the lights on." },
 	robot: { sticker: "robot", hint: "Somebody in the chat on the home page is waiting for a question.", reason: "You asked the bot something." },
-	arcade: { sticker: "arcade", hint: "The jump game on the home page is generous to collectors.", reason: "You collected 50 coins in the jump game." },
+	arcade: { sticker: "arcade", hint: "The jump game on the home page rewards a run without a fall.", reason: "You jumped over 10 gaps in a row." },
 	lost: { sticker: "lost", hint: "Get lost. Any wrong address will do.", reason: "You found a page that doesn't exist." },
 	shredded: { sticker: "raccoon", hint: "Not every sticker has to stay.", reason: "You got rid of a sticker. Somebody loves the confetti." },
 	cv: { sticker: "cv", hint: "At the top of every page there's a short version of me.", reason: "You had a look at my CV." },

@@ -58,6 +58,10 @@ export const aboutJsonLd = [{ ...webPage("ProfilePage", pages.about), mainEntity
 
 export const contactJsonLd = [{ ...webPage("ContactPage", pages.contact), about: personRef }, breadcrumbJsonLd([{ name: "Contact", path: pages.contact.path }])];
 
+export function industryJsonLd(name: string, page: PageInfo) {
+	return [{ ...webPage("WebPage", page), about: { "@type": "Service", name, serviceType: "Website development", provider: personRef } }, breadcrumbJsonLd([{ name, path: page.path }])];
+}
+
 export function projectListJsonLd(projects: Project[]) {
 	const items = projects.flatMap((project) => {
 		const href = getProjectHref(project);

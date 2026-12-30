@@ -8,14 +8,13 @@ import { createGame, jump, stepGame } from "@/lib/jump-game";
 import { useInView } from "@/lib/use-in-view";
 import { reducedMotion, useMediaQuery } from "@/lib/use-media-query";
 
-/** This many coins caught while somebody is playing earn a sticker. */
-const coinsForSticker = 50;
+/** This many gaps in a row earn a sticker. */
+const gapsForSticker = 10;
 
 export function BuildGame() {
 	const root = useRef<HTMLDivElement>(null);
 	const canvas = useRef<HTMLCanvasElement>(null);
 	const game = useRef(createGame());
-	const caught = useRef(0);
 	const wake = useRef<() => void>(undefined);
 	const isInView = useInView(root);
 	const isCalm = useMediaQuery(reducedMotion);
@@ -32,10 +31,7 @@ export function BuildGame() {
 		const frame = (time: number) => {
 			const before = game.current;
 			game.current = stepGame(before, Math.min(0.033, (time - previous) / 1000));
-			if (before.playerFor > 0 && caught.current < coinsForSticker) {
-				caught.current += game.current.coins - before.coins;
-				if (caught.current >= coinsForSticker) window.dispatchEvent(new CustomEvent("tdc:unlock-sticker", { detail: "arcade" }));
-			}
+			if (before.streak < gapsForSticker && game.current.streak >= gapsForSticker) window.dispatchEvent(new CustomEvent("tdc:unlock-sticker", { detail: "arcade" }));
 			previous = time;
 			setCoins(game.current.coins);
 			paint();

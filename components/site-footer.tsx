@@ -3,6 +3,7 @@ import { BookingButton } from "@/components/booking-button";
 import { CookiePreferencesButton } from "@/components/consent-manager";
 import { CopyButton } from "@/components/copy-button";
 import { ServiceStatusLink } from "@/components/service-status-link";
+import { industries, industryPath } from "@/lib/industries";
 import { contactEmail, cvUrl, socialLinks } from "@/lib/site";
 
 type FooterLink = { href: string; label: string; kind?: "external" | "download" };
@@ -18,6 +19,7 @@ const columns: Array<{ title: string; links: FooterLink[] }> = [
 			{ href: cvUrl, label: "CV (PDF)", kind: "download" },
 		],
 	},
+	{ title: "Websites for", links: industries.map((industry) => ({ href: industryPath(industry), label: industry.name })) },
 	{ title: "Elsewhere", links: socialLinks.map((link) => ({ href: link.href, label: link.label, kind: "external" })) },
 	{
 		title: "Legal",
@@ -81,7 +83,7 @@ export function SiteFooter() {
 					<span className='block'>{domain}</span>
 				</a>
 
-				<div className='grid grid-cols-2 gap-x-8 gap-y-10 border-t-[1.5px] border-white/45 pt-8 sm:grid-cols-3 lg:grid-cols-[1.4fr_1fr_1fr_1fr]'>
+				<div className='grid grid-cols-2 gap-x-8 gap-y-10 border-t-[1.5px] border-white/45 pt-8 sm:grid-cols-4 lg:grid-cols-[1.4fr_1fr_1fr_1fr_1fr]'>
 					<div className='col-span-full lg:col-span-1'>
 						<p className='font-display text-xl font-extrabold tracking-tight'>TheDanniCraft</p>
 						<ServiceStatusLink />
