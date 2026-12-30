@@ -1,3 +1,4 @@
+import { industries, industryPath } from "@/lib/industries";
 import { siteDescription, siteUrl } from "@/lib/metadata";
 import { caseStudyProjects } from "@/lib/projects";
 import { cvUrl } from "@/lib/site";
@@ -23,12 +24,17 @@ export function GET() {
 		`- [CV](${siteUrl}${cvUrl}): Curriculum vitae as a PDF.`,
 		`- [Contact](${siteUrl}/contact): Project inquiries and professional profiles.`,
 		"",
+		"## Websites for businesses",
+		"",
+		...industries.map((industry) => `- [${industry.title}](${siteUrl}${industryPath(industry)}): ${industry.search.description}`),
+		"",
 		"## Project case studies",
 		"",
 		...caseStudies,
 		"",
 		"## Optional",
 		"",
+		`- [Full text](${siteUrl}/llms-full.txt): The text of the business and project pages in one file.`,
 		`- [Sitemap](${siteUrl}/sitemap.xml): Canonical public page URLs.`,
 		`- [Imprint](${siteUrl}/legal/imprint): Provider information.`,
 		`- [Privacy policy](${siteUrl}/legal/privacy): Personal data handling.`,

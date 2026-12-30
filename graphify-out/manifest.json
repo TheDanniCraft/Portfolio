@@ -1252,5 +1252,1040 @@
     "mtime": 1798588300.858,
     "ast_hash": "6916d9553792958906ffef7cb405cf15",
     "semantic_hash": ""
+  },
+  "C:\\Users\\danie\\AppData\\Local\\Temp\\claude\\s\\198039483243\\scratchpad\\prs\\eslint.config.mjs": {
+    "mtime": 1798606556.8477118,
+    "ast_hash": "6c4307ffa009658f5c97f5629094c0c2",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\danie\\AppData\\Local\\Temp\\claude\\s\\198039483243\\scratchpad\\prs\\next.config.ts": {
+    "mtime": 1798606556.9012642,
+    "ast_hash": "2b4d9deb2e14932f352b417dc7975ae4",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\danie\\AppData\\Local\\Temp\\claude\\s\\198039483243\\scratchpad\\prs\\package.json": {
+    "mtime": 1798607258.412646,
+    "ast_hash": "6fd940ce972a6ffa4dadf0eeed881814",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\danie\\AppData\\Local\\Temp\\claude\\s\\198039483243\\scratchpad\\prs\\postcss.config.mjs": {
+    "mtime": 1798606556.90228,
+    "ast_hash": "481fac0fdecd70e1821cc30b86030c1a",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\danie\\AppData\\Local\\Temp\\claude\\s\\198039483243\\scratchpad\\prs\\railpack.json": {
+    "mtime": 1798606557.1563053,
+    "ast_hash": "97109844858b9fd7aff24ce4746345e7",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\danie\\AppData\\Local\\Temp\\claude\\s\\198039483243\\scratchpad\\prs\\renovate.json": {
+    "mtime": 1798607655.9265802,
+    "ast_hash": "c37793e328e916a3be5e11c3e9cede99",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\danie\\AppData\\Local\\Temp\\claude\\s\\198039483243\\scratchpad\\prs\\tsconfig.json": {
+    "mtime": 1798606557.1608672,
+    "ast_hash": "b9b1f8c2e0cddb60735fb0e2aeefbdae",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\danie\\AppData\\Local\\Temp\\claude\\s\\198039483243\\scratchpad\\prs\\.vscode\\settings.json": {
+    "mtime": 1798606556.7402651,
+    "ast_hash": "c840bfcf6d56f1bbb54e9bbb95903a79",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\danie\\AppData\\Local\\Temp\\claude\\s\\198039483243\\scratchpad\\prs\\app\\error.tsx": {
+    "mtime": 1798606556.7499802,
+    "ast_hash": "1c146d59847bacb95cbd166975e98b3f",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\danie\\AppData\\Local\\Temp\\claude\\s\\198039483243\\scratchpad\\prs\\app\\fonts.ts": {
+    "mtime": 1798606556.7509925,
+    "ast_hash": "8da681c15cf03af06ca83c04819b3fe5",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\danie\\AppData\\Local\\Temp\\claude\\s\\198039483243\\scratchpad\\prs\\app\\global-error.tsx": {
+    "mtime": 1798606556.7520022,
+    "ast_hash": "c3da5cf4289db8c6a2bd02e5e3e01721",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\danie\\AppData\\Local\\Temp\\claude\\s\\198039483243\\scratchpad\\prs\\app\\layout.tsx": {
+    "mtime": 1798606556.7545433,
+    "ast_hash": "1bd3aee45a3b661e218742174b967a5c",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\danie\\AppData\\Local\\Temp\\claude\\s\\198039483243\\scratchpad\\prs\\app\\manifest.json": {
+    "mtime": 1798606556.7612407,
+    "ast_hash": "1848ed304aae81c0eb5fc40c2e26150d",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\danie\\AppData\\Local\\Temp\\claude\\s\\198039483243\\scratchpad\\prs\\app\\not-found.tsx": {
+    "mtime": 1798606556.761745,
+    "ast_hash": "1063d1fc7ca4dd1f666f80ef9b37ec0b",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\danie\\AppData\\Local\\Temp\\claude\\s\\198039483243\\scratchpad\\prs\\app\\page.tsx": {
+    "mtime": 1798606556.7622516,
+    "ast_hash": "5abe30cc0683d7df0b6250e8eb19b55f",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\danie\\AppData\\Local\\Temp\\claude\\s\\198039483243\\scratchpad\\prs\\app\\robots.ts": {
+    "mtime": 1798606556.7632604,
+    "ast_hash": "f0a5ededa5b662a5a2f117bf8892ac1c",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\danie\\AppData\\Local\\Temp\\claude\\s\\198039483243\\scratchpad\\prs\\app\\sitemap.ts": {
+    "mtime": 1798607777.0748322,
+    "ast_hash": "b699212d2fe7bb9e71eddff27e293246",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\danie\\AppData\\Local\\Temp\\claude\\s\\198039483243\\scratchpad\\prs\\app\\about\\page.tsx": {
+    "mtime": 1798606556.7438786,
+    "ast_hash": "83257a4a6d9298ecebfb17e0ad178bb4",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\danie\\AppData\\Local\\Temp\\claude\\s\\198039483243\\scratchpad\\prs\\app\\actions\\submit-inquiry.ts": {
+    "mtime": 1798606556.7448964,
+    "ast_hash": "5eca4fa955f3c2c823eacc1aa02d1f82",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\danie\\AppData\\Local\\Temp\\claude\\s\\198039483243\\scratchpad\\prs\\app\\api\\health\\route.ts": {
+    "mtime": 1798606556.746426,
+    "ast_hash": "1a405d262bf091d00ae20c21f6599f78",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\danie\\AppData\\Local\\Temp\\claude\\s\\198039483243\\scratchpad\\prs\\app\\api\\service-status\\route.ts": {
+    "mtime": 1798606556.7474375,
+    "ast_hash": "cd7c7be7dbc18f5998c1e6119e429b8d",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\danie\\AppData\\Local\\Temp\\claude\\s\\198039483243\\scratchpad\\prs\\app\\contact\\page.tsx": {
+    "mtime": 1798606556.7489636,
+    "ast_hash": "0b94f98121fc269dbface20f1000dc4c",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\danie\\AppData\\Local\\Temp\\claude\\s\\198039483243\\scratchpad\\prs\\app\\legal\\cookies\\page.tsx": {
+    "mtime": 1798606556.7560687,
+    "ast_hash": "6c4225d324f49a2ca3f233bde3ed05ee",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\danie\\AppData\\Local\\Temp\\claude\\s\\198039483243\\scratchpad\\prs\\app\\legal\\imprint\\page.tsx": {
+    "mtime": 1798606556.75708,
+    "ast_hash": "39523aac489330e50a1caea66f1da3dc",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\danie\\AppData\\Local\\Temp\\claude\\s\\198039483243\\scratchpad\\prs\\app\\legal\\privacy\\page.tsx": {
+    "mtime": 1798606556.7597141,
+    "ast_hash": "c1178fad50fa5da27f4608ad0870aa2a",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\danie\\AppData\\Local\\Temp\\claude\\s\\198039483243\\scratchpad\\prs\\app\\legal\\privacy-requests\\page.tsx": {
+    "mtime": 1798606556.7580898,
+    "ast_hash": "5e1821f1fe01df5ed7fda850fa7a0723",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\danie\\AppData\\Local\\Temp\\claude\\s\\198039483243\\scratchpad\\prs\\app\\llms-full.txt\\route.ts": {
+    "mtime": 1798607776.985592,
+    "ast_hash": "a9ee56fd158a31161786b7425d12323b",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\danie\\AppData\\Local\\Temp\\claude\\s\\198039483243\\scratchpad\\prs\\app\\llms.txt\\route.ts": {
+    "mtime": 1798607777.0738118,
+    "ast_hash": "751442a314b0004fc840ed51125e3deb",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\danie\\AppData\\Local\\Temp\\claude\\s\\198039483243\\scratchpad\\prs\\app\\websites\\[slug]\\page.tsx": {
+    "mtime": 1798607776.9394257,
+    "ast_hash": "dd858e56443fb95dfa989123a6170b57",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\danie\\AppData\\Local\\Temp\\claude\\s\\198039483243\\scratchpad\\prs\\app\\work\\page.tsx": {
+    "mtime": 1798606556.7673314,
+    "ast_hash": "0fd8f6128b2191f04722c457e2a537da",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\danie\\AppData\\Local\\Temp\\claude\\s\\198039483243\\scratchpad\\prs\\app\\work\\[slug]\\page.tsx": {
+    "mtime": 1798606556.7663164,
+    "ast_hash": "eed7adf5dc96eca1fdad88423e3a38ee",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\danie\\AppData\\Local\\Temp\\claude\\s\\198039483243\\scratchpad\\prs\\components\\booking-button.tsx": {
+    "mtime": 1798607251.2147357,
+    "ast_hash": "1bedd03704a13435dc5897f2fe52d0f3",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\danie\\AppData\\Local\\Temp\\claude\\s\\198039483243\\scratchpad\\prs\\components\\broken-page.tsx": {
+    "mtime": 1798606556.779062,
+    "ast_hash": "2dfa872a405aaacd36da1f3bc028eb4d",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\danie\\AppData\\Local\\Temp\\claude\\s\\198039483243\\scratchpad\\prs\\components\\consent-manager.tsx": {
+    "mtime": 1798607251.2157636,
+    "ast_hash": "e6c7614e8cca43127e1eb57cc92fed50",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\danie\\AppData\\Local\\Temp\\claude\\s\\198039483243\\scratchpad\\prs\\components\\copy-button.tsx": {
+    "mtime": 1798606556.7800753,
+    "ast_hash": "d9b7a0a778e8bf15e6a5ac90f727a09b",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\danie\\AppData\\Local\\Temp\\claude\\s\\198039483243\\scratchpad\\prs\\components\\cv-link.tsx": {
+    "mtime": 1798606556.781087,
+    "ast_hash": "517be7709dd16b50587dd677847d3fd6",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\danie\\AppData\\Local\\Temp\\claude\\s\\198039483243\\scratchpad\\prs\\components\\cv-pages.tsx": {
+    "mtime": 1798606556.7815952,
+    "ast_hash": "d45a8126dcdf5edad9d3282e2ed013b6",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\danie\\AppData\\Local\\Temp\\claude\\s\\198039483243\\scratchpad\\prs\\components\\json-ld.tsx": {
+    "mtime": 1798606556.8202615,
+    "ast_hash": "b16b3c27342ec1bdda063d0bb8dbed65",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\danie\\AppData\\Local\\Temp\\claude\\s\\198039483243\\scratchpad\\prs\\components\\legal-page.tsx": {
+    "mtime": 1798606556.8207734,
+    "ast_hash": "3315dcac82547e916b3dab93d8354de3",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\danie\\AppData\\Local\\Temp\\claude\\s\\198039483243\\scratchpad\\prs\\components\\logo.tsx": {
+    "mtime": 1798606556.8212798,
+    "ast_hash": "0c4c207023bdff66b6fb2630c260385c",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\danie\\AppData\\Local\\Temp\\claude\\s\\198039483243\\scratchpad\\prs\\components\\lost-signal.tsx": {
+    "mtime": 1798606556.822294,
+    "ast_hash": "2d783818c4b8ea48bd179b9f6b4a9846",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\danie\\AppData\\Local\\Temp\\claude\\s\\198039483243\\scratchpad\\prs\\components\\project-card.tsx": {
+    "mtime": 1798606556.8227983,
+    "ast_hash": "15dc34a75eacef81c693d4aaa7310d45",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\danie\\AppData\\Local\\Temp\\claude\\s\\198039483243\\scratchpad\\prs\\components\\project-filter.tsx": {
+    "mtime": 1798606556.8233025,
+    "ast_hash": "79cbc8a6d979ab2a0ad48517c97ec8ea",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\danie\\AppData\\Local\\Temp\\claude\\s\\198039483243\\scratchpad\\prs\\components\\project-image.tsx": {
+    "mtime": 1798606556.8238068,
+    "ast_hash": "77abfa29fe6d957f64f01478c064e397",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\danie\\AppData\\Local\\Temp\\claude\\s\\198039483243\\scratchpad\\prs\\components\\providers.tsx": {
+    "mtime": 1798606556.824311,
+    "ast_hash": "b24ee6bdf6c1de7a08ccccbd8e0a0c5e",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\danie\\AppData\\Local\\Temp\\claude\\s\\198039483243\\scratchpad\\prs\\components\\section-heading.tsx": {
+    "mtime": 1798606556.8253267,
+    "ast_hash": "d176e80f1a29fcbd4a614096fbea007f",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\danie\\AppData\\Local\\Temp\\claude\\s\\198039483243\\scratchpad\\prs\\components\\service-status-link.tsx": {
+    "mtime": 1798606556.825837,
+    "ast_hash": "28c412fbb5ae351fbff76594bea0e840",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\danie\\AppData\\Local\\Temp\\claude\\s\\198039483243\\scratchpad\\prs\\components\\site-footer.tsx": {
+    "mtime": 1798607955.52966,
+    "ast_hash": "e0a28afef6697b63012110a004379a4f",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\danie\\AppData\\Local\\Temp\\claude\\s\\198039483243\\scratchpad\\prs\\components\\site-navbar.tsx": {
+    "mtime": 1798606556.8268614,
+    "ast_hash": "e60e52a1aa27ba92a3a68680470592ad",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\danie\\AppData\\Local\\Temp\\claude\\s\\198039483243\\scratchpad\\prs\\components\\test-bars.tsx": {
+    "mtime": 1798606556.8406174,
+    "ast_hash": "31dc1db520bd14c33872715dc8c0dbc0",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\danie\\AppData\\Local\\Temp\\claude\\s\\198039483243\\scratchpad\\prs\\components\\theme-switch.tsx": {
+    "mtime": 1798606556.841126,
+    "ast_hash": "1367eac59ea72f2cfd45605b5cf51a5c",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\danie\\AppData\\Local\\Temp\\claude\\s\\198039483243\\scratchpad\\prs\\components\\tv-reception.tsx": {
+    "mtime": 1798606556.8426464,
+    "ast_hash": "2519a14cb3146d16c336d310be896c68",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\danie\\AppData\\Local\\Temp\\claude\\s\\198039483243\\scratchpad\\prs\\components\\about\\certificate.tsx": {
+    "mtime": 1798606556.7708828,
+    "ast_hash": "03462a925beb2ea41c81ac24eb0f7ac7",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\danie\\AppData\\Local\\Temp\\claude\\s\\198039483243\\scratchpad\\prs\\components\\about\\facts.tsx": {
+    "mtime": 1798606556.7724078,
+    "ast_hash": "c3889824ac74c4e977faf2d9d552c5fb",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\danie\\AppData\\Local\\Temp\\claude\\s\\198039483243\\scratchpad\\prs\\components\\about\\light-sculptures.tsx": {
+    "mtime": 1798606556.7734168,
+    "ast_hash": "fe56268583902db1769953fce660629b",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\danie\\AppData\\Local\\Temp\\claude\\s\\198039483243\\scratchpad\\prs\\components\\about\\papers.tsx": {
+    "mtime": 1798606556.7744925,
+    "ast_hash": "6af5aef13f5431dd257ab2ea6d361bf9",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\danie\\AppData\\Local\\Temp\\claude\\s\\198039483243\\scratchpad\\prs\\components\\about\\people-i-met.tsx": {
+    "mtime": 1798606556.7749975,
+    "ast_hash": "d35e227d1c78b60ad01db7295a06cfe3",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\danie\\AppData\\Local\\Temp\\claude\\s\\198039483243\\scratchpad\\prs\\components\\about\\programme.tsx": {
+    "mtime": 1798606556.7760136,
+    "ast_hash": "23527b944b7d1635888e8e75f0f9b3ae",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\danie\\AppData\\Local\\Temp\\claude\\s\\198039483243\\scratchpad\\prs\\components\\about\\television.tsx": {
+    "mtime": 1798606556.777038,
+    "ast_hash": "517ab7b971fd79002efef9e404d82f7c",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\danie\\AppData\\Local\\Temp\\claude\\s\\198039483243\\scratchpad\\prs\\components\\about\\tv-frame.tsx": {
+    "mtime": 1798606556.7775457,
+    "ast_hash": "9fcc490cacc1a7308913fa9038c69849",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\danie\\AppData\\Local\\Temp\\claude\\s\\198039483243\\scratchpad\\prs\\components\\enquiry\\enquiry-desk.tsx": {
+    "mtime": 1798606556.7826078,
+    "ast_hash": "086a76b08f14abbd890f9c11a63b8dd7",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\danie\\AppData\\Local\\Temp\\claude\\s\\198039483243\\scratchpad\\prs\\components\\enquiry\\receipt-printer.tsx": {
+    "mtime": 1798606556.784126,
+    "ast_hash": "e28d90b11ebff9a669a8a4ccdbbc56e2",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\danie\\AppData\\Local\\Temp\\claude\\s\\198039483243\\scratchpad\\prs\\components\\enquiry\\security-check.tsx": {
+    "mtime": 1798606556.7846315,
+    "ast_hash": "03a66ad17150ba6c0327608b796abfd6",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\danie\\AppData\\Local\\Temp\\claude\\s\\198039483243\\scratchpad\\prs\\components\\enquiry\\use-slip.ts": {
+    "mtime": 1798606556.7851367,
+    "ast_hash": "01c5518178527668ef9db96439cef04b",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\danie\\AppData\\Local\\Temp\\claude\\s\\198039483243\\scratchpad\\prs\\components\\home\\build-bot.tsx": {
+    "mtime": 1798606556.7871664,
+    "ast_hash": "97e4dac825a69fdbdc0430578b1dd817",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\danie\\AppData\\Local\\Temp\\claude\\s\\198039483243\\scratchpad\\prs\\components\\home\\build-deck.tsx": {
+    "mtime": 1798606556.7881777,
+    "ast_hash": "5d5e9c258fe22af8398bd09393b08d94",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\danie\\AppData\\Local\\Temp\\claude\\s\\198039483243\\scratchpad\\prs\\components\\home\\build-examples.tsx": {
+    "mtime": 1798606556.7892406,
+    "ast_hash": "389204725b8a1c4f877d157e168ba107",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\danie\\AppData\\Local\\Temp\\claude\\s\\198039483243\\scratchpad\\prs\\components\\home\\build-game.tsx": {
+    "mtime": 1798607955.5418887,
+    "ast_hash": "b7f6b6edeb623f30a788065ac5b82e13",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\danie\\AppData\\Local\\Temp\\claude\\s\\198039483243\\scratchpad\\prs\\components\\home\\build-key-icons.tsx": {
+    "mtime": 1798606556.7912655,
+    "ast_hash": "1125c93aa44612fad2bdf08229c458f7",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\danie\\AppData\\Local\\Temp\\claude\\s\\198039483243\\scratchpad\\prs\\components\\home\\build-lamp.tsx": {
+    "mtime": 1798606556.7922778,
+    "ast_hash": "e4f1c963e5e60f75af2f26fcc82facd2",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\danie\\AppData\\Local\\Temp\\claude\\s\\198039483243\\scratchpad\\prs\\components\\home\\build-pin.tsx": {
+    "mtime": 1798606556.79279,
+    "ast_hash": "1042490ba550e39393f5c7c982dae352",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\danie\\AppData\\Local\\Temp\\claude\\s\\198039483243\\scratchpad\\prs\\components\\home\\build-plug-phone.tsx": {
+    "mtime": 1798606556.7932985,
+    "ast_hash": "a7e9cba0c5992db238ff78a15f3a4445",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\danie\\AppData\\Local\\Temp\\claude\\s\\198039483243\\scratchpad\\prs\\components\\home\\build-plug.tsx": {
+    "mtime": 1798606556.7948163,
+    "ast_hash": "7fbed282a2a4b4383c9c779e3d1f0ad2",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\danie\\AppData\\Local\\Temp\\claude\\s\\198039483243\\scratchpad\\prs\\components\\home\\build-screens.tsx": {
+    "mtime": 1798606556.795322,
+    "ast_hash": "35b556f979e0d6e4c29672ed2ef4ff4b",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\danie\\AppData\\Local\\Temp\\claude\\s\\198039483243\\scratchpad\\prs\\components\\home\\build-scroll.ts": {
+    "mtime": 1798606556.7958293,
+    "ast_hash": "4717c534ed20bbc10e17b4da500af704",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\danie\\AppData\\Local\\Temp\\claude\\s\\198039483243\\scratchpad\\prs\\components\\home\\build-sensors.tsx": {
+    "mtime": 1798606556.7973466,
+    "ast_hash": "f9caaf76a1c42a2443ec6d10d6eee8d7",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\danie\\AppData\\Local\\Temp\\claude\\s\\198039483243\\scratchpad\\prs\\components\\home\\build-track.tsx": {
+    "mtime": 1798606556.797853,
+    "ast_hash": "26381ebbc2a0b5a8a116135916346941",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\danie\\AppData\\Local\\Temp\\claude\\s\\198039483243\\scratchpad\\prs\\components\\home\\build-workshop.tsx": {
+    "mtime": 1798606556.798864,
+    "ast_hash": "6166489cdbe471e4ce869e92a6af86ab",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\danie\\AppData\\Local\\Temp\\claude\\s\\198039483243\\scratchpad\\prs\\components\\home\\enquiry.tsx": {
+    "mtime": 1798606556.7998767,
+    "ast_hash": "b7b26fbf955183908a99f2d5597e18ed",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\danie\\AppData\\Local\\Temp\\claude\\s\\198039483243\\scratchpad\\prs\\components\\home\\example-folders.tsx": {
+    "mtime": 1798606556.8003838,
+    "ast_hash": "e5f7246dd36d8eca566cc54381194890",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\danie\\AppData\\Local\\Temp\\claude\\s\\198039483243\\scratchpad\\prs\\components\\home\\examples-folder.tsx": {
+    "mtime": 1798606556.8008893,
+    "ast_hash": "b69e96c96292d9abbd4c5ff6b564e42a",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\danie\\AppData\\Local\\Temp\\claude\\s\\198039483243\\scratchpad\\prs\\components\\home\\examples-link.tsx": {
+    "mtime": 1798606556.8013968,
+    "ast_hash": "2522d84cae675b9d61b44c60f812c3f3",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\danie\\AppData\\Local\\Temp\\claude\\s\\198039483243\\scratchpad\\prs\\components\\home\\examples-stack.tsx": {
+    "mtime": 1798607256.564241,
+    "ast_hash": "8b12768eeab8683d5d5cdce1198e3731",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\danie\\AppData\\Local\\Temp\\claude\\s\\198039483243\\scratchpad\\prs\\components\\home\\examples-use-folder-stack.ts": {
+    "mtime": 1798607256.5657675,
+    "ast_hash": "20def1fd97df75bf1f8a7f13c2130a50",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\danie\\AppData\\Local\\Temp\\claude\\s\\198039483243\\scratchpad\\prs\\components\\home\\hang-badge.ts": {
+    "mtime": 1798606556.8039231,
+    "ast_hash": "8524c8ed7ed7a5044709f290cc3ef9f1",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\danie\\AppData\\Local\\Temp\\claude\\s\\198039483243\\scratchpad\\prs\\components\\home\\hero-test-card.tsx": {
+    "mtime": 1798606556.8055134,
+    "ast_hash": "29dd6efbb4901f3d281bbdb7be23c83e",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\danie\\AppData\\Local\\Temp\\claude\\s\\198039483243\\scratchpad\\prs\\components\\home\\hero.tsx": {
+    "mtime": 1798606556.8065288,
+    "ast_hash": "d5e6f8ce8a9ae28dde39b84382e00de1",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\danie\\AppData\\Local\\Temp\\claude\\s\\198039483243\\scratchpad\\prs\\components\\home\\logo-puzzle.tsx": {
+    "mtime": 1798606556.8070366,
+    "ast_hash": "366d05640d9e8c52235639d64f14fdbd",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\danie\\AppData\\Local\\Temp\\claude\\s\\198039483243\\scratchpad\\prs\\components\\home\\logo-yard-motion.ts": {
+    "mtime": 1798606556.807542,
+    "ast_hash": "146d7c3ecc903cea3151b960f4a384b5",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\danie\\AppData\\Local\\Temp\\claude\\s\\198039483243\\scratchpad\\prs\\components\\home\\logo-yard.tsx": {
+    "mtime": 1798606556.8090563,
+    "ast_hash": "a4e41a5bd3ca5dbdd5aabebb9e137f4f",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\danie\\AppData\\Local\\Temp\\claude\\s\\198039483243\\scratchpad\\prs\\components\\home\\moving-row.tsx": {
+    "mtime": 1798606556.8100717,
+    "ast_hash": "6b8cbd53085843fb4ef6fab18ff85879",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\danie\\AppData\\Local\\Temp\\claude\\s\\198039483243\\scratchpad\\prs\\components\\home\\name-badge.tsx": {
+    "mtime": 1798606556.811594,
+    "ast_hash": "54b8645d67f567d26bfe832ffb6ffd5c",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\danie\\AppData\\Local\\Temp\\claude\\s\\198039483243\\scratchpad\\prs\\components\\home\\off-air.tsx": {
+    "mtime": 1798606556.8120985,
+    "ast_hash": "02b39f15f44f4fddbbdee032feb45977",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\danie\\AppData\\Local\\Temp\\claude\\s\\198039483243\\scratchpad\\prs\\components\\home\\photo-motion.ts": {
+    "mtime": 1798606556.8126025,
+    "ast_hash": "6df395dd4506f90c0704463049f7a793",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\danie\\AppData\\Local\\Temp\\claude\\s\\198039483243\\scratchpad\\prs\\components\\home\\photo-table.tsx": {
+    "mtime": 1798606556.813611,
+    "ast_hash": "5d73e91206f8a7943fbc67579b8444f7",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\danie\\AppData\\Local\\Temp\\claude\\s\\198039483243\\scratchpad\\prs\\components\\home\\project-scene.tsx": {
+    "mtime": 1798606556.8146236,
+    "ast_hash": "0f09bac35607458850e37f55534f6054",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\danie\\AppData\\Local\\Temp\\claude\\s\\198039483243\\scratchpad\\prs\\components\\home\\project-shelf.tsx": {
+    "mtime": 1798606556.8151379,
+    "ast_hash": "2bcc8e55de861a762231c8aab5e7ca21",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\danie\\AppData\\Local\\Temp\\claude\\s\\198039483243\\scratchpad\\prs\\components\\home\\scene-art.tsx": {
+    "mtime": 1798606556.8156488,
+    "ast_hash": "0e25ce985f0a1c588c21f85a633ab03c",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\danie\\AppData\\Local\\Temp\\claude\\s\\198039483243\\scratchpad\\prs\\components\\home\\scene-stage.tsx": {
+    "mtime": 1798606556.8161588,
+    "ast_hash": "da8afb3c9681c2ba4b9c60caf550a36b",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\danie\\AppData\\Local\\Temp\\claude\\s\\198039483243\\scratchpad\\prs\\components\\home\\toolbox.tsx": {
+    "mtime": 1798606556.8176768,
+    "ast_hash": "5068c9891a1e40c7b88a2599758c3f27",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\danie\\AppData\\Local\\Temp\\claude\\s\\198039483243\\scratchpad\\prs\\components\\home\\touch-word.tsx": {
+    "mtime": 1798606556.8181808,
+    "ast_hash": "08a92cb938f69a25c139712baa027fef",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\danie\\AppData\\Local\\Temp\\claude\\s\\198039483243\\scratchpad\\prs\\components\\home\\use-plug.ts": {
+    "mtime": 1798606556.8186853,
+    "ast_hash": "e24d010e5f8818bc561e43fdaeb7d345",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\danie\\AppData\\Local\\Temp\\claude\\s\\198039483243\\scratchpad\\prs\\components\\home\\use-scene-timeline.ts": {
+    "mtime": 1798606556.8197515,
+    "ast_hash": "1e5439dfd96aca42ab192fb843212f8d",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\danie\\AppData\\Local\\Temp\\claude\\s\\198039483243\\scratchpad\\prs\\components\\stickers\\discover-sticker.tsx": {
+    "mtime": 1798606556.8278751,
+    "ast_hash": "51625488e376058270b4b97e13209ee2",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\danie\\AppData\\Local\\Temp\\claude\\s\\198039483243\\scratchpad\\prs\\components\\stickers\\glue-mark.tsx": {
+    "mtime": 1798606556.8283794,
+    "ast_hash": "7627c12f21c3a7fa6d3fbadbe2af78a5",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\danie\\AppData\\Local\\Temp\\claude\\s\\198039483243\\scratchpad\\prs\\components\\stickers\\lifted-sticker.ts": {
+    "mtime": 1798606556.8293881,
+    "ast_hash": "a4698bb370e77816f44588a68c9891fc",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\danie\\AppData\\Local\\Temp\\claude\\s\\198039483243\\scratchpad\\prs\\components\\stickers\\placed-sticker.tsx": {
+    "mtime": 1798606556.8298936,
+    "ast_hash": "ab27870ebc3be0647ae0680f8362b25e",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\danie\\AppData\\Local\\Temp\\claude\\s\\198039483243\\scratchpad\\prs\\components\\stickers\\shredder-confetti.ts": {
+    "mtime": 1798606556.8304,
+    "ast_hash": "6302ed177a64d23e93618bb32218dd36",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\danie\\AppData\\Local\\Temp\\claude\\s\\198039483243\\scratchpad\\prs\\components\\stickers\\sticker-centers.ts": {
+    "mtime": 1798606556.8309097,
+    "ast_hash": "e7b1016f6f35e44cf9e1af908fddf4a3",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\danie\\AppData\\Local\\Temp\\claude\\s\\198039483243\\scratchpad\\prs\\components\\stickers\\sticker-colors.ts": {
+    "mtime": 1798606556.8314166,
+    "ast_hash": "33809be8f548f73dfeba28058352064e",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\danie\\AppData\\Local\\Temp\\claude\\s\\198039483243\\scratchpad\\prs\\components\\stickers\\sticker-face.tsx": {
+    "mtime": 1798606556.8319225,
+    "ast_hash": "c89d1df703fca397b5533e7457ccf576",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\danie\\AppData\\Local\\Temp\\claude\\s\\198039483243\\scratchpad\\prs\\components\\stickers\\sticker-hosts.ts": {
+    "mtime": 1798606556.8324285,
+    "ast_hash": "985a35a5c23228ab532e1906a813356b",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\danie\\AppData\\Local\\Temp\\claude\\s\\198039483243\\scratchpad\\prs\\components\\stickers\\sticker-layer.tsx": {
+    "mtime": 1798607777.078406,
+    "ast_hash": "23e39f936b3af33231e1aa5ffc8428fc",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\danie\\AppData\\Local\\Temp\\claude\\s\\198039483243\\scratchpad\\prs\\components\\stickers\\sticker-note.tsx": {
+    "mtime": 1798606556.8339422,
+    "ast_hash": "9b8208008358467143bda10a1ad9069d",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\danie\\AppData\\Local\\Temp\\claude\\s\\198039483243\\scratchpad\\prs\\components\\stickers\\sticker-sheet.tsx": {
+    "mtime": 1798606556.8344462,
+    "ast_hash": "81b41614c282f2c0a21b9584e97ff900",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\danie\\AppData\\Local\\Temp\\claude\\s\\198039483243\\scratchpad\\prs\\components\\stickers\\sticker-shower.ts": {
+    "mtime": 1798606556.835044,
+    "ast_hash": "4aa80e16e2216e28df4a678b842bef91",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\danie\\AppData\\Local\\Temp\\claude\\s\\198039483243\\scratchpad\\prs\\components\\stickers\\sticker-shredder.tsx": {
+    "mtime": 1798606556.8355498,
+    "ast_hash": "39091c84632b59fcaa746f06a4c60878",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\danie\\AppData\\Local\\Temp\\claude\\s\\198039483243\\scratchpad\\prs\\components\\stickers\\sticker-sprite.tsx": {
+    "mtime": 1798606556.8365653,
+    "ast_hash": "aa5f63a059842878bd1204fb500afcf1",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\danie\\AppData\\Local\\Temp\\claude\\s\\198039483243\\scratchpad\\prs\\components\\stickers\\sticker-store.ts": {
+    "mtime": 1798606556.8370724,
+    "ast_hash": "84a62f026a49599869d245fd52bfea33",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\danie\\AppData\\Local\\Temp\\claude\\s\\198039483243\\scratchpad\\prs\\components\\stickers\\stickers.tsx": {
+    "mtime": 1798606556.838089,
+    "ast_hash": "e39a091ceb91f0e1cb94300ca2c8bb49",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\danie\\AppData\\Local\\Temp\\claude\\s\\198039483243\\scratchpad\\prs\\components\\stickers\\use-carried-sticker.ts": {
+    "mtime": 1798606556.8390994,
+    "ast_hash": "ef1785f23b243ca7b7c26368c5d2bfe6",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\danie\\AppData\\Local\\Temp\\claude\\s\\198039483243\\scratchpad\\prs\\components\\stickers\\use-corner-is-busy.ts": {
+    "mtime": 1798606556.8396058,
+    "ast_hash": "b73852c5aacb9482df18119514d29485",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\danie\\AppData\\Local\\Temp\\claude\\s\\198039483243\\scratchpad\\prs\\components\\stickers\\use-sticker-catch.ts": {
+    "mtime": 1798606556.8401113,
+    "ast_hash": "6a8e1ce464319ed843c4bb1b05bd3dc0",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\danie\\AppData\\Local\\Temp\\claude\\s\\198039483243\\scratchpad\\prs\\lib\\animation-loop.ts": {
+    "mtime": 1798606556.8594916,
+    "ast_hash": "d4d088a5aabcf4ad128faad02785399c",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\danie\\AppData\\Local\\Temp\\claude\\s\\198039483243\\scratchpad\\prs\\lib\\bookings.test.ts": {
+    "mtime": 1798606556.8600013,
+    "ast_hash": "909ca0b00565f51378d6f942cb8c9a58",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\danie\\AppData\\Local\\Temp\\claude\\s\\198039483243\\scratchpad\\prs\\lib\\bookings.ts": {
+    "mtime": 1798606556.8605165,
+    "ast_hash": "ee171869875c49134051be1ed5aeec0f",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\danie\\AppData\\Local\\Temp\\claude\\s\\198039483243\\scratchpad\\prs\\lib\\clock-hands.test.ts": {
+    "mtime": 1798606556.8615315,
+    "ast_hash": "93b3ef27c26a1b9adf77ff97a264a5c1",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\danie\\AppData\\Local\\Temp\\claude\\s\\198039483243\\scratchpad\\prs\\lib\\clock-hands.ts": {
+    "mtime": 1798606556.862039,
+    "ast_hash": "336dcf14727ebe18c94fe4b90082411f",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\danie\\AppData\\Local\\Temp\\claude\\s\\198039483243\\scratchpad\\prs\\lib\\clock-text.test.ts": {
+    "mtime": 1798606556.8625436,
+    "ast_hash": "24c7d097d7bb7f49c5b8142a421618ff",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\danie\\AppData\\Local\\Temp\\claude\\s\\198039483243\\scratchpad\\prs\\lib\\clock-text.ts": {
+    "mtime": 1798606556.8630478,
+    "ast_hash": "be2ba9fcdedf110f11b12adf876aa51d",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\danie\\AppData\\Local\\Temp\\claude\\s\\198039483243\\scratchpad\\prs\\lib\\consent-events.ts": {
+    "mtime": 1798606556.8635523,
+    "ast_hash": "bef92b9b4a32d64057ea7c51acecea92",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\danie\\AppData\\Local\\Temp\\claude\\s\\198039483243\\scratchpad\\prs\\lib\\consent-services.ts": {
+    "mtime": 1798606556.8640563,
+    "ast_hash": "8fb1c746c8bcf4f8763c330fba37220d",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\danie\\AppData\\Local\\Temp\\claude\\s\\198039483243\\scratchpad\\prs\\lib\\drag.ts": {
+    "mtime": 1798606556.8650708,
+    "ast_hash": "5aa330d15f1936a2404e57aff1f5f361",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\danie\\AppData\\Local\\Temp\\claude\\s\\198039483243\\scratchpad\\prs\\lib\\draw-game.ts": {
+    "mtime": 1798606556.8656511,
+    "ast_hash": "86c682bc7e2b587dcabca37d945de57c",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\danie\\AppData\\Local\\Temp\\claude\\s\\198039483243\\scratchpad\\prs\\lib\\examples.ts": {
+    "mtime": 1798606556.866669,
+    "ast_hash": "ad70a8b132ca5a56fc2ca7393bc3f3a0",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\danie\\AppData\\Local\\Temp\\claude\\s\\198039483243\\scratchpad\\prs\\lib\\folder-stack.test.ts": {
+    "mtime": 1798607256.5683222,
+    "ast_hash": "bd5176bafc75a43f5bfa89b6534ce7b8",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\danie\\AppData\\Local\\Temp\\claude\\s\\198039483243\\scratchpad\\prs\\lib\\folder-stack.ts": {
+    "mtime": 1798607256.569335,
+    "ast_hash": "9c88c57fc058000f3db48757b26550d6",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\danie\\AppData\\Local\\Temp\\claude\\s\\198039483243\\scratchpad\\prs\\lib\\highlight.test.ts": {
+    "mtime": 1798606556.8681862,
+    "ast_hash": "26ec81bd4ad401084d31852c6ee659f4",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\danie\\AppData\\Local\\Temp\\claude\\s\\198039483243\\scratchpad\\prs\\lib\\highlight.ts": {
+    "mtime": 1798606556.8686907,
+    "ast_hash": "8f36c5104a22824e1544796135e0cb9c",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\danie\\AppData\\Local\\Temp\\claude\\s\\198039483243\\scratchpad\\prs\\lib\\industries.ts": {
+    "mtime": 1798607955.529151,
+    "ast_hash": "67adb71d16ac4bf3f40af2760c26be72",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\danie\\AppData\\Local\\Temp\\claude\\s\\198039483243\\scratchpad\\prs\\lib\\inquiry.test.ts": {
+    "mtime": 1798606556.8696995,
+    "ast_hash": "d302a6715042bc960f031d708982a5b7",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\danie\\AppData\\Local\\Temp\\claude\\s\\198039483243\\scratchpad\\prs\\lib\\inquiry.ts": {
+    "mtime": 1798606556.870207,
+    "ast_hash": "9467b25a9ad4ddef7ee7b468165af6c8",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\danie\\AppData\\Local\\Temp\\claude\\s\\198039483243\\scratchpad\\prs\\lib\\jump-game.test.ts": {
+    "mtime": 1798607955.5423977,
+    "ast_hash": "602b226b45220d522e4c32945c0a1486",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\danie\\AppData\\Local\\Temp\\claude\\s\\198039483243\\scratchpad\\prs\\lib\\jump-game.ts": {
+    "mtime": 1798607955.5311868,
+    "ast_hash": "b1084ee4e6bd087c29da02d16fc1ff68",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\danie\\AppData\\Local\\Temp\\claude\\s\\198039483243\\scratchpad\\prs\\lib\\lamp-light.test.ts": {
+    "mtime": 1798606556.8722453,
+    "ast_hash": "61188da4bdbdfb048dead2af47e0c876",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\danie\\AppData\\Local\\Temp\\claude\\s\\198039483243\\scratchpad\\prs\\lib\\lamp-light.ts": {
+    "mtime": 1798606556.872759,
+    "ast_hash": "1a7d1308191eb11e1c5b10b35fbdd74c",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\danie\\AppData\\Local\\Temp\\claude\\s\\198039483243\\scratchpad\\prs\\lib\\lanyard.test.ts": {
+    "mtime": 1798606556.8732636,
+    "ast_hash": "a82195272e95609dd047e5b085361908",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\danie\\AppData\\Local\\Temp\\claude\\s\\198039483243\\scratchpad\\prs\\lib\\lanyard.ts": {
+    "mtime": 1798606556.873768,
+    "ast_hash": "2d6ae01c99719b59dc223e865087c0cf",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\danie\\AppData\\Local\\Temp\\claude\\s\\198039483243\\scratchpad\\prs\\lib\\logo-puzzle.test.ts": {
+    "mtime": 1798606556.8742738,
+    "ast_hash": "87ab159e69e9417d9181b0f48d27ccf5",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\danie\\AppData\\Local\\Temp\\claude\\s\\198039483243\\scratchpad\\prs\\lib\\logo-puzzle.ts": {
+    "mtime": 1798606556.8747797,
+    "ast_hash": "75a1da7c6aeea64824b30e744e16182d",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\danie\\AppData\\Local\\Temp\\claude\\s\\198039483243\\scratchpad\\prs\\lib\\metadata.test.ts": {
+    "mtime": 1798607777.075851,
+    "ast_hash": "9516e2541132eab666acfc2d9cbb02f3",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\danie\\AppData\\Local\\Temp\\claude\\s\\198039483243\\scratchpad\\prs\\lib\\metadata.ts": {
+    "mtime": 1798606556.8763087,
+    "ast_hash": "fd1953b9b8ebe2baf93834cc664a556c",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\danie\\AppData\\Local\\Temp\\claude\\s\\198039483243\\scratchpad\\prs\\lib\\off-air-photos.ts": {
+    "mtime": 1798606556.8768194,
+    "ast_hash": "b714877fd1fc5a9ff8383c1afb9885a4",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\danie\\AppData\\Local\\Temp\\claude\\s\\198039483243\\scratchpad\\prs\\lib\\photo-deal.test.ts": {
+    "mtime": 1798606556.8778338,
+    "ast_hash": "99477aa8f2ca968a4552f6fadc00275f",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\danie\\AppData\\Local\\Temp\\claude\\s\\198039483243\\scratchpad\\prs\\lib\\photo-deal.ts": {
+    "mtime": 1798606556.8783388,
+    "ast_hash": "457e26ea9943701c51601739ed0e3264",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\danie\\AppData\\Local\\Temp\\claude\\s\\198039483243\\scratchpad\\prs\\lib\\pinned-scroll.test.ts": {
+    "mtime": 1798606556.878844,
+    "ast_hash": "a5b28649d9095e09d998c5fdab5e6619",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\danie\\AppData\\Local\\Temp\\claude\\s\\198039483243\\scratchpad\\prs\\lib\\pinned-scroll.ts": {
+    "mtime": 1798606556.8793485,
+    "ast_hash": "32f4efcc40cf030bc4e637324286f6dd",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\danie\\AppData\\Local\\Temp\\claude\\s\\198039483243\\scratchpad\\prs\\lib\\plug-snap.test.ts": {
+    "mtime": 1798606556.8803573,
+    "ast_hash": "1272292a40165e4b3ae69101710d4f78",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\danie\\AppData\\Local\\Temp\\claude\\s\\198039483243\\scratchpad\\prs\\lib\\plug-snap.ts": {
+    "mtime": 1798606556.8809295,
+    "ast_hash": "3ef790b5ea981bfe526c9f303c9c0b0b",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\danie\\AppData\\Local\\Temp\\claude\\s\\198039483243\\scratchpad\\prs\\lib\\profile.ts": {
+    "mtime": 1798606556.8819478,
+    "ast_hash": "66f1aac496fc156e5dfe520d0a99f664",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\danie\\AppData\\Local\\Temp\\claude\\s\\198039483243\\scratchpad\\prs\\lib\\projects.test.ts": {
+    "mtime": 1798606556.8824534,
+    "ast_hash": "f3fb23da81c67590a28c58deeaa3964c",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\danie\\AppData\\Local\\Temp\\claude\\s\\198039483243\\scratchpad\\prs\\lib\\projects.ts": {
+    "mtime": 1798606556.8829594,
+    "ast_hash": "97201958209624b8039420a5b02cebac",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\danie\\AppData\\Local\\Temp\\claude\\s\\198039483243\\scratchpad\\prs\\lib\\scene-sketch.test.ts": {
+    "mtime": 1798606556.883464,
+    "ast_hash": "b8ae742adb51b3a7e8c96963f1346f7b",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\danie\\AppData\\Local\\Temp\\claude\\s\\198039483243\\scratchpad\\prs\\lib\\scene-sketch.ts": {
+    "mtime": 1798606556.8844743,
+    "ast_hash": "078aa6c9852cd8e6b92c10eb632f4a60",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\danie\\AppData\\Local\\Temp\\claude\\s\\198039483243\\scratchpad\\prs\\lib\\sensor-data.test.ts": {
+    "mtime": 1798606556.8849788,
+    "ast_hash": "ddaed7019a97693c30c40adabfeb00ea",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\danie\\AppData\\Local\\Temp\\claude\\s\\198039483243\\scratchpad\\prs\\lib\\sensor-data.ts": {
+    "mtime": 1798606556.8854854,
+    "ast_hash": "c8fb8a5495f496ec050e8d4224a22585",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\danie\\AppData\\Local\\Temp\\claude\\s\\198039483243\\scratchpad\\prs\\lib\\service-status.test.ts": {
+    "mtime": 1798606556.887522,
+    "ast_hash": "e79a2148123f46ae958606b9ab02389b",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\danie\\AppData\\Local\\Temp\\claude\\s\\198039483243\\scratchpad\\prs\\lib\\service-status.ts": {
+    "mtime": 1798606556.8880272,
+    "ast_hash": "1ee761d2ead3326fb6c65be3cb85d982",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\danie\\AppData\\Local\\Temp\\claude\\s\\198039483243\\scratchpad\\prs\\lib\\site.ts": {
+    "mtime": 1798606556.888532,
+    "ast_hash": "c8f54fd095cdcfdaadb4267cec6fa9b0",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\danie\\AppData\\Local\\Temp\\claude\\s\\198039483243\\scratchpad\\prs\\lib\\sticker-catch.test.ts": {
+    "mtime": 1798606556.8890364,
+    "ast_hash": "0a0b458fad82f8e3164ca7f022f22dce",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\danie\\AppData\\Local\\Temp\\claude\\s\\198039483243\\scratchpad\\prs\\lib\\sticker-catch.ts": {
+    "mtime": 1798606556.8895402,
+    "ast_hash": "46c539dd78dea0df8449cf37a4c67926",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\danie\\AppData\\Local\\Temp\\claude\\s\\198039483243\\scratchpad\\prs\\lib\\sticker-confetti.test.ts": {
+    "mtime": 1798606556.8900447,
+    "ast_hash": "0eb3c013ee9501cba1e9e937c1a101f6",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\danie\\AppData\\Local\\Temp\\claude\\s\\198039483243\\scratchpad\\prs\\lib\\sticker-confetti.ts": {
+    "mtime": 1798606556.891056,
+    "ast_hash": "fb2d0dcf623812e37ddf3059958ba1d6",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\danie\\AppData\\Local\\Temp\\claude\\s\\198039483243\\scratchpad\\prs\\lib\\sticker-unlocks.test.ts": {
+    "mtime": 1798606556.891562,
+    "ast_hash": "069cad5721262111d73526b2cc49f203",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\danie\\AppData\\Local\\Temp\\claude\\s\\198039483243\\scratchpad\\prs\\lib\\sticker-unlocks.ts": {
+    "mtime": 1798607955.5306764,
+    "ast_hash": "512ba0c40c492278309b38fe6c5a586d",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\danie\\AppData\\Local\\Temp\\claude\\s\\198039483243\\scratchpad\\prs\\lib\\stickers.test.ts": {
+    "mtime": 1798606556.893083,
+    "ast_hash": "bdf170292f3eb32b08e6f071a26b8ac8",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\danie\\AppData\\Local\\Temp\\claude\\s\\198039483243\\scratchpad\\prs\\lib\\stickers.ts": {
+    "mtime": 1798606556.893592,
+    "ast_hash": "0342e7b616909c00c11efb000ca14158",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\danie\\AppData\\Local\\Temp\\claude\\s\\198039483243\\scratchpad\\prs\\lib\\structured-data.ts": {
+    "mtime": 1798607777.0753446,
+    "ast_hash": "30accf4f0df71b9e97d46986d41b5974",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\danie\\AppData\\Local\\Temp\\claude\\s\\198039483243\\scratchpad\\prs\\lib\\use-all-seen.ts": {
+    "mtime": 1798606556.8946047,
+    "ast_hash": "589bcd77802bee1108069ab06474f157",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\danie\\AppData\\Local\\Temp\\claude\\s\\198039483243\\scratchpad\\prs\\lib\\use-clock.ts": {
+    "mtime": 1798606556.895111,
+    "ast_hash": "6aa908072f976865ec5e60b1f2067c6d",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\danie\\AppData\\Local\\Temp\\claude\\s\\198039483243\\scratchpad\\prs\\lib\\use-in-view.ts": {
+    "mtime": 1798606556.8956156,
+    "ast_hash": "5d5be9c69fe73ef47c09bd1d35928801",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\danie\\AppData\\Local\\Temp\\claude\\s\\198039483243\\scratchpad\\prs\\lib\\use-media-query.ts": {
+    "mtime": 1798606556.8961897,
+    "ast_hash": "3c129ea94f32a72dbc1fcc195d2b5567",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\danie\\AppData\\Local\\Temp\\claude\\s\\198039483243\\scratchpad\\prs\\lib\\use-mounted.ts": {
+    "mtime": 1798606556.8972049,
+    "ast_hash": "8c581a6435f42df29fee47dca53fdad2",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\danie\\AppData\\Local\\Temp\\claude\\s\\198039483243\\scratchpad\\prs\\lib\\use-pinned-scroll.ts": {
+    "mtime": 1798606556.8977115,
+    "ast_hash": "13d9339d8b184d5e6db29e757889fb68",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\danie\\AppData\\Local\\Temp\\claude\\s\\198039483243\\scratchpad\\prs\\lib\\use-visitor-clock.ts": {
+    "mtime": 1798606556.898729,
+    "ast_hash": "aa4f4f19534aa7cde68070e4cf1fe456",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\danie\\AppData\\Local\\Temp\\claude\\s\\198039483243\\scratchpad\\prs\\lib\\workshop-jobs.test.ts": {
+    "mtime": 1798606556.8992376,
+    "ast_hash": "8cd88ca4607b333aacbc113137ae37cf",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\danie\\AppData\\Local\\Temp\\claude\\s\\198039483243\\scratchpad\\prs\\lib\\workshop-jobs.ts": {
+    "mtime": 1798606556.8997447,
+    "ast_hash": "10337cd60c57b50c5dd49c9e0fbbb6c8",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\danie\\AppData\\Local\\Temp\\claude\\s\\198039483243\\scratchpad\\prs\\lib\\year-bars.test.ts": {
+    "mtime": 1798606556.9002495,
+    "ast_hash": "d1c5086cbbb865ba31a39fb8f1350a5c",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\danie\\AppData\\Local\\Temp\\claude\\s\\198039483243\\scratchpad\\prs\\lib\\year-bars.ts": {
+    "mtime": 1798606556.9007547,
+    "ast_hash": "bf91751dc06ca54275783957b47bb473",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\danie\\AppData\\Local\\Temp\\claude\\s\\198039483243\\scratchpad\\prs\\lib\\server\\inquiry-chatwoot.ts": {
+    "mtime": 1798606556.886503,
+    "ast_hash": "8dee27e2076848cf1e133f0eb3685441",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\danie\\AppData\\Local\\Temp\\claude\\s\\198039483243\\scratchpad\\prs\\scripts\\build.mjs": {
+    "mtime": 1798606557.1578236,
+    "ast_hash": "45be5e0ab4de594c4d24eb3c1920b31c",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\danie\\AppData\\Local\\Temp\\claude\\s\\198039483243\\scratchpad\\prs\\scripts\\og-images.tsx": {
+    "mtime": 1798606557.1588337,
+    "ast_hash": "a4b8230f95008ea8385da6779598af7d",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\danie\\AppData\\Local\\Temp\\claude\\s\\198039483243\\scratchpad\\prs\\scripts\\start.mjs": {
+    "mtime": 1798606557.1593432,
+    "ast_hash": "cb9beb0cadcd28fbfbd0e6b8bf368d26",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\danie\\AppData\\Local\\Temp\\claude\\s\\198039483243\\scratchpad\\prs\\scripts\\update-graph.sh": {
+    "mtime": 1798606557.1603608,
+    "ast_hash": "187de17d6e17991e094fe61a5548cfd4",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\danie\\AppData\\Local\\Temp\\claude\\s\\198039483243\\scratchpad\\prs\\types\\cap-widget.d.ts": {
+    "mtime": 1798606557.1623895,
+    "ast_hash": "d580dce4c54c9acb3eb9f4b36a96a77a",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\danie\\AppData\\Local\\Temp\\claude\\s\\198039483243\\scratchpad\\prs\\AGENTS.md": {
+    "mtime": 1798606556.7407699,
+    "ast_hash": "36a1be094f20b55bbcc6dac1a14c5374",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\danie\\AppData\\Local\\Temp\\claude\\s\\198039483243\\scratchpad\\prs\\CLAUDE.md": {
+    "mtime": 1798606556.741784,
+    "ast_hash": "f2b691d5239a31ecbb8ff141bc656331",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\danie\\AppData\\Local\\Temp\\claude\\s\\198039483243\\scratchpad\\prs\\README.md": {
+    "mtime": 1798606556.7422903,
+    "ast_hash": "d787d7be6f7986c4e887f38ffc846e49",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\danie\\AppData\\Local\\Temp\\claude\\s\\198039483243\\scratchpad\\prs\\.github\\workflows\\ci.yml": {
+    "mtime": 1798606556.6755385,
+    "ast_hash": "07188e039a6fd5531995bb2bd1e3cb01",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\danie\\AppData\\Local\\Temp\\claude\\s\\198039483243\\scratchpad\\prs\\docs\\development-tooling.md": {
+    "mtime": 1798606556.845687,
+    "ast_hash": "ca36859c2c4e06d7b0e9510545688013",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\danie\\AppData\\Local\\Temp\\claude\\s\\198039483243\\scratchpad\\prs\\docs\\test-learning.md": {
+    "mtime": 1798606556.8466997,
+    "ast_hash": "7bcbcdabba32e24731a8f6fabf5afedc",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\danie\\AppData\\Local\\Temp\\claude\\s\\198039483243\\scratchpad\\prs\\docs\\testing-policy.md": {
+    "mtime": 1798606556.847206,
+    "ast_hash": "996d13f246341cd229296bf3b74e0ba2",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\danie\\AppData\\Local\\Temp\\claude\\s\\198039483243\\scratchpad\\prs\\docs\\cv\\cv.html": {
+    "mtime": 1798606556.8441672,
+    "ast_hash": "0ace17675eb883f9e0f342dafa494b35",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\danie\\AppData\\Local\\Temp\\claude\\s\\198039483243\\scratchpad\\prs\\app\\apple-icon.png": {
+    "mtime": 1798606556.748454,
+    "ast_hash": "c995507fe6e11211f5e8779675c5f3c1",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\danie\\AppData\\Local\\Temp\\claude\\s\\198039483243\\scratchpad\\prs\\app\\icon0.svg": {
+    "mtime": 1798606556.753012,
+    "ast_hash": "0f2750d72c9338e94032a2fa81a9251b",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\danie\\AppData\\Local\\Temp\\claude\\s\\198039483243\\scratchpad\\prs\\app\\icon1.png": {
+    "mtime": 1798606556.7540348,
+    "ast_hash": "5404344ff0dbc9a13f299bb9191afe6b",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\danie\\AppData\\Local\\Temp\\claude\\s\\198039483243\\scratchpad\\prs\\docs\\cv\\portrait.jpg": {
+    "mtime": 1798606556.8451803,
+    "ast_hash": "6916d9553792958906ffef7cb405cf15",
+    "semantic_hash": ""
   }
 }

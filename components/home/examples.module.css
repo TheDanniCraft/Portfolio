@@ -218,6 +218,11 @@
 	.stack {
 		gap: 46vh;
 	}
+	/* Room to scroll on, so the last folder rests for a moment too. The gap comes on top, so part of it is taken back. */
+	.stack::after {
+		content: "";
+		margin-top: -16vh;
+	}
 	.folder {
 		position: sticky;
 		top: var(--folder-top);

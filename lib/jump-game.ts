@@ -6,9 +6,11 @@ export type Game = {
 	isGrounded: boolean;
 	isFalling: boolean;
 	coins: number;
+	/** Gaps the player has jumped in a row. A fall or a jump of the game itself starts over. */
+	streak: number;
 	/** Coins that were collected a moment ago, so they are not drawn or counted again. */
 	taken: number[];
-	/** Seconds until the game plays by itself again. */
+	/** Seconds until the game plays by itself again. It collects no coins then, so waiting earns nothing. */
 	playerFor: number;
 };
 
@@ -67,7 +69,7 @@ export const platformsBetween = (from: number, to: number) => repeated(course, (
 export const coinsBetween = (from: number, to: number) => repeated(coinsOnCourse, (item) => item.x, from, to);
 
 export function createGame(): Game {
-	return { distance: -40, y: groundY - feet, speedY: 0, isGrounded: true, isFalling: false, coins: 0, taken: [], playerFor: 0 };
+	return { distance: -40, y: groundY - feet, speedY: 0, isGrounded: true, isFalling: false, coins: 0, streak: 0, taken: [], playerFor: 0 };
 }
 
 const lift = (game: Game): Game => ({ ...game, speedY: jumpSpeed, isGrounded: false });
@@ -89,22 +91,24 @@ export function stepGame(before: Game, seconds: number): Game {
 
 	const playerFor = Math.max(0, before.playerFor - seconds);
 	const edgeAhead = surfaceAt(before.distance + runnerX + 5) === null;
-	const game = before.isGrounded && playerFor === 0 && edgeAhead ? lift(before) : before;
+	const game = before.isGrounded && playerFor === 0 && edgeAhead ? { ...lift(before), streak: 0 } : before;
 
 	const distance = game.distance + (game.isFalling ? speed * 0.35 : speed) * seconds;
 	const surface = surfaceAt(distance + runnerX);
 	let speedY = game.speedY + gravity * seconds;
 	let y = game.y + speedY * seconds;
 	const isFalling = game.isFalling || y > groundY - feet + 8;
+	const hasCrossedGap = surface !== null && surfaceAt(game.distance + runnerX) === null;
+	const streak = isFalling ? 0 : game.streak + (hasCrossedGap && playerFor > 0 ? 1 : 0);
 	const isGrounded = !isFalling && surface !== null && y >= surface - feet && speedY >= 0;
 	if (isGrounded) {
 		y = groundY - feet;
 		speedY = 0;
 	}
 
-	const found = coinsBetween(distance + runnerX - 14, distance + runnerX + 14)
+	const found = playerFor === 0 ? [] : coinsBetween(distance + runnerX - 14, distance + runnerX + 14)
 		.filter((coin) => Math.abs(coin.x - distance - runnerX) < 14 && Math.abs(coin.y - y) < 18 && !game.taken.includes(coin.id))
 		.map((coin) => coin.id);
 
-	return { distance, y, speedY, isGrounded, isFalling, playerFor, coins: game.coins + found.length, taken: found.length ? [...game.taken, ...found].slice(-12) : game.taken };
+	return { distance, y, speedY, isGrounded, isFalling, playerFor, streak, coins: game.coins + found.length, taken: found.length ? [...game.taken, ...found].slice(-12) : game.taken };
 }
