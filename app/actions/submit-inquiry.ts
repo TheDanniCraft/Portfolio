@@ -2,6 +2,7 @@
 
 import { createHash } from "node:crypto";
 import { z } from "zod";
+import { readInquiry } from "@/lib/inquiry";
 import { createInquiryConversation } from "@/lib/server/inquiry-chatwoot";
 
 type SubmitInquiryResult = {
@@ -9,13 +10,7 @@ type SubmitInquiryResult = {
 	message?: string;
 };
 
-const inquirySchema = z.object({
-	name: z.string().trim().min(1, "Please provide your name.").max(120, "Please shorten your name."),
-	email: z.string().trim().email("Please provide a valid email address.").max(254),
-	subject: z.enum(["general-inquiry", "new-product-build", "redesign-optimization", "technical-advisory"]).default("general-inquiry"),
-	message: z.string().trim().min(10, "Your message must be at least 10 characters long.").max(10_000, "Please shorten your message."),
-	"cap-token": z.string().min(1, "Please verify you are human before sending."),
-});
+const tokenSchema = z.string({ error: "Please complete the security check before sending." }).min(1, "Please complete the security check before sending.").max(2_000);
 
 const capResponseSchema = z.object({
 	success: z.boolean(),
@@ -24,14 +19,14 @@ const capResponseSchema = z.object({
 });
 
 export async function submitInquiry(formData: FormData): Promise<SubmitInquiryResult> {
-	const parsedData = inquirySchema.safeParse(Object.fromEntries(formData.entries()));
+	const parsedInquiry = readInquiry(formData);
+	const parsedToken = tokenSchema.safeParse(formData.get("cap-token"));
 
-	if (!parsedData.success) {
-		// Return the first validation error message
-		return { success: false, message: parsedData.error.issues[0].message };
-	}
+	if (!parsedInquiry.success) return { success: false, message: parsedInquiry.error.issues[0].message };
+	if (!parsedToken.success) return { success: false, message: parsedToken.error.issues[0].message };
 
-	const { "cap-token": token, ...inquiry } = parsedData.data;
+	const inquiry = parsedInquiry.data;
+	const token = parsedToken.data;
 
 	try {
 		const capVerifyUrl = process.env.CAP_VERIFY_URL ?? "https://challenge.cloud.thedannicraft.de/03d619b86e/siteverify";

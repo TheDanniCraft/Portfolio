@@ -31,9 +31,20 @@ export const necessaryConsentServices: ConsentService[] = [
 		category: "necessary",
 		description: "Restores the interface appearance selected on this device.",
 		provider: "TheDanniCraft",
-		storage: "First-party local storage entry named theme",
-		purpose: "Restore the selected light, dark, or system theme.",
+		storage: "First-party local storage entry named tdc-lights",
+		purpose: "Restore the selected light or dark mode.",
 		retention: "Until the preference changes or browser storage is cleared.",
+		scope: "First-party",
+	},
+	{
+		id: "stickers",
+		name: "Stickers",
+		category: "necessary",
+		description: "Keeps the stickers you place on this website where you put them, and remembers which extra stickers you have unlocked.",
+		provider: "TheDanniCraft",
+		storage: "First-party local storage",
+		purpose: "Show your placed and unlocked stickers again on your next visit.",
+		retention: "Placed stickers until you remove them, unlocked stickers until you clear the browser storage.",
 		scope: "First-party",
 	},
 	{
@@ -44,7 +55,7 @@ export const necessaryConsentServices: ConsentService[] = [
 		provider: "Self-hosted by TheDanniCraft",
 		storage: "No cookies or browser storage",
 		purpose: "Understand website usage and improve content.",
-		retention: "Aggregate records follow the configured analytics retention period.",
+		retention: "Aggregate statistics are kept without a time limit. They contain no names, IP addresses or browser identifiers.",
 		scope: "First-party infrastructure",
 	},
 	{
@@ -78,7 +89,7 @@ export const optionalConsentServices: ConsentService[] = [
 export const consentCategoryDetails: Record<ConsentCategory, { title: string; description: string }> = {
 	necessary: {
 		title: "Strictly necessary",
-		description: "Stores privacy and interface choices, protects forms, and provides cookieless aggregate analytics. Always active.",
+		description: "Stores privacy and interface choices and your stickers, protects forms, and provides cookieless aggregate analytics. Always active.",
 	},
 	functionality: {
 		title: "Optional functionality",

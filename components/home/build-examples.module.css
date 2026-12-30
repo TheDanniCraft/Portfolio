@@ -1,0 +1,133 @@
+.examples {
+	display: grid;
+	gap: clamp(1.75rem, 4vw, 2.5rem);
+}
+.head {
+	display: grid;
+	align-content: center;
+	gap: 1rem;
+}
+.head p {
+	max-width: 32em;
+	font-size: 1.125rem;
+	line-height: 1.5;
+	text-wrap: pretty;
+}
+.chooser {
+	display: none;
+	flex-wrap: wrap;
+	gap: 0.5rem;
+	width: min(100% - 2 * var(--page-inset), 44rem);
+	margin-inline: auto;
+}
+.choice {
+	height: 2.75rem;
+	padding-inline: 1.125rem;
+	font-weight: 700;
+}
+.choice[aria-pressed="true"] {
+	border-color: transparent;
+	background: var(--highlight);
+	color: var(--ink);
+}
+.row {
+	display: grid;
+	gap: 3rem;
+	width: min(100% - 2 * var(--page-inset), 44rem);
+	margin-inline: auto;
+	list-style: none;
+}
+.example {
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	gap: 0.875rem;
+	min-width: 0;
+}
+@media (scripting: enabled) {
+	.chooser {
+		display: flex;
+	}
+	.example[data-chosen="false"] {
+		display: none;
+	}
+}
+.caption h4 {
+	font: 800 1.5rem / 1.1 var(--font-display);
+	font-stretch: 112%;
+	letter-spacing: -0.02em;
+}
+.caption p {
+	margin-top: 0.25rem;
+	color: var(--muted);
+	font-size: 1rem;
+	line-height: 1.4;
+}
+.frame {
+	container-type: inline-size;
+	display: grid;
+	grid-template-rows: minmax(0, 1fr);
+	height: 34rem;
+}
+/* The pale windows need an edge on the pale page. */
+.frame > * {
+	outline: 1.5px solid rgb(20 12 19 / 0.14);
+	outline-offset: -0.5px;
+}
+@media (min-width: 640px) {
+	.frame {
+		height: 32rem;
+	}
+}
+/* The same condition as in build-pin.tsx. */
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) and (min-width: 1024px) and (min-height: 640px) {
+	.examples,
+	.row {
+		display: contents;
+	}
+	.head {
+		width: var(--w-head);
+	}
+	.chooser {
+		display: none;
+	}
+	.workshop {
+		width: var(--w-workshop);
+	}
+	.game {
+		width: var(--w-game);
+	}
+	.bot {
+		width: var(--w-bot);
+	}
+	.sensors {
+		width: var(--w-sensors);
+	}
+	.lamp {
+		width: var(--w-lamp);
+	}
+	.example,
+	.example[data-chosen="false"] {
+		display: flex;
+		flex: none;
+		align-self: center;
+		height: 100%;
+		max-height: 47rem;
+	}
+	.frame {
+		flex: 1;
+		height: auto;
+		min-height: 0;
+	}
+	/* A wide console, not a tall one. */
+	.game .frame {
+		flex: 0 1 34rem;
+	}
+	.workshop .frame {
+		flex: 0 1 31rem;
+	}
+	.game,
+	.workshop {
+		justify-content: center;
+	}
+}

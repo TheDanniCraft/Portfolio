@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tolmark: bearings, seals and small machine parts from stock</title>
+<meta name="description" content="Measure the part in your hand, find it on our shelf and send a quote list. Bearings, seals, springs, gears and fasteners for maintenance teams and machine builders.">
+<meta name="robots" content="noindex">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="TheDanniCraft">
+<meta property="og:title" content="Tolmark, a parts supplier">
+<meta property="og:description" content="Example page by TheDanniCraft: a website for a parts supplier, with a product finder and a quote list.">
+<meta property="og:url" content="https://thedannicraft.de/examples/sales/index.html">
+<meta property="og:image" content="https://thedannicraft.de/og/example-sales.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Tolmark, a parts supplier, example page by TheDanniCraft">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#shelf">Skip to the parts list</a>
+<div class="example-bar"><p>Example page by TheDanniCraft</p><a href="/#examples">Back<span>&nbsp;to TheDanniCraft</span></a></div>
+<header class="top">
+  <a class="logo" href="#top" aria-label="Tolmark, back to top"><svg viewBox="0 0 34 30" aria-hidden="true"><path d="M0 0h34v8H22v0l-4 0v22h-3L9 13V8H0z"/><path d="M22 11h9l-6 17h-3z"/></svg>Tolmark</a>
+  <nav aria-label="Main"><a href="#shelf">Parts</a><a href="#code">Read a code</a><a href="#van">Delivery</a></nav>
+  <a class="quote" href="#quote">Quote list <b id="count" aria-live="polite">0</b></a>
+</header>
+<main id="top">
+<section class="hero" aria-label="Find a part by size">
+  <h1>Measure it. We stock it.</h1>
+  <div class="tool" id="tool">
+    <div class="beam"><img src="img/beam.webp" alt="" width="2600" height="360"><svg id="scale" aria-hidden="true"></svg></div>
+    <img class="jaw" src="img/jaw.webp" alt="" width="860" height="1400">
+    <div class="part" id="part"><img id="pimg" src="img/top-sealed.webp" alt="" width="760" height="760"></div>
+    <div class="slider" id="slider" role="slider" tabindex="0" aria-label="Outer size of your part in millimetres" aria-valuemin="10" aria-valuemax="72" aria-valuenow="52">
+      <img src="img/slider.webp" alt="" width="1300" height="1400" draggable="false">
+      <svg class="lcd" id="lcd" viewBox="0 0 460 160" aria-hidden="true"></svg>
+      <span class="grip" aria-hidden="true"><svg viewBox="0 0 60 24"><path d="M14 4 5 12l9 8M46 4l9 8-9 8M5 12h50"/></svg></span>
+    </div>
+  </div>
+  <div class="found" id="found">
+    <p class="tip">Drag the jaw to the outer size of your part.</p>
+    <h2 id="fh">5 parts at 52 mm</h2>
+    <ul id="flist"></ul>
+    <a class="more" href="#shelf" id="fmore">Show these in the full list</a>
+  </div>
+</section>
+
+<section class="shelf" id="shelf">
+  <div class="intro"><h2>The whole shelf</h2><p>Everything listed here is in our own racks. If the number says 40, we counted 40.</p></div>
+  <div class="kinds" id="kinds" role="group" aria-label="Part type"></div>
+  <div class="bar">
+    <label class="search"><span>Code or size</span><input id="q" type="search" placeholder="6205, M12, 20 x 40" autocomplete="off"></label>
+    <div class="range"><span id="rl">Outer size, 10 to 72 mm</span><div class="two"><input id="lo" type="range" min="10" max="72" value="10" aria-label="Smallest outer size"><input id="hi" type="range" min="10" max="72" value="72" aria-label="Largest outer size"></div></div>
+    <label class="sel"><span>Material</span><select id="mat"></select></label>
+    <button type="button" class="ghost" id="reset">Clear filters</button>
+  </div>
+  <p class="n" id="n" role="status"></p>
+  <ul class="rows" id="rows"></ul>
+  <button type="button" class="ghost wide" id="all">Show all</button>
+</section>
+
+<section class="code" id="code">
+  <div class="ctext">
+    <h2>The part tells you what it is</h2>
+    <p>Look for a code stamped on the side. Tap a piece of it to see what it stands for.</p>
+    <div class="stamp" id="stamp" role="group" aria-label="Bearing code 6205-2RS">
+      <button type="button" data-k="balls" aria-pressed="true">6</button><button type="button" data-k="outer" aria-pressed="false">2</button><button type="button" data-k="inner" aria-pressed="false">05</button><i>-</i><button type="button" data-k="seal" aria-pressed="false">2RS</button>
+    </div>
+    <div class="means" id="means" aria-live="polite"></div>
+    <button type="button" class="btn" data-add="6205-2RS">Add 6205-2RS to the list</button>
+  </div>
+  <div class="blow" id="blow" role="img" aria-label="A ball bearing taken apart: seal, inner ring, balls in their cage, outer ring, seal">
+    <img data-l="seal" data-x="2.15" src="img/xseal.webp" alt="" loading="lazy" width="760" height="760">
+    <img data-l="outer" data-x="1.15" src="img/xouter.webp" alt="" loading="lazy" width="760" height="760">
+    <img data-l="balls" data-x="-.1" src="img/xballs.webp" alt="" loading="lazy" width="760" height="760">
+    <img data-l="inner" data-x="-1.15" src="img/xinner.webp" alt="" loading="lazy" width="760" height="760">
+    <img data-l="seal" data-x="-2.1" src="img/xseal.webp" alt="" loading="lazy" width="760" height="760">
+  </div>
+</section>
+
+<section class="van" id="van">
+  <div class="now"><h2 id="vh">The van leaves at five</h2><p id="vp">Order by four on a working day and your parts leave the same afternoon.</p></div>
+  <div class="day" id="day" aria-hidden="true"><div class="track"></div></div>
+  <div class="ways">
+    <div><img src="img/v-gear.webp" alt="" loading="lazy" width="960" height="960"><h3>Next morning</h3><p>Parcels up to 30 kg reach you before ten. Heavier orders go on a pallet and take two days.</p></div>
+    <div><img src="img/v-spring.webp" alt="" loading="lazy" width="960" height="960"><h3>At the counter</h3><p>Order by phone and it’s in a tray with your name on it within the hour. Monday to Friday, 7 to 17.</p></div>
+    <div><img src="img/v-bush.webp" alt="" loading="lazy" width="960" height="960"><h3>No code, no idea</h3><p>Bring the worn part or post it to us. We measure it, name it and tell you if there’s a better one.</p></div>
+  </div>
+</section>
+
+<section class="ask" id="quote">
+  <div class="qhead"><h2>Your quote list</h2><p id="qnote">Nothing on it yet. Measure a part at the top or pick one from the shelf.</p></div>
+  <ul class="qrows" id="qrows"></ul>
+  <form id="qform" novalidate>
+    <label>Company<input id="co" name="organization" autocomplete="organization" required></label>
+    <label>Email for the quote<input id="em" name="email" type="email" autocomplete="email" required></label>
+    <label class="full">Anything we should know?<input id="ms" name="note" autocomplete="off" placeholder="Needed by, machine type, drawing number"></label>
+    <p class="err" id="err" role="alert"></p>
+    <button class="btn" id="send">Ask for a quote</button>
+  </form>
+</section>
+</main>
+<footer>
+  <div><b>Tolmark Parts Supply</b><br>Unit 5, Old Tram Depot<br>Millbrook 00555</div>
+  <div><a href="tel:+15550186">555 0186</a><br><a href="mailto:parts@tolmark.example.com">parts@tolmark.example.com</a></div>
+  <div>Counter Monday to Friday<br>7 to 17</div>
+  <div class="by">Concept by TheDanniCraft</div>
+</footer>
+<script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Whorl, hair studio: try the cut before we cut it</title>
+<meta name="description" content="Whorl is a four-chair hair studio. Try a length, texture and shade on screen, see the time and price, and pick your chair.">
+<meta name="robots" content="noindex">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="TheDanniCraft">
+<meta property="og:title" content="Whorl, a hair studio">
+<meta property="og:description" content="Example page by TheDanniCraft: a website for a hair studio where you try the cut before you book.">
+<meta property="og:url" content="https://thedannicraft.de/examples/studio/index.html">
+<meta property="og:image" content="https://thedannicraft.de/og/example-studio.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Whorl, a hair studio, example page by TheDanniCraft">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="fonts/ysabeau.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#services">Skip to services</a>
+<div class="example-bar"><p>Example page by TheDanniCraft</p><a href="/#examples">Back<span>&nbsp;to TheDanniCraft</span></a></div>
+<header class="top">
+  <a class="logo" href="#top" aria-label="Whorl, back to top">
+    <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 21c-1.600-.4-1.600-3.200.8-3.600 3.500-.6 5.400 3.600 3.400 6.600-2.700 4.100-9.200 3.300-11.200-1.200C10.500 17 14.600 10.700 21 10.600c8-.1 13 7.700 11 15.200-2.200 8.300-11.700 11.900-19.500 8.400"/><path d="M8.400 30.800C2.900 23.600 4.600 12.700 12 7.400c5-3.500 11.600-3.800 17-1.100"/></svg>
+    <span>Whorl</span>
+  </a>
+  <nav aria-label="Main">
+    <a href="#services">Services</a>
+    <a href="#people">People</a>
+    <a href="#visit">Find us</a>
+  </nav>
+  <a class="btn small" href="#book">Book a chair</a>
+</header>
+
+<main id="top">
+<section class="hero" aria-label="Try a cut">
+  <div class="stage">
+    <img class="poster" src="img/hero.webp" width="1000" height="1000" alt="A head of long copper hair seen from behind">
+    <canvas id="hair" aria-hidden="true"></canvas>
+  </div>
+  <div class="pitch">
+    <h1>Try the cut before we&nbsp;cut&nbsp;it</h1>
+    <form class="try" id="try">
+      <fieldset class="shades"><legend>Shade</legend><div class="row" id="shades"></div></fieldset>
+      <fieldset><legend>Length</legend><div class="row">
+        <label><input type="radio" name="length" value="jaw"><span>Jaw</span></label>
+        <label><input type="radio" name="length" value="shoulder"><span>Shoulder</span></label>
+        <label><input type="radio" name="length" value="long" checked><span>Long</span></label>
+      </div></fieldset>
+      <fieldset><legend>Texture</legend><div class="row">
+        <label><input type="radio" name="texture" value="straight"><span>Straight</span></label>
+        <label><input type="radio" name="texture" value="wave" checked><span>Wavy</span></label>
+        <label><input type="radio" name="texture" value="curl"><span>Curly</span></label>
+      </div></fieldset>
+      <div class="sum">
+        <p id="sum" aria-live="polite"><strong>$214</strong> Cut and colour, 2 h 45 min</p>
+        <a class="btn" href="#book" id="take">Book this look</a>
+      </div>
+      <label class="only"><input type="checkbox" id="only"><span>Just the cut, I’m keeping my colour</span></label>
+    </form>
+  </div>
+</section>
+
+<section class="services" id="services">
+  <div class="head">
+    <h2>No surprises at the till</h2>
+    <p>Wash, cut and drying are always included. If your hair needs more time than we planned, that is our problem, not yours.</p>
+  </div>
+  <div>
+    <ul class="list" id="list"></ul>
+    <div class="total" id="total" data-empty="true">
+      <p id="totaltext" aria-live="polite"></p>
+      <a class="btn" href="#book">Find a time</a>
+    </div>
+  </div>
+</section>
+
+<section class="whorl" id="whorl">
+  <img id="crown" src="img/crown-copper.webp" width="1800" height="1100" loading="lazy" alt="The crown of a head from above, hair turning around a single point">
+  <div class="story">
+    <h2>Every head turns around one point</h2>
+    <p>It’s called the whorl, and it decides which way your hair wants to fall. We find yours first and cut with it. That’s why the cut still sits right when you dry it yourself.</p>
+    <ol>
+      <li><b>We look</b> Dry, before any water. Ten minutes, with you in your own clothes.</li>
+      <li><b>We agree</b> Length, shade, time and price, said out loud before the first snip.</li>
+      <li><b>We cut</b> One person from start to finish. Talk or don’t, both are fine.</li>
+      <li><b>You try</b> You dry the last section yourself, so you can do it again on Monday.</li>
+    </ol>
+  </div>
+</section>
+
+<section class="people" id="people">
+  <h2>Four of us, from our best side</h2>
+  <ul class="cards" id="cards"></ul>
+</section>
+
+<section class="book" id="book">
+  <div class="steps">
+    <h2>Pick your chair</h2>
+    <form id="booking" novalidate>
+      <fieldset><legend>What are we doing?</legend><div class="picked" id="picked"></div></fieldset>
+      <fieldset><legend>Who with?</legend><div class="row wrap" id="who"></div></fieldset>
+      <fieldset><legend>Which day?</legend><div class="days" id="days"></div></fieldset>
+      <fieldset><legend>What time?</legend><div class="row wrap" id="times" aria-live="polite"></div></fieldset>
+      <div class="fields">
+        <label>Your name<input id="name" name="name" autocomplete="name" required></label>
+        <label>Phone or email<input id="reach" name="reach" autocomplete="email" required></label>
+      </div>
+      <p class="err" id="err" role="alert"></p>
+    </form>
+  </div>
+  <aside class="card" aria-label="Your appointment">
+    <div class="pic"><img id="cpic" src="img/ilse.webp" width="700" height="700" alt=""></div>
+    <div class="txt" id="ctext" aria-live="polite"></div>
+    <button class="btn" type="submit" form="booking" id="go">Hold this chair</button>
+  </aside>
+</section>
+
+<section class="visit" id="visit">
+  <div>
+    <h2>Ring twice, the dryer is loud</h2>
+    <address>14 Fennel Yard, second door<br>Little Harbour 00555</address>
+    <p><a href="tel:+15550142">555 0142</a><br><a href="mailto:hello@whorl.example.com">hello@whorl.example.com</a></p>
+  </div>
+  <table id="hours"><caption>Opening hours</caption><tbody>
+    <tr data-d="2"><th scope="row">Tuesday</th><td>10 to 19</td></tr>
+    <tr data-d="3"><th scope="row">Wednesday</th><td>10 to 19</td></tr>
+    <tr data-d="4"><th scope="row">Thursday</th><td>12 to 21</td></tr>
+    <tr data-d="5"><th scope="row">Friday</th><td>10 to 19</td></tr>
+    <tr data-d="6"><th scope="row">Saturday</th><td>9 to 16</td></tr>
+    <tr data-d="0"><th scope="row">Sunday, Monday</th><td>Closed</td></tr>
+  </tbody></table>
+</section>
+</main>
+<footer><span>Whorl hair studio</span><span>Concept by TheDanniCraft</span></footer>
+<script src="hair.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
