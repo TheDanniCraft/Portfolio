@@ -23,7 +23,7 @@
 		"@number-flow/react": ">=0.6.2",
 		"@react-aria/ssr": "3.10.1",
 		"@react-aria/utils": "3.34.1",
-		"c15t": "3.3.0",
+		"c15t": "3.4.0",
 		"cap-widget": "^0.1.71",
 		"embla-carousel": ">=8.6.0",
 		"embla-carousel-react": ">=8.6.0",
@@ -41,7 +41,7 @@
 		"recharts": ">=3.11.3",
 		"simple-icons": "^16.42.0",
 		"tailwind-merge": ">=3.7.3",
-		"tailwind-variants": "4.2.0",
+		"tailwind-variants": "4.2.2",
 		"zod": "^4.6.7"
 	},
 	"devDependencies": {
@@ -68,8 +68,9 @@
 		"heroui-native-pro"
 	],
 	"overrides": {
+		"tar": "^8.2.4",
 		"@typescript-eslint/typescript-estree": {
-			"minimatch": "11.0.22"
+			"minimatch": "^11.0.33"
 		}
 	}
 }
