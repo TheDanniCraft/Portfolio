@@ -7,6 +7,7 @@ export const availability: { state: AvailabilityState; label: string } = {
 
 export const contactEmail = "projects@thedannicraft.de";
 export const cvUrl = "/Daniel-Trui-CV.pdf";
+export const supportUrl = "https://donate.thedannicraft.de/";
 export const bookingUrl = "https://book.morgen.so/thedannicraft/project-inquiry";
 
 export const socialLinks = [

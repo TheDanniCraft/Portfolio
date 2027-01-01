@@ -9,6 +9,7 @@ import { useEffect, useState, useSyncExternalStore } from "react";
 import { CvLink } from "@/components/cv-link";
 import { Logo } from "@/components/logo";
 import { ThemeSwitch } from "@/components/theme-switch";
+import { supportUrl } from "@/lib/site";
 
 const navItems = [
 	{ href: "/#build", label: "What I build" },
@@ -104,8 +105,11 @@ export function SiteNavbar() {
 						{item.label}
 					</Navbar.MenuItem>
 				))}
-				<div className='mt-6'>
+				<div className='mt-6 flex flex-wrap items-center gap-x-6 gap-y-3'>
 					<ThemeSwitch withLabel />
+					<a className='inline-flex min-h-11 items-center font-semibold underline-offset-4 hover:underline' href={supportUrl} rel='noreferrer' target='_blank'>
+						Support my work
+					</a>
 				</div>
 			</Navbar.Menu>
 		</Navbar>

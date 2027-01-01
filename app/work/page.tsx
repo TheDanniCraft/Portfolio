@@ -1,9 +1,11 @@
+import { buttonVariants } from "@heroui/react";
 import { JsonLd } from "@/components/json-ld";
 import { ProjectCard, ProjectGrid } from "@/components/project-card";
 import { ProjectFilter } from "@/components/project-filter";
 import { SectionHeading } from "@/components/section-heading";
 import { pageMetadata, pages } from "@/lib/metadata";
 import { filterProjects, parseProjectFilter, projectFilters, projects } from "@/lib/projects";
+import { supportUrl } from "@/lib/site";
 import { projectListJsonLd } from "@/lib/structured-data";
 
 export const metadata = pageMetadata(pages.work);
@@ -45,6 +47,15 @@ export default async function WorkPage({ searchParams }: WorkPageProps) {
 					</div>
 				</section>
 			) : null}
+
+			<section aria-labelledby='support-title' className='mt-[var(--section-gap)]'>
+				<SectionHeading className='mb-0!' id='support-title' title='Does one of them help you?'>
+					<p>Many of these are free to use. If you want to give something back, you can support my work once or every month.</p>
+					<a className={`${buttonVariants({ variant: "primary", size: "lg" })} mt-6 max-sm:w-full`} href={supportUrl} rel='noreferrer' target='_blank'>
+						Support my work
+					</a>
+				</SectionHeading>
+			</section>
 		</div>
 	);
 }
