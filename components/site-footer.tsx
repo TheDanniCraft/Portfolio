@@ -4,7 +4,7 @@ import { CookiePreferencesButton } from "@/components/consent-manager";
 import { CopyButton } from "@/components/copy-button";
 import { ServiceStatusLink } from "@/components/service-status-link";
 import { industries, industryPath } from "@/lib/industries";
-import { contactEmail, cvUrl, socialLinks } from "@/lib/site";
+import { contactEmail, cvUrl, socialLinks, supportUrl } from "@/lib/site";
 
 type FooterLink = { href: string; label: string; kind?: "external" | "download" };
 
@@ -20,7 +20,7 @@ const columns: Array<{ title: string; links: FooterLink[] }> = [
 		],
 	},
 	{ title: "Websites for", links: industries.map((industry) => ({ href: industryPath(industry), label: industry.name })) },
-	{ title: "Elsewhere", links: socialLinks.map((link) => ({ href: link.href, label: link.label, kind: "external" })) },
+	{ title: "Elsewhere", links: [...socialLinks, { href: supportUrl, label: "Support my work" }].map(({ href, label }) => ({ href, label, kind: "external" })) },
 	{
 		title: "Legal",
 		links: [

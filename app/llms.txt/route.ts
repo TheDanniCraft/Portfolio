@@ -1,7 +1,7 @@
 import { industries, industryPath } from "@/lib/industries";
 import { siteDescription, siteUrl } from "@/lib/metadata";
 import { caseStudyProjects } from "@/lib/projects";
-import { cvUrl } from "@/lib/site";
+import { cvUrl, supportUrl } from "@/lib/site";
 
 export const dynamic = "force-static";
 
@@ -23,6 +23,7 @@ export function GET() {
 		`- [About](${siteUrl}/about): Background, experience and skills.`,
 		`- [CV](${siteUrl}${cvUrl}): Curriculum vitae as a PDF.`,
 		`- [Contact](${siteUrl}/contact): Project inquiries and professional profiles.`,
+		`- [Support](${supportUrl}): Support Daniel's free projects once or every month.`,
 		"",
 		"## Websites for businesses",
 		"",
