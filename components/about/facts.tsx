@@ -82,11 +82,12 @@ const facts: Fact[] = [
 		pictures: [{ src: "/off-air/john-romero.webp", alt: "Daniel next to John Romero, both smiling", position: "50% 45%" }],
 	},
 	{
-		title: "A cat looks after my GitHub",
-		text: "It’s the mascot of activity-log, my tool that keeps profiles up to date.",
+		title: "My GitHub profile updates itself",
+		text: "Activity Log does it, a tool I made. It writes down what I did last.",
 		color: "var(--bone)",
-		link: { href: "https://github.com/TheDanniCraft/activity-log", label: "Meet the cat" },
-		pictures: [{ src: "/projects/activity-log.jpeg", alt: "Logo of activity-log, a cat surrounded by gears" }],
+		link: { href: "https://github.com/TheDanniCraft/activity-log", label: "See how" },
+		pictures: [{ src: "/projects/activity-log.png", alt: "Logo of Activity Log, an A made of lines with a green one on top" }],
+		background: "#0d1117",
 	},
 	{
 		title: "I met Germany’s president",

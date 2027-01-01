@@ -9,7 +9,8 @@ const plausibleScriptName = process.env.NEXT_PUBLIC_PLAUSIBLE_SCRIPT_NAME ?? pro
 const movedFiles: Record<string, string> = {
 	"/portrait.webp": "/portrait-2026.webp",
 	"/hockenheim-map-poster.png": "/about",
-	"/projects/activity-log-penpot.png": "/projects/activity-log.jpeg",
+	"/projects/activity-log-penpot.png": "/projects/activity-log.png",
+	"/projects/activity-log.jpeg": "/projects/activity-log.png",
 	"/projects/clipify-penpot.png": "/projects/clipify.png",
 	"/projects/flagsvg-penpot.png": "/projects/flagsvg.svg",
 	"/projects/gamerforge.png": "/projects/gamerforge.webp",
